@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite the paper for its mathematical results. When referring to the Lean formalization, include the software revision you used."
+type: software
+title: "A Dichotomy for Approximating Quantum Circuit Output Probabilities — Lean Formalization"
+license: Apache-2.0
+authors:
+  - family-names: Liu
+    given-names: Chenghua
+  - family-names: Meng
+    given-names: Boning
+preferred-citation:
+  type: unpublished
+  title: "A Dichotomy for Approximating Quantum Circuit Output Probabilities"
+  authors:
+    - family-names: Liu
+      given-names: Chenghua
+    - family-names: Meng
+      given-names: Boning
+  year: 2026

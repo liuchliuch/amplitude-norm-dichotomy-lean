@@ -1,0 +1,24 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "AmplitudeNorm.PaperComparison.fixed_factor_magnitude_dichotomy",
+    "AmplitudeNorm.PaperComparison.total_norm_oracles",
+    "AmplitudeNorm.PaperComparison.positive_probability_hardness",
+    "AmplitudeNorm.PaperComparison.total_probability_oracles",
+    "AmplitudeNorm.PaperComparison.growing_factor_hardness",
+    "AmplitudeNorm.PaperComparison.exact_probabilities_and_marginals",
+    "AmplitudeNorm.PaperComparison.unary_filter_criterion",
+    "AmplitudeNorm.PaperComparison.growing_factor_oracles"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "external_kernels": {
+    "nanoda": [
+      "nanoda_bin"
+    ]
+  }
+}

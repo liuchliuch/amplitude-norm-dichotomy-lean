@@ -1,0 +1,18 @@
+# Lean dependencies, build outputs and verification scratch files
+.lake/
+# Local OS and editor files
+.DS_Store
+*.swp
+*~
+__pycache__/
+# LaTeX intermediates; the paper PDF is intentionally tracked
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+# Release archives belong outside the repository
+*.zip
+*.tar.gz

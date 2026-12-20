@@ -1,0 +1,54 @@
+{
+  "toolchain": "leanprover/lean4:v4.34.1",
+  "platform": "macOS arm64",
+  "command": "python3 comparator/check.py --development",
+  "tool_setup": "Existing local builds of the pinned archives, selected with --tools-dir. The two Lean tools use the project toolchain and the pinned exporter.",
+  "sandbox": "none (upstream macOS development adapter)",
+  "adapter_sha256": "167507c89d8b3c7667ad78b50df7b19f89883751a01efd1457404fa34a994e8b",
+  "configuration": "comparator/config.json",
+  "theorems": [
+    "AmplitudeNorm.PaperComparison.fixed_factor_magnitude_dichotomy",
+    "AmplitudeNorm.PaperComparison.total_norm_oracles",
+    "AmplitudeNorm.PaperComparison.positive_probability_hardness",
+    "AmplitudeNorm.PaperComparison.total_probability_oracles",
+    "AmplitudeNorm.PaperComparison.growing_factor_hardness",
+    "AmplitudeNorm.PaperComparison.exact_probabilities_and_marginals",
+    "AmplitudeNorm.PaperComparison.unary_filter_criterion",
+    "AmplitudeNorm.PaperComparison.growing_factor_oracles"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "input_count": 933,
+  "input_sha256": "68d7306e2064aa285d0e80f3e28a3687790bec831811dc218166fdcbb5989985",
+  "input_digest_format": "SHA-256 of sorted relative paths, tab, lowercase SHA-256, LF. Includes all project, vendor and comparison Lean files, lean-toolchain, lakefile.toml, lake-manifest.json, comparator/config.json and comparator/check.py.",
+  "checks": {
+    "exit_code": 0,
+    "statement_comparison": "passed",
+    "axiom_compliance": "passed",
+    "nanoda_kernel": "accepted",
+    "lean_default_kernel": "accepted"
+  },
+  "tools": {
+    "comparator": {
+      "repository": "https://github.com/leanprover/comparator",
+      "revision": "d03acab154d269c06e60e4de7e4cc85deebff94b",
+      "source_archive_sha256": "9ccc1491fbf61fbbd45b40488a84e4700439c664de62b0e5a3cf146b28df458b",
+      "binary_sha256": "7321ede8b82226a69fddcf03d9204d63677050aded6c3cf141410204e133f891"
+    },
+    "lean4export": {
+      "repository": "https://github.com/leanprover/lean4export",
+      "revision": "076e8e57707e813375e8f9da8bf989799ace9680",
+      "source_archive_sha256": "6841a09bbb920432388c6f260e3c43db3b9f73589b20658e0341c3b65104eb29",
+      "binary_sha256": "17da1e168bf5d41484c940e41c1f68230798ebb38d09174b564e955895279d0f"
+    },
+    "nanoda": {
+      "repository": "https://github.com/ammkrn/nanoda_lib",
+      "revision": "8de7e0c4ed3052745a7f8725164efd9e76d84c56",
+      "source_archive_sha256": "3bb0cc0fb728e2c071d77abfa0cd6e3f36c9e4bfda51157af3724b262204dcfe",
+      "binary_sha256": "0de6ffb3f1caeaada2b83e00ec124215f52735e969998883f051d5afa3ee64d7"
+    }
+  }
+}

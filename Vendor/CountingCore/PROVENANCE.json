@@ -1,0 +1,1748 @@
+{
+  "source_root": "CountingLib (local source snapshot)",
+  "source_root_git_revision": null,
+  "note": "Per-file SHA256 identifies the original copied bytes; no clean Git revision was available. Source paths are relative to the original CountingLib workspace.",
+  "files": [
+    {
+      "source": "Counting/Bridge/CountingCookLevin.lean",
+      "destination": "Vendor/CountingCore/Counting/Bridge/CountingCookLevin.lean",
+      "sha256": "c54a68b07d3fc4e0b2a7b1650ae29ef7540f70759e16303880c871f645f14468",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-homomorphisms/Counting/Bridge/PlanarHomSharpP.lean",
+      "destination": "Vendor/CountingCore/Counting/Bridge/PlanarHomSharpP.lean",
+      "sha256": "87b2b15e2b449d29492fdef72cabd3444ab98aa5a68a33fc161ab19a5adae750",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/witness-machines/Counting/Bridge/WitnessSharpP.lean",
+      "destination": "Vendor/CountingCore/Counting/Bridge/WitnessSharpP.lean",
+      "sha256": "a43a855b0338d639a0cdd4a3d6b06091d259ddfb5e6e4ded83f4ee8799f2b6dc",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/foundations/Counting/Complexity/Reduction.lean",
+      "destination": "Vendor/CountingCore/Counting/Complexity/Reduction.lean",
+      "sha256": "495cca40a9cf18eb645f6fa961987cacbcf10513808f162e9697f237d1100a0c",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/foundations/Counting/Complexity/SharpP.lean",
+      "destination": "Vendor/CountingCore/Counting/Complexity/SharpP.lean",
+      "sha256": "c386d7ad99a06216a999fa3355492cb1220fe6d8ca4656d83458b2e7df41508a",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/foundations/Counting/Computation/PolyTime.lean",
+      "destination": "Vendor/CountingCore/Counting/Computation/PolyTime.lean",
+      "sha256": "fd864c8839670e187e46e0bd5a463b77c62f2f4284da82e172f1ac24b0fcc68e",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/counting-cook-levin/Counting/CookLevin.lean",
+      "destination": "Vendor/CountingCore/Counting/CookLevin.lean",
+      "sha256": "7f8cf3e074a6fa017fbb07cc0439154d46da494d5a29bd974937e2fa96de9d83",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/counting-cook-levin/Counting/CookLevin/Compiler.lean",
+      "destination": "Vendor/CountingCore/Counting/CookLevin/Compiler.lean",
+      "sha256": "442083f82a318c15c37c027ea4597b72dc88557157225722b8e83a89485d600e",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/counting-cook-levin/Counting/CookLevin/Evaluator.lean",
+      "destination": "Vendor/CountingCore/Counting/CookLevin/Evaluator.lean",
+      "sha256": "28b2cb120043c473379f494fc3694be1c0358b5ebdae6234df92627614f04294",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/counting-cook-levin/Counting/CookLevin/Membership.lean",
+      "destination": "Vendor/CountingCore/Counting/CookLevin/Membership.lean",
+      "sha256": "47029ce8bec7dc9cc155fa269b00fab12faa156494cbd908b9292e22524b4a04",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/counting-cook-levin/Counting/CookLevin/Padding.lean",
+      "destination": "Vendor/CountingCore/Counting/CookLevin/Padding.lean",
+      "sha256": "5c7c4b62bdffed0596327c0a120c7c80913ecfc9d5e76607a6e2a0b185c16f94",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/counting-cook-levin/Counting/CookLevin/Reduction.lean",
+      "destination": "Vendor/CountingCore/Counting/CookLevin/Reduction.lean",
+      "sha256": "63922431f3bee2b50ac7ffe8dca3d16d9e756a0e2c385555e1edf88c181a0d5d",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/counting-cook-levin/Counting/CookLevin/Target.lean",
+      "destination": "Vendor/CountingCore/Counting/CookLevin/Target.lean",
+      "sha256": "c7a36ff9c7de93a8b2ec8a85f40ad10e20acfc66b07b5e57c97e7f52d6a2981a",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/foundations/Counting/Foundation/Witness.lean",
+      "destination": "Vendor/CountingCore/Counting/Foundation/Witness.lean",
+      "sha256": "445f44cef18428e489ae6a429f9d511ced71837d95a96f423655cd856cef661b",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/partition-semantics/Counting/Upstream/PlanarHom.lean",
+      "destination": "Vendor/CountingCore/Counting/Upstream/PlanarHom.lean",
+      "sha256": "d0edf2b6c8fa92b1bb442e171417f77d22aed5b2e431d3bffd2e55beb4ab7eae",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/witness-machines/Counting/WitnessMachines/BooleanOutput.lean",
+      "destination": "Vendor/CountingCore/Counting/WitnessMachines/BooleanOutput.lean",
+      "sha256": "179ed3a1219e215b5828fe3d1d631106980dc13ff0a7f163ff8b80d13f6fec58",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/witness-machines/Counting/WitnessMachines/FramedToTagged.lean",
+      "destination": "Vendor/CountingCore/Counting/WitnessMachines/FramedToTagged.lean",
+      "sha256": "a12d60fe019b1096c99c484c0bed531d664b7492d480dfc449904337ca6e5758",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/witness-machines/Counting/WitnessMachines/MappedReverse.lean",
+      "destination": "Vendor/CountingCore/Counting/WitnessMachines/MappedReverse.lean",
+      "sha256": "a44624c78be3bc6682fd9135a1c15933fa33912819b9a7a5895451c795048f47",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/witness-machines/Counting/WitnessMachines/TaggedToFramed.lean",
+      "destination": "Vendor/CountingCore/Counting/WitnessMachines/TaggedToFramed.lean",
+      "sha256": "c5f732e5768cc52fcd3e67cb88bf724b079c6ef1e3df93273dc8841ecfd3d464",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/holant-core/Holant/Complexity/ConstantMachine.lean",
+      "destination": "Vendor/CountingCore/Holant/Complexity/ConstantMachine.lean",
+      "sha256": "f2f7ce47f295f4655999583ee6f1d49c1e024111ab6c0e944e9246f04dd13415",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/holant-core/Holant/Complexity/Encoding.lean",
+      "destination": "Vendor/CountingCore/Holant/Complexity/Encoding.lean",
+      "sha256": "4a366ebe37966ce6ae788094bf793e6700e0593147b2495fb648da7e774a6068",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/AlphabetCoordinateCertificates.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/AlphabetCoordinateCertificates.lean",
+      "sha256": "8b008d381d28beb5698fdd362c558b535cc71da6df1f57c000385d233e142934",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-homomorphisms/PlanarHom/ArithmeticCircuitPrimitives.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/ArithmeticCircuitPrimitives.lean",
+      "sha256": "5651e690ada5ca7843b75e18811916ffbfe6c738f3691e67bfb616efb1e47aed",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-homomorphisms/PlanarHom/Basic.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/Basic.lean",
+      "sha256": "3f718bab73d59dc55214f3642b83c0b2e2c7d69c994e3c1d2e5d38ae64c17ba2",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-homomorphisms/PlanarHom/BinaryAdditionBits.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/BinaryAdditionBits.lean",
+      "sha256": "cc406eed0798f49a4ef8c860e60a304152ba69fa55a037eaa77e796ae26e3527",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-homomorphisms/PlanarHom/BinaryAdditionMachine.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/BinaryAdditionMachine.lean",
+      "sha256": "11345ad07efa766c892ee36dbdff55f64075ab0bd4a44dd7b0737c69cb5980f3",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-homomorphisms/PlanarHom/BinaryArithmetic.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/BinaryArithmetic.lean",
+      "sha256": "bb348f0ee86de039ccdc3601ed4e9261f79cdf983e530a45a6505a912f42aecc",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-homomorphisms/PlanarHom/BinaryDivisionBits.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/BinaryDivisionBits.lean",
+      "sha256": "7275aa5cd23b9eb2b218bb6bd45240ced41a7c00a17bc9e2617b31050ed9dff9",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-homomorphisms/PlanarHom/BinaryDivisionMachine.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/BinaryDivisionMachine.lean",
+      "sha256": "bba06b566d127033769c2f22c852b82003edb06bebea7de6a7beb4711565e127",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-homomorphisms/PlanarHom/BinaryGcdBits.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/BinaryGcdBits.lean",
+      "sha256": "0a3b9675517ceb8c7e74a22a852db00e4e78a31f024c61bc265d46ef248ce46f",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-homomorphisms/PlanarHom/BinaryGcdMachine.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/BinaryGcdMachine.lean",
+      "sha256": "dcb00a124a5d4e12e6f715903ea222832c937fb103e10cf8e25d658ab8154e04",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-homomorphisms/PlanarHom/BinaryMultiplicationBits.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/BinaryMultiplicationBits.lean",
+      "sha256": "b1da7d09f500ab78e06d6cce0a7f01ba43e617b62adaa3fe3ab9bb4e940ee7e0",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-homomorphisms/PlanarHom/BinaryMultiplicationMachine.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/BinaryMultiplicationMachine.lean",
+      "sha256": "d29befbf115d3d56c705c7c1e934c9154fbc6116e44c0330396ad5bf45d4aa08",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-homomorphisms/PlanarHom/BinarySubtractionBits.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/BinarySubtractionBits.lean",
+      "sha256": "b260e8beca1f77d63b097ae54bd0169eefbeb27bb88ffe6bd26b35d1b71e1842",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-homomorphisms/PlanarHom/BinarySubtractionMachine.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/BinarySubtractionMachine.lean",
+      "sha256": "7dfa1d0d876a52c83a6b8f1519cb19b3004ed2e44e4158d1c81042188f71a722",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-homomorphisms/PlanarHom/BitMachineSubroutine.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/BitMachineSubroutine.lean",
+      "sha256": "51474be788380abebeccc8acc1053e93eda796edfdd5fee54c9e2a4a9f221da5",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-homomorphisms/PlanarHom/BoundedIterationMachine.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/BoundedIterationMachine.lean",
+      "sha256": "5723a3407d7fe868adb14fe603ee53520ff8533aff535e9416d0c51ff8acdc53",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/BoundedUnaryMachineCore.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/BoundedUnaryMachineCore.lean",
+      "sha256": "3bf0c5cd601b1939fa6d6bf3c33d926b5c31f8391c61ef420e9b29540c3a1aee",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/BoundedUnaryMachines.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/BoundedUnaryMachines.lean",
+      "sha256": "421cb61290f284d6e424313babb2480c9cff6007701242217a9a970b751ec8a5",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/CanonicalCoordinateHeights.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/CanonicalCoordinateHeights.lean",
+      "sha256": "1029261f0ebb1fb8a3525b3a384df675c296d26c44848f052b7813f3b1a45628",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-homomorphisms/PlanarHom/CertificateGeneratorCorrectness.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/CertificateGeneratorCorrectness.lean",
+      "sha256": "c320ffd8f8f27a1731f2ac2996bd93f886b2e7fb7d916c289fb41eb006d158a6",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-homomorphisms/PlanarHom/CertificateGeneratorMachine.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/CertificateGeneratorMachine.lean",
+      "sha256": "466e0bc9496934a9179f4ae6f1b4079581e98527c52343019fca9de927f0b0f1",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-homomorphisms/PlanarHom/CertificateNondeterministicCompiler.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/CertificateNondeterministicCompiler.lean",
+      "sha256": "b11f7bfa2c0653b92464fe8a90a49da8f0b971d17cc7f85cc5dea53fe80c969c",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-homomorphisms/PlanarHom/CertificateWordCount.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/CertificateWordCount.lean",
+      "sha256": "bd508d51f6cb7d8504e0f960472982b2b451e74c658e348512e949b01913a997",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/CodecDecodingBounds.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/CodecDecodingBounds.lean",
+      "sha256": "2c33286754b06d7606f6e9b8bc5f32b0cc540d891bcfdfa7ece067d3266c3937",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/CodecSizeBounds.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/CodecSizeBounds.lean",
+      "sha256": "092ab404dfe1570f54a6bd7ecac0df5fa057677a970511700ad240e7ee79ebc0",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/CoefficientListHeights.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/CoefficientListHeights.lean",
+      "sha256": "641ba1e897fe3dccc3c8ca2dcbcf636d277df4f4328da8d39e002b9a9ac32312",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-homomorphisms/PlanarHom/Complexity.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/Complexity.lean",
+      "sha256": "4d394f0d7794ac66ac1205d0148654e9c8b375fa6cdc9c0c8ae8ab854a5d6a60",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/ComputedMixedInterpolation.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/ComputedMixedInterpolation.lean",
+      "sha256": "40dac6de454371572da41ebeae143586de24de1f362a3e8a322ebca223103746",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/ComputedRecoveryCorrectness.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/ComputedRecoveryCorrectness.lean",
+      "sha256": "55fc5717be5705ad9d5347ec370da3e319ae718b4c6ceca5ee09a8037d0ca28b",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/ConditionalMachines.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/ConditionalMachines.lean",
+      "sha256": "388c83a23ad9d4f7e01fad16a6e48b9d09fa413249b890cc0e48c40d2a01490e",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-homomorphisms/PlanarHom/ConstantMachines.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/ConstantMachines.lean",
+      "sha256": "24e568fa8484efc75378af83a28f9ee366e0b33bf44dbec97dcacbfa49cc5691",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/ContextFilterMachines.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/ContextFilterMachines.lean",
+      "sha256": "ed8792f1745cbae8b046026abcd98a59b445921d726ffa5452c10dbf8408b09a",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/ContextualBatchReduction.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/ContextualBatchReduction.lean",
+      "sha256": "364add30f81ab8d1432a77df0ec00383bbf8d92a5c47d4a584306b84015dcb5d",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/ContextualOracleBatch.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/ContextualOracleBatch.lean",
+      "sha256": "9ae957515fb9499b26de952c4952704cc710e8966bf4a67eb66bb3801945b5bb",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/CountingCookLevinBlockLayers.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/CountingCookLevinBlockLayers.lean",
+      "sha256": "174188ddbae3cb69f87282d9d3099f1abc785a2ea2a057b53102c510d58357cc",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/CountingCookLevinBooleanTables.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/CountingCookLevinBooleanTables.lean",
+      "sha256": "c8d3c427a40ae3f579988648ee846fa841787cdbb12f3a9fc936643f507e4d4e",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/CountingCookLevinCircuitFamily.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/CountingCookLevinCircuitFamily.lean",
+      "sha256": "4869b598c7c57aea3f2f7d937520dc52d2c4af2496226920d0542159a365928b",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/CountingCookLevinIndexExpressions.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/CountingCookLevinIndexExpressions.lean",
+      "sha256": "1f1076aa682ba723d9b72a31d24c4e47ce7d4d3ffd10f40193ad8b617a294d81",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/CountingCookLevinIndexedBlocks.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/CountingCookLevinIndexedBlocks.lean",
+      "sha256": "64621956f6a6b889ae9609831a02aa463ea0d745b66d6c1996edeed2b40e7610",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/CountingCookLevinInitialMachines.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/CountingCookLevinInitialMachines.lean",
+      "sha256": "c161e3e2937d9aa23cd8419c07d69dad5b642bad4e9cadfcbd2355fd5833491e",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/CountingCookLevinLayer.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/CountingCookLevinLayer.lean",
+      "sha256": "dac8321bf5359a00e0ca1632227b584dde79cb8943e22546e0d6aace1df1b184",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/CountingCookLevinLayerBridge.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/CountingCookLevinLayerBridge.lean",
+      "sha256": "f8fcb8ea8323988fc9d96db79b4f6b1667d07bd2692fc05f68ee71db697c7cb1",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/CountingCookLevinLocalBoolean.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/CountingCookLevinLocalBoolean.lean",
+      "sha256": "c35b5bd30de0ca46b2da134335a5f4f87c4b94b4897f20a6baa7cd3468da91ad",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/CountingCookLevinLocalKernel.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/CountingCookLevinLocalKernel.lean",
+      "sha256": "3fd68761a323d1c5fc34ca12afa0f1d0084b1f9028cf2d5a371a9a6a8cfcaa06",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/CountingCookLevinNorCircuit.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/CountingCookLevinNorCircuit.lean",
+      "sha256": "8a39235ad4c93a8e32aab50115234bbd39efafde4114821761a4f1b3ae05ab04",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/CountingCookLevinNorMachines.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/CountingCookLevinNorMachines.lean",
+      "sha256": "b95edc49f3d539189905f974cc7c793695f407c5edd8c370d0677572eaaba8f1",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/CountingCookLevinReferenceWiring.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/CountingCookLevinReferenceWiring.lean",
+      "sha256": "f19d47b0693ee314644b0af4a4693579aa03b98a24e4606124279f406b60c566",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/CountingCookLevinRegisterBounds.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/CountingCookLevinRegisterBounds.lean",
+      "sha256": "96bf16ad53a16621ec77413b0dadee7a97fb6869e3816352669ffc55b14c3d00",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/CountingCookLevinRegisterOrder.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/CountingCookLevinRegisterOrder.lean",
+      "sha256": "84b3632287702c0c5a2c488aa8261058a4fab1e6c9ddac71a38962f23fc9556b",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/CountingCookLevinRegularBlocks.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/CountingCookLevinRegularBlocks.lean",
+      "sha256": "2bb5f5b6319e4494379467ed1e27956adbf5e92cda713825b63729c7a8876066",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/CountingCookLevinReplayFold.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/CountingCookLevinReplayFold.lean",
+      "sha256": "3044854b9ce0118f3b70bbab3cf43953c2f73986322150c1957fa3592e57651e",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/CountingCookLevinSerializedCorrectness.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/CountingCookLevinSerializedCorrectness.lean",
+      "sha256": "b6b8ce6a17d4f0edae584bf21fbdf51b4a26151cc54987929509fabc107933f1",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/CountingCookLevinStateIndex.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/CountingCookLevinStateIndex.lean",
+      "sha256": "c7812b6b5dd0faa4d4acb762e9c0af0a2250115a221ea6452221bd176660621b",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/CountingCookLevinStoreSimulation.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/CountingCookLevinStoreSimulation.lean",
+      "sha256": "ee546ab323b0e593c47e29a814d7b0033fed1e58904d2fd82684486c053b833b",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/CountingCookLevinTapeWindow.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/CountingCookLevinTapeWindow.lean",
+      "sha256": "ffdb8679b6369290daa8cdae8f1fa4763c98650a08101fd338d292ae8bc25f27",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/CountingCookLevinUniformEmitter.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/CountingCookLevinUniformEmitter.lean",
+      "sha256": "e35f7de45ffb53b69a3f428a402a39f2139b6367311ff6b490096f3e6c3d4a72",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/CountingCookLevinUniformReferences.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/CountingCookLevinUniformReferences.lean",
+      "sha256": "f8e574bcdc885d5945a48f80230b2aeefb1fba8452af5274362b5a891e620e2d",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/CountingCookLevinUniformSizes.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/CountingCookLevinUniformSizes.lean",
+      "sha256": "a8b62f8449e575b7f69d60d381850ffa691476d5b2395ce385ea3e8458b698be",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/EncodingSizeBounds.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/EncodingSizeBounds.lean",
+      "sha256": "387f383d5d5ec57a9cf25eea0ff5a3651cc74a96be47c182dded12b754245d1f",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/ExponentProductSemantics.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/ExponentProductSemantics.lean",
+      "sha256": "8f2e1588c962932d383379ceb7f6ef4d7ca225cb54a63e60ef3f4c99fb17a954",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/ExponentProductTableMachines.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/ExponentProductTableMachines.lean",
+      "sha256": "eaf219e16741d33626080f13b218c12139f89425d9c52c6d0939f26cafdfb3f1",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/ExponentVectorMachines.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/ExponentVectorMachines.lean",
+      "sha256": "bff84b0d87b66cacb8016d82674da6641bd1583833484696a593c6de249950bd",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/ExponentVectors.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/ExponentVectors.lean",
+      "sha256": "4beaf8cbbed7e24dff2ef37cc5feeaaf814d8763ae6a69c59760947a038225f1",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/FieldCoordinateCertificates.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/FieldCoordinateCertificates.lean",
+      "sha256": "c4c80d942abf3636200465bd2eff606ec9af91e1e466b484062cb4e69f7e2b66",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/FieldCoordinateHeights.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/FieldCoordinateHeights.lean",
+      "sha256": "d64cbe1a28508df257297d0a81ae01a88e7eb6e1084384151ad03eee5d9a9588",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/FieldDotProductMachines.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/FieldDotProductMachines.lean",
+      "sha256": "de6cef0fea5db6eee3647c826cab942f39197ca3f2380e337ee0250de1847f0e",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/FieldExpressionHeights.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/FieldExpressionHeights.lean",
+      "sha256": "94d7c64f9c28243e4ee31af2a91e88fb5bd8d0bdcd7b89909affe9a4a9033163",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/FiniteRationalCircuits.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/FiniteRationalCircuits.lean",
+      "sha256": "cfedae983f8424cb02e453b239ef13f73de344386bd096538dd688bb19d1693e",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-homomorphisms/PlanarHom/FiniteReachableAlphabetMachines.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/FiniteReachableAlphabetMachines.lean",
+      "sha256": "5a884a9aaaf81d8a39409e50cacd7b579a12ea58b97f22f71c4dd9a068617600",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/FixedAlphabetOutputBounds.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/FixedAlphabetOutputBounds.lean",
+      "sha256": "6702226e4f1b0641866e3a69d8418fa5f8117ab16c60d06a32f9055252894358",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/FixedExponentProductMachines.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/FixedExponentProductMachines.lean",
+      "sha256": "861be438eaedbd08d68301d4f016df0ab52b119e2bfbb20650fd4232f5b7a4f7",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/FixedFieldArithmeticBits.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/FixedFieldArithmeticBits.lean",
+      "sha256": "5eeb2976693fc27d835322be12925662f9ad6b790229e1daedb1d8478111a674",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/FixedFieldArithmeticMachines.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/FixedFieldArithmeticMachines.lean",
+      "sha256": "d2d914f281300a63182441d90b2919a20e12301231f94fbf34d92515433fb3e2",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/FixedPowerHeights.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/FixedPowerHeights.lean",
+      "sha256": "ad7c2c0d65cad3e02ac63fc26a819f9d202d8319b6a71cb54cf94f35af04caf2",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/FixedPowerMachines.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/FixedPowerMachines.lean",
+      "sha256": "593aa17a36b4871c734f17a98f4590a86b618d24cd1eb8f4a25d3bc4ce006dcd",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/FixedVectorMachines.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/FixedVectorMachines.lean",
+      "sha256": "b71376bec6fce5c6ede30bc623c12e8092b666648112f638c8100c6c79e9c5c7",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/Gadgets.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/Gadgets.lean",
+      "sha256": "0ffaf6175beec9006faeb70496155a2e6a1d447a8693b42ca4d819ac46bc532d",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/GraphCodeNormalization.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/GraphCodeNormalization.lean",
+      "sha256": "17a0a19b2ff4e989ffc01eddd769005483fe16b4998a3574e91ee2b7eaaf058e",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/GraphInterpolationQueries.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/GraphInterpolationQueries.lean",
+      "sha256": "b289410982d9b9f94b2acda407d6cd78aac94da14c2213a64d0b6b5de54b43f7",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/GraphNonadaptiveReduction.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/GraphNonadaptiveReduction.lean",
+      "sha256": "20734516e9b40d9d2075052c55eb945de1e5d47c85b7f3a941e3e2165684a988",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/GraphParallelCode.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/GraphParallelCode.lean",
+      "sha256": "692110f2e702b9db9e5353f07ebc693fc0f6900c1f5e3621b730ba8a06b24c67",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/GraphParallelSemantics.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/GraphParallelSemantics.lean",
+      "sha256": "7717015071981cabeb7f9ca327d1649d4e45f49eed57fdc470b4227a9a6b87d8",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/IncidencePartition.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/IncidencePartition.lean",
+      "sha256": "3369cb28c9cefe3b4276a6b4cffe912237cc9535f48ea2bd22621eccbf3149ee",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-homomorphisms/PlanarHom/InputLengthMachine.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/InputLengthMachine.lean",
+      "sha256": "b39d45e798c2bf5caa668a944847015ee0706ce91288112a38773adb9c3c8442",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/IntegerCoordinateBounds.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/IntegerCoordinateBounds.lean",
+      "sha256": "b5033209954c8d32157aaae8ce46042e8a00e4fb0c018c45baf21667422c729f",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/IntegerLinearSystemBounds.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/IntegerLinearSystemBounds.lean",
+      "sha256": "59403bfea21ffaf8db1b905b9eda6646e67b2708969ba71d9f0e746af4003cd3",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/Interpolation.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/Interpolation.lean",
+      "sha256": "2e268d14ed41f807ba1e3f4d05b162a1afe64643d32312382c0aeaeddbc7a986",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/LagrangeCoefficientHeights.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/LagrangeCoefficientHeights.lean",
+      "sha256": "2ed1d8c2b81959c67c48dfaa8a8305be570ea4d70d7b93b6f8c5cbebf5dc16b0",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/LagrangeCoefficientMachines.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/LagrangeCoefficientMachines.lean",
+      "sha256": "9195af282c1cb12d4d9dd96a0178a66e867258af0003be3a459a134f8763612a",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/LagrangeRecovery.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/LagrangeRecovery.lean",
+      "sha256": "43e36c13c0d7e97b0464a5e6cf32bc223b280ab417ea5a9e2402fa8820891132",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/LagrangeRecoveryListSemantics.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/LagrangeRecoveryListSemantics.lean",
+      "sha256": "f090fec7a2d9882cb382c42f208301f7719c32300ecf59819c4407c2bcfac485",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/LagrangeRecoveryMachines.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/LagrangeRecoveryMachines.lean",
+      "sha256": "da7ae1805692fb58e0fd2295e1ad3d050fa3b671c87040db54f717bdaf5c12a7",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/LinearFactorCoefficientMachines.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/LinearFactorCoefficientMachines.lean",
+      "sha256": "06470f0af0d4e41756815e10acd911e50883cbed0ebd86d1f8ef3e9bfc8d9a70",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/ListCodecMachines.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/ListCodecMachines.lean",
+      "sha256": "a0b3565a5f92120f60f855049dcffcd7296877cdc1fc5d2a38699d511341f8d5",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/ListContextFilterMachines.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/ListContextFilterMachines.lean",
+      "sha256": "289ca46f90723cc6a635b7a04fbbc00d3c3c65eb13eec394c35ea20252723092",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/ListContextMachines.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/ListContextMachines.lean",
+      "sha256": "253cec6fbff6e81274deee0543a053c70887d5d58d78e922004326971ceecc92",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/ListDecompositionMachines.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/ListDecompositionMachines.lean",
+      "sha256": "6703245a03b094e7e6d460863f55154df1bebf6985283acd490d815ca40c3115",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/ListDedupMachines.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/ListDedupMachines.lean",
+      "sha256": "057ad400b5b57d12430d5d157e62dfae9ecf768d4917a4414ed5c5c73870bc01",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/ListDropMachines.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/ListDropMachines.lean",
+      "sha256": "c04f0b346b3240fec8eca06f257b60042c61bb8e8a02bba2b45efde8d3709ec9",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/ListFilterMachines.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/ListFilterMachines.lean",
+      "sha256": "8ef4f254f1c6850a498921b54a57d8ab7b586bcb47b1411c211f94970a520e83",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/ListFlattenMachines.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/ListFlattenMachines.lean",
+      "sha256": "d75167c79861d614976405a75895f4c4763139132cb1f18ddab5359367be8861",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/ListFoldMachines.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/ListFoldMachines.lean",
+      "sha256": "337bdd5defbaba0375bea31af69555d59d678e5d318152b5042ed6f2f53023a3",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/ListHeaderNormalization.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/ListHeaderNormalization.lean",
+      "sha256": "798f51636c4c8d12aa6e19f9e3689afb62b9711e5b9eba3c2082d1b0962f6275",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/ListIndexMachines.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/ListIndexMachines.lean",
+      "sha256": "464b0717505705459280ab7b0b2e44fe727f18aa8fae87017fedc9159c2bac63",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/ListMapMachines.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/ListMapMachines.lean",
+      "sha256": "9216789c24d0a79ca580d3b1274d8d2be14a7cfab8a972a9b0fa2da4010a576c",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/ListMutationMachines.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/ListMutationMachines.lean",
+      "sha256": "cef27dcb4ac68076c6a87d0817fb0bc77ed2b16e019ef62625f60fe9a7252593",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/ListPredicateMachines.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/ListPredicateMachines.lean",
+      "sha256": "c4a67730b1050977b36fbe826c88d3d5bdaffda3189ed5a99fc8fcd0f8b2d7ba",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/ListReverseMachines.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/ListReverseMachines.lean",
+      "sha256": "9db299773f5dbe11d59daa5044f7ae9c1ecc5d5f7ac7ac43256e3555786e5e9b",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/ListUnaryLengthMachine.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/ListUnaryLengthMachine.lean",
+      "sha256": "82b6274ac154f8b9fc8795333ce90b5b09c0dd8dbd9648c2c0a74a03eef49694",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-homomorphisms/PlanarHom/MachineCodeTransport.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/MachineCodeTransport.lean",
+      "sha256": "d1a99167fa4964957375331c73b94ac345d073cad1f460c66e0699e18a133402",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/foundations/PlanarHom/MachineComposition.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/MachineComposition.lean",
+      "sha256": "80686bb5df7bc8ab06d0c8f389b4afd57591432143cb9a07c641d2a4c6a95934",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-homomorphisms/PlanarHom/MachineOutputTransport.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/MachineOutputTransport.lean",
+      "sha256": "4502ae7d383300142fc48f061c9e73f6652b7e9e7ee0b319a100bd687de9dd03",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-homomorphisms/PlanarHom/MachinePairing.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/MachinePairing.lean",
+      "sha256": "5fceae9757c6ef3e4cc1b4d2e8b11049d43ddb6914b47254d20681ae545aeedd",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/MarkedOccurrenceCount.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/MarkedOccurrenceCount.lean",
+      "sha256": "2a91257369c966664e8bfd21b44c47ed9fba6d7cbf34c5aebf67e0cac4756c94",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/MaterializedFieldHeights.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/MaterializedFieldHeights.lean",
+      "sha256": "55874f77d003407cb8758774a86e2423812727c2e8a26707503033536f0bd5ab",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/MaterializedFieldListMachines.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/MaterializedFieldListMachines.lean",
+      "sha256": "f7c677b9efd853ce43f8fe485650d48b7f5b3046f482c7b2636d0d8848c68012",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/MixedEvaluationPromises.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/MixedEvaluationPromises.lean",
+      "sha256": "3f4d4884be82474713c4c653ddedcbe4c7e4f1ba06a911053eaaacd62057b139",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/MixedInterpolationRecovery.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/MixedInterpolationRecovery.lean",
+      "sha256": "f8ebc56e63a147fcdcd958130d652f4d745f2adca160fdf1f20d983f0b440166",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/MixedParallelCode.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/MixedParallelCode.lean",
+      "sha256": "aeaf2b97fda0ca8cf360620802380b4490757fa0838979af5b3ce61b3ce1df25",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/MixedParallelFinalize.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/MixedParallelFinalize.lean",
+      "sha256": "d3fdbe5affc5b16fe64d0d40d721867334f180b1d23744df284e7fed9fbb8c04",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/MixedParallelLoops.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/MixedParallelLoops.lean",
+      "sha256": "ab07d47a70c6573f640ab8f14525b42a1cf00ed864ab851d0cb6b0c1a2e56f3f",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/MixedParallelMachineCore.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/MixedParallelMachineCore.lean",
+      "sha256": "98a3f4cd56e7fc57a145299dc9799ed514867b9bbdfde04ca41413f509408f44",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/MixedParallelMachines.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/MixedParallelMachines.lean",
+      "sha256": "9f2e158e36468786b9507b157fe878b4b45f09eef416eebb4fbeedd857079b91",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/MixedParallelRuns.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/MixedParallelRuns.lean",
+      "sha256": "37d1cf1bdee67ca2439b91cf917c1aac8e5f58193a8c0ec2be427d688bad4696",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/MixedParallelSemantics.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/MixedParallelSemantics.lean",
+      "sha256": "a2beb0092d8fd170fef0f367f305b1a4aa554381398b56aaf1565fdaa233c8b4",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/MixedPlanarCode.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/MixedPlanarCode.lean",
+      "sha256": "7fb40739b23b9488e17696687338f10083d58e194b3e6113b40833279d67d35b",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/MixedProductSemantics.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/MixedProductSemantics.lean",
+      "sha256": "c168f487172e8e13df7ad2bb042b66686b156093b9982646bc1da0b001f1f213",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/MixedProductZeros.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/MixedProductZeros.lean",
+      "sha256": "ae34d25d819067cf926e9edcb440195d6876723a54e3767e7468ea9f1be7dfc4",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/MixedTotalEvaluation.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/MixedTotalEvaluation.lean",
+      "sha256": "16496c2fba86816b95a7fe2b655517ae6c78183391d203061eedc7579d772b7b",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/MixedUnaryParallelMachines.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/MixedUnaryParallelMachines.lean",
+      "sha256": "aa271ff90fb261d9c8a627cebeec6191d8d17143779b5000bc24459f718204a7",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/Moments.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/Moments.lean",
+      "sha256": "c0453223943140164f02592fa7a5bf1d7a0c860021d3a38126e014d1000cfa33",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/NatCanonicalizationMachine.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/NatCanonicalizationMachine.lean",
+      "sha256": "e56426ad8215dfb73a856b3cdb52d107f804f4d8db1eed4f5da29211e3710ba0",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/NatListSumMachines.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/NatListSumMachines.lean",
+      "sha256": "73636cfe56903bcd61cddc1571d33032ce654b50792478f015fa27d9a5a5f8b2",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/NonadaptiveReductionCompiler.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/NonadaptiveReductionCompiler.lean",
+      "sha256": "ef592c7ad7d8b67723d9541ca763009d065ea102c82c5e6acccdc915e7f4831f",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/NondeterministicBlockSimulation.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/NondeterministicBlockSimulation.lean",
+      "sha256": "b3cf9600c352c0f120f48cc1686debfb815c3f602918f320cf78eb660dafa4c4",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-homomorphisms/PlanarHom/NondeterministicCertificateBridge.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/NondeterministicCertificateBridge.lean",
+      "sha256": "a39acf6104db05aea4f623adbcf980b0414e2ea0d2af668695d69d93fe249b58",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-homomorphisms/PlanarHom/NondeterministicComputationTree.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/NondeterministicComputationTree.lean",
+      "sha256": "36761f90acd8939426f24baa30fa0066bdfbbef6cd1ddf4d5039c1982401c047",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-homomorphisms/PlanarHom/NondeterministicReplayCompiler.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/NondeterministicReplayCompiler.lean",
+      "sha256": "0664153381c6df56688162a19c0895c1c4826105184b233f7bee016823780d13",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-homomorphisms/PlanarHom/NondeterministicRunCombinators.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/NondeterministicRunCombinators.lean",
+      "sha256": "f36796c4773fddfde6d067cf99c8e9ebcaae9865f0ae7580bc033ff8ab2f5700",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-homomorphisms/PlanarHom/NondeterministicSharpP.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/NondeterministicSharpP.lean",
+      "sha256": "e6460a2a06e279beb74dc3dc21c7191d8035a471c178823876d5f219e51516b9",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-homomorphisms/PlanarHom/NondeterministicTM2.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/NondeterministicTM2.lean",
+      "sha256": "5054b6b3a6fe14a12ae9aaf1b693bd45328eec079f722353ccc02c09d992e4fa",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/NondeterministicTM2SpaceBounds.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/NondeterministicTM2SpaceBounds.lean",
+      "sha256": "c7e8919301ea23584e86af3a910f1012243fed41504d356faedfe37b1c416799",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/OccurrencePfaffianListPrimitives.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/OccurrencePfaffianListPrimitives.lean",
+      "sha256": "6fa3b3996657ffecdb9202b287ff2b8771422358fab849f4552c3433462383b7",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-homomorphisms/PlanarHom/OracleAccounting.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/OracleAccounting.lean",
+      "sha256": "b012b3ce93f07614ce1d7e22df8134ff224bad6145aca4a0f74fadd3d8afde0a",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/OracleListBatch.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/OracleListBatch.lean",
+      "sha256": "48dd0326fb6667b87a564183e7495afd82c189658d25aad38468b5d40a8907e7",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/OracleOutputAccounting.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/OracleOutputAccounting.lean",
+      "sha256": "ec3293db2627aa5a9805f15eaefb6412139c5b1aa1f45e55a9d8ff4eaac5a934",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/OraclePostcomposition.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/OraclePostcomposition.lean",
+      "sha256": "1b130cd6afbd3b2c5cc84d7dcc505e181230d5f796d4698995885b52308314fa",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/OraclePrecomposition.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/OraclePrecomposition.lean",
+      "sha256": "05034d29d5bacbdb655b5c4a73ecbab1ee3fe239d9d02af1c3e2dce7fcc52558",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-homomorphisms/PlanarHom/OracleReductionComposition.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/OracleReductionComposition.lean",
+      "sha256": "2610e409a37a29d932c1ac0aa29e7b64ade13fb3a324f43f93fd8cb4a8be14e1",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-homomorphisms/PlanarHom/OracleRunAccounting.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/OracleRunAccounting.lean",
+      "sha256": "ebb42bdd0f9a7c6318847fc43036af1fdb4fd5880161ef5f5d363603605262cc",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/OracleRunExtensionality.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/OracleRunExtensionality.lean",
+      "sha256": "23ce86a49be3a952fd6daacd5910effb3a281cd600971e5d0ff0503f8918be98",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-homomorphisms/PlanarHom/OracleSubstitution.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/OracleSubstitution.lean",
+      "sha256": "df76a99bf7200f4fb51270de63d15d23ad2bfa19b44419d3f49d7a80aa296fe0",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-homomorphisms/PlanarHom/OracleSubstitutionOnTrace.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/OracleSubstitutionOnTrace.lean",
+      "sha256": "ece41b5273a12dae6da788087bd9e2144c6f6e57905d79c3bde2c6561dca8d55",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-homomorphisms/PlanarHom/PairProjectionMachines.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/PairProjectionMachines.lean",
+      "sha256": "98da405e9114093f1215ee3ae63d0659767193d12e40bab88dcb34c1693c7411",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/ParsimoniousBooleanProgram.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/ParsimoniousBooleanProgram.lean",
+      "sha256": "768c325b1ccde97fb644a8d1253765122b4efc55a30f2fa22fe81d7ebf34a2b7",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/ParsimoniousNorCompiler.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/ParsimoniousNorCompiler.lean",
+      "sha256": "92bf45a5e105a881e53f9fa31faf67d029921a3c567be0956146b295562e5155",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/ParsimoniousNorOneInThree.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/ParsimoniousNorOneInThree.lean",
+      "sha256": "032edd3f7dfeca7820e06e6b335703429ad579c20157d275d5142eabe0cbb64b",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/PartitionOutputBounds.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/PartitionOutputBounds.lean",
+      "sha256": "8b65a50d29477395149230b21fb42b7b31dd76e72371864ea1b3e7b036dc1a2f",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/PlanarCorridors.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/PlanarCorridors.lean",
+      "sha256": "d9aea967d2c3c2f55d878a8a5f5554b8730d2bf1fc4d9dd03b06d10cfb4fcbf1",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/PlanarEdgeOperations.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/PlanarEdgeOperations.lean",
+      "sha256": "cf600d00269828acdd21c0a64f542cf08c6b3bcad5331227e40b1e681f3b48bb",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/PlanarEmbedding.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/PlanarEmbedding.lean",
+      "sha256": "aa92820a4a6dffdbcd561794c1efc5253647a146f2efd7a7ab784b9a22ac3a0a",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/PlanarFaceBridges.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/PlanarFaceBridges.lean",
+      "sha256": "3954b06db253efeb887b40caec5a3b2d96e5b3e17e7c3f2ec5ac2f6bbecb2d4a",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/PlanarGraphCode.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/PlanarGraphCode.lean",
+      "sha256": "658d746f41d337ca67158063e46db2e4e9eda57a402c0be8ceadf906a847ef5b",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/PlanarNeighborhoods.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/PlanarNeighborhoods.lean",
+      "sha256": "ab90e0be54c4b4ca88129e880b08d6ec8a94f5f171eb93e5d6d2914e11591d96",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/PlanarPolygonalDrawing.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/PlanarPolygonalDrawing.lean",
+      "sha256": "28032271e714bd29b045f5f5a555bb544a89cabcd6eaa576655db99fe80b3933",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/PlanarPolygonalization.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/PlanarPolygonalization.lean",
+      "sha256": "29a7de4e772cb300f33f7c40e831c8c9cfbc63c1a09a0808b64499f68ecc67fd",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/PlanarRadialTails.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/PlanarRadialTails.lean",
+      "sha256": "0ff427e7071fa00158882e2af2e666325bdd552739da3ab81fcee9454ba12b6c",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/PlanarRibbonExistence.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/PlanarRibbonExistence.lean",
+      "sha256": "b1506e4486f6cef7fdc00fa37028b37e141076c404993dd49895eef7bdd4a14f",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/PlanarRibbons.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/PlanarRibbons.lean",
+      "sha256": "0eda2128be3a106f27a1dc1367b7c2fb8e59845074585e4348917fd264cac4dd",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/PlanarSlitOpening.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/PlanarSlitOpening.lean",
+      "sha256": "d51b177029d6c019ae9b2ac812d29bb993277b091e5b17a33c796a8ae3ab1186",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/PlanarTransport.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/PlanarTransport.lean",
+      "sha256": "01aa23e0b1adbd74251def3626c5ce0adbc5e647aead37908fe1496b872c89ac",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/PlanarTruncation.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/PlanarTruncation.lean",
+      "sha256": "435cab5bef0c6cc16b921bd9c0d25f5fbf675dae61e7f632d1f508c0ac2c9741",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/PlaneAffineNormalization.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/PlaneAffineNormalization.lean",
+      "sha256": "83cc5593812c20ab7ebbeb1d0dc937e3c319d8e0a4b8f7c96b01790201dbc212",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/PolygonalArc.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/PolygonalArc.lean",
+      "sha256": "5c2af6db8ab164f662cbe87c1ba47246ece2318629d18196951a7d7b9c1c8aa0",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/PolygonalAttachments.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/PolygonalAttachments.lean",
+      "sha256": "0f25843362e63a65ba5976a4f760d48b497a78314ff39f8d457d68951de49f47",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/PolygonalBandGluing.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/PolygonalBandGluing.lean",
+      "sha256": "14931853fc1e1217eea917b1dd9fdd72fb10a2671d0b914c1aa13c249de24323",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/PolygonalClosedStrips.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/PolygonalClosedStrips.lean",
+      "sha256": "00c54db6c0ccfd68c2164582e201d6bf0b25f926f3e0318dc2981465e2b3205d",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/PolygonalConnectivity.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/PolygonalConnectivity.lean",
+      "sha256": "0acb600f42d9aac23e0e7dfe869c8f923db71a732290321012e658fe64f48d3b",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/PolygonalDrawingIncidence.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/PolygonalDrawingIncidence.lean",
+      "sha256": "c1121653f77c23fcb6752baf35f5f467a6a37c474f2c30479f7efa5824db3113",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/PolygonalEndpointIntersections.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/PolygonalEndpointIntersections.lean",
+      "sha256": "f376977fa2e19bcfb22b91d2a7bfefa96d49a8662ea13d1c9d27dc19b88b00b4",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/PolygonalFaceAccess.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/PolygonalFaceAccess.lean",
+      "sha256": "51474e286a5d51c27380ce97fd77be76e5f5396183e447e736b3afd04c00318c",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/PolygonalFiniteIncidence.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/PolygonalFiniteIncidence.lean",
+      "sha256": "61eb3e531eba8056da5e3c3531bb1ad19b2ca57863ed4bbb4f4da615e0e4c7eb",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/PolygonalHostFree.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/PolygonalHostFree.lean",
+      "sha256": "26b0ea92195e3bec1b0e31a8bb527c4319aa54b2c85bfa251d97f60dd451f491",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/PolygonalMidpointRefinement.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/PolygonalMidpointRefinement.lean",
+      "sha256": "9a125988806bebdefe9aeefb918afd35f5139a4f38689490d7b1133a143ba776",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/PolygonalNormalAssignment.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/PolygonalNormalAssignment.lean",
+      "sha256": "d6130040b3a2f6ddb16edb101fb81530f9e3842d4f088ba5758124aeead70d74",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/PolygonalNormals.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/PolygonalNormals.lean",
+      "sha256": "2cd9f5e0e255b43fbddbcc5397a8cb06ff85235e2ea248e68bfc13df9349d562",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/PolygonalRibbonAssembly.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/PolygonalRibbonAssembly.lean",
+      "sha256": "549de69421e131f46c647ff30de921726f37b4f5813d09dbe1f0189b15f71179",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/PolygonalSegmentIncidence.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/PolygonalSegmentIncidence.lean",
+      "sha256": "f2ba7004c32637d2ca3aa7e46080724963940024eb23ce2469dfc8c3beae9bb6",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/PolygonalStripCompatibility.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/PolygonalStripCompatibility.lean",
+      "sha256": "df085242d4f8e49ca3c1463e744b236fd9fe79dc4fbdacee46ee467251503f8f",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/PolygonalStrips.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/PolygonalStrips.lean",
+      "sha256": "796c8ef67b44eaefc3bbe1275e9a66d3a30738e88029e57a6a29778a6404885c",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/PolygonalTubeSeparation.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/PolygonalTubeSeparation.lean",
+      "sha256": "85c4fb063a9430be9d14147fe6e2e4d76fb530c46d15304a6987f8d88b4a2cb4",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/PolygonalUniformWidth.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/PolygonalUniformWidth.lean",
+      "sha256": "d368b56e577b5732143e4cc8b0cfbc3313994677f3c4a626860693ae2615f561",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/PolynomialChoiceExpansion.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/PolynomialChoiceExpansion.lean",
+      "sha256": "ce8a921c2987c73e493e1142616c8bf08d8a070c394c7a98aac3247997b8e30a",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/PreparedRecoveryCorrectness.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/PreparedRecoveryCorrectness.lean",
+      "sha256": "4ad9bb41f2a83435ea772bf5cfbe3bbc6362de09c19b8afe29e70762e99eba46",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/PrescribedDomainTyping.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/PrescribedDomainTyping.lean",
+      "sha256": "fa37a53f82cfb97293eb7b415bff2ade309a9bd61aecbf5cd61c94bb1ceddd98",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/PrescribedDomains.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/PrescribedDomains.lean",
+      "sha256": "b8dcbf0675263be5c9437b31aa83d41c3a83f49b243bce64e9e5b64a75e1ea32",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/ProductClassRecovery.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/ProductClassRecovery.lean",
+      "sha256": "4b625505d59a96446c23d0b1c24e4337cfcc07a6fc63fb708f998a63331a65f2",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/ProductCompatibility.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/ProductCompatibility.lean",
+      "sha256": "5a0d19f3070f78d9b308cbc3e5ce1eb104bd1c7e70a6160864f28018963025a6",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/ProductInterpolationPreparationMachines.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/ProductInterpolationPreparationMachines.lean",
+      "sha256": "7b3ccb230255bf7d3fcfa8346025c89175b649aaf684224749258adc5b397e61",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/ProductInterpolationReductions.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/ProductInterpolationReductions.lean",
+      "sha256": "8b9a7b71278db7294ab712c5ccf7770442bc34ca4d5fbbc5f4992ba559ea3b32",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/ProductRepresentativeMachines.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/ProductRepresentativeMachines.lean",
+      "sha256": "b1ec3205244e28737a1eb1f09f33e6c2bf677f3c871cfc906b69998dff1d9bb4",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/ProductRepresentativeSemantics.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/ProductRepresentativeSemantics.lean",
+      "sha256": "0c70ddf274be080bb6b64f181870553557c2e796c45b9c02a60d063f5aaa6307",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/PromisePolynomialTime.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/PromisePolynomialTime.lean",
+      "sha256": "471feee9b78d61783c7a13d057013a9786d63bd19cdafcf2a3ab3017ce96d430",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/PromiseReductionTransport.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/PromiseReductionTransport.lean",
+      "sha256": "3143e16d4c81af8c5f0e457b783c74842cdb22bec35220369bf5760658dcbb63",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/PromisedFPReductionClosure.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/PromisedFPReductionClosure.lean",
+      "sha256": "db3ff09a9062adc9ff8d84a85e87e42c1eaf95fe199ff37e971316277cd74348",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/PromisedSharpPHardness.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/PromisedSharpPHardness.lean",
+      "sha256": "9dca615274c1de200138f4bc3615f2786dd586a44081ccb9e23c92a716c49bc9",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/ProperColoringNaturalReduction.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/ProperColoringNaturalReduction.lean",
+      "sha256": "7c9f6344583e4163150915f598a0f94e1d6f111caa18741584be2f3fe728d100",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/ProperColoringPottsReduction.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/ProperColoringPottsReduction.lean",
+      "sha256": "4b252cf3bd35f0b947523964b53a5d4d863f4b3f5a8d61bd143609e61de0d0a1",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/RationalCircuits.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/RationalCircuits.lean",
+      "sha256": "acddd0edb48ccf7873c4bf87f88296c60f96d2a08f745e18b70e09696c361a42",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-homomorphisms/PlanarHom/RationalMultiplicationBits.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/RationalMultiplicationBits.lean",
+      "sha256": "1f98671592e67ff55797e4e767ee297dff509250cfe2a8a5d3886e10090be673",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-homomorphisms/PlanarHom/RationalMultiplicationMachine.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/RationalMultiplicationMachine.lean",
+      "sha256": "8154baa753c8aac2e696c550c4cf71d8f4e00dc6005cfc083ec5fa7acde8d7f0",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-homomorphisms/PlanarHom/RationalNormalizationBits.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/RationalNormalizationBits.lean",
+      "sha256": "2a99a9de54f0c31a58ba2ee2472bafe65cb566370358d8470ff513175745f283",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-homomorphisms/PlanarHom/RationalNormalizationMachine.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/RationalNormalizationMachine.lean",
+      "sha256": "63e79e8e9ce348b3696cf4e3b89306a37cef4dd7b744525c69dc21eb10167e47",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/RawBooleanListMachine.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/RawBooleanListMachine.lean",
+      "sha256": "c297da98b850683be57d374fe3741da5d2568205cafa49a5525a8e02eb127d38",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/RawGraphTransformMachines.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/RawGraphTransformMachines.lean",
+      "sha256": "9ff12ff17e736b5ba1f7b274e2711dd03b564893693475706ad1243249df13dc",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/RawPartitionOutputBounds.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/RawPartitionOutputBounds.lean",
+      "sha256": "cae0601e45fe918a12e3c0ab53b99201a1f4c71931ed3813642149fc64faa5f1",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-homomorphisms/PlanarHom/RelationalStackTransfer.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/RelationalStackTransfer.lean",
+      "sha256": "68f06fb98bf1afa5598b62ae0f46543979a17561178295d309b85a957ddac0ba",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/ReplicationIndexEquiv.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/ReplicationIndexEquiv.lean",
+      "sha256": "2b73b745cd846233e52ae62a6869b1694829a7bd21ab87983c6374f8bbfb94e7",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/ReplicationPlanarity.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/ReplicationPlanarity.lean",
+      "sha256": "adc220332b2f87cd047a8bfff13a25c1c9a934c19f296dee070cb77b0abe65c8",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/RepresentativeWordCertificates.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/RepresentativeWordCertificates.lean",
+      "sha256": "3f17c745b518539c200686f28746fe1e156548a038e8fdadfdd0e9a551f9a1d5",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-homomorphisms/PlanarHom/RestrictedIterationMachine.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/RestrictedIterationMachine.lean",
+      "sha256": "a60a850bd403c56d03f225e6fc458209b2bb1f59697089bdf24054088779c096",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/RestrictedListFoldMachines.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/RestrictedListFoldMachines.lean",
+      "sha256": "6e819a5e33a6a85369da0340196b3767e9976549af43fc2fdc5f4d1f7267dba5",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-homomorphisms/PlanarHom/ReturningBitSubroutine.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/ReturningBitSubroutine.lean",
+      "sha256": "4827c1936ed804afd61e3b9b54dbffd7f0212f82eb129ea2e2d5137ac8d96737",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/RootedAttachment.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/RootedAttachment.lean",
+      "sha256": "c36ea11eff11ca6393062bd70b5d7a5fe7f4e244ea6907d4f7a5edd427b0cbf5",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/RootedAttachmentTransport.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/RootedAttachmentTransport.lean",
+      "sha256": "a49fddb355a4a8ac29e184c0000148c0021823b8346f48c152866036be1c16da",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/RootedCodeMachines.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/RootedCodeMachines.lean",
+      "sha256": "03b14ce5b5cf047d6ab78de0cead1dff9765ba7ce27970273fad35492b7fc10b",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/RootedCodeNormalization.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/RootedCodeNormalization.lean",
+      "sha256": "dc65e476af85104cdbb853671cd072b070920dc9146634bfe2b3ed4513992834",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/RootedCodeSemantics.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/RootedCodeSemantics.lean",
+      "sha256": "1650eb61c5f13db35209bd06cb066fd62be139c5f17690cbb1790a23c470e477",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/RootedGadgets.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/RootedGadgets.lean",
+      "sha256": "227c654038562461b9fe898b6a8f089492ebab1e57471043939036fe6a2d6ffa",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/RootedHomogeneousSemantics.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/RootedHomogeneousSemantics.lean",
+      "sha256": "d4302b46722007c0a27ae0e2d27a6925626d8bfce91fe79722cc8edae4249376",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/RootedPlanarity.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/RootedPlanarity.lean",
+      "sha256": "adc47c8223dafdcddcc8172662aa77c00c3b22b51636823a13d5cc394d99ba1c",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/RootedReindex.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/RootedReindex.lean",
+      "sha256": "84a773e3a6188f061d0e2b2e1688114a049317c9135ec93493a45770b613c0bc",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/RootedRestrictionIdentity.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/RootedRestrictionIdentity.lean",
+      "sha256": "cfaa2b0adb4d9a0eefe37b2d2771c6d599f6a5967fb289dd8f3af42cd62876c5",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/RootedSignatureSpan.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/RootedSignatureSpan.lean",
+      "sha256": "ff1a3a9d9309a76d839e112f617206c138e5b148cf9c0d0502ddfaae8fc61e85",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/SegmentCollapseData.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/SegmentCollapseData.lean",
+      "sha256": "3f9cd336788b3be1e13f33f311be01c5c3cf6c9e008752ae94ab213c425480c0",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/SelectedLabelOracleMachine.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/SelectedLabelOracleMachine.lean",
+      "sha256": "9fd43a668e0750569843f0b35dfaebebd3a8a9c476740f601b5cb05c4097e60e",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/SelectedOccurrenceWords.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/SelectedOccurrenceWords.lean",
+      "sha256": "726d937509de38cf331b62c1b0f86e9071234fd9d74f982fb24dee70bf12115e",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/SelectedProductClassSemantics.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/SelectedProductClassSemantics.lean",
+      "sha256": "821c9092b087e3c9705be3c145d9b7c271a5b353d154ce1aebe3152e7512a60e",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-homomorphisms/PlanarHom/SharpPBridge.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/SharpPBridge.lean",
+      "sha256": "56854fced7f02ccca9fc224a68b8a85a3ce553ed271556bfd38fe10054e409b4",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/SignedIntegerAdditionBits.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/SignedIntegerAdditionBits.lean",
+      "sha256": "f3c22d28f408023b7d62b1a820ef35e230e83677d09c91a652d1654b3090df2a",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/SignedIntegerAdditionMachine.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/SignedIntegerAdditionMachine.lean",
+      "sha256": "8cb9d50dada1fb4c46b384809af78ee5228f6d22b7124d78b4262df2d531ad83",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/SingleTapeNondeterministic.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/SingleTapeNondeterministic.lean",
+      "sha256": "ee4157b8209e617495144f86b77986bc1355154b0073644e1d4a5c075c719a2c",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/SingleTapeSharpPBridge.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/SingleTapeSharpPBridge.lean",
+      "sha256": "7ed755a22e50cef99dc2c91e6b5277b1fd1faedd3c6fa01b4031f08604329bf4",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/SingleTapeSharpPHardness.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/SingleTapeSharpPHardness.lean",
+      "sha256": "daffc5a5bb138b21fce2424855fd56c5abe18fc9905ce9a52d63871b5ea0826a",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/SingleTapeToNondeterministicTM2.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/SingleTapeToNondeterministicTM2.lean",
+      "sha256": "bbd6c857acc24a104ccddb08615560f42f53bb181d69012c7497821b62738aa4",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/SourceSimulationOutputBounds.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/SourceSimulationOutputBounds.lean",
+      "sha256": "a43a0c5df5690a90afc5fb61f4b6cbf9528f0adda1bbcf70bf97373142e543c7",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-homomorphisms/PlanarHom/StackTransfer.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/StackTransfer.lean",
+      "sha256": "e81eb49b97d6e4aa07bfc27b240b926872cc596b0ea7276bd4bd42e314e23482",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/StructuralCodeNormalizers.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/StructuralCodeNormalizers.lean",
+      "sha256": "36e56f5958486cde25d82de6765dfd54e2626b9bbe93976189aa7bcbd928fbb4",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/TM1FiniteControl.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/TM1FiniteControl.lean",
+      "sha256": "8141e74378c6657c0583aa7f8f0b836e658c547bd2518ec7f289953e50630261",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/TM1PrimitiveTimeBounds.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/TM1PrimitiveTimeBounds.lean",
+      "sha256": "b0d3f88ab2bf2d21d0ff9e0f5cd56128c3a6b0a6333c0f4cc33577bca22a0be9",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/TM2SingleTapeClock.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/TM2SingleTapeClock.lean",
+      "sha256": "181539bbc39b60421f71ddf664ba4315d49d3cc124496e685718f49ac35cc6e0",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/TM2SingleTapeCompiler.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/TM2SingleTapeCompiler.lean",
+      "sha256": "c23eecc5f51fa3d8c15c93d760517ac62032f6805a09e58bcbb2088b9d6156b9",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/TM2SingleTapeCounting.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/TM2SingleTapeCounting.lean",
+      "sha256": "f71b2ee5f845f349a267c6744d63c843a158c67d27562289151d31cc1eb4281f",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/TM2SingleTapeInputOutput.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/TM2SingleTapeInputOutput.lean",
+      "sha256": "efe2b6e9477567ddbbef90dd3b3100b684fabe18fe6382f32aed976d3fed0854",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/TM2SingleTapeLoading.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/TM2SingleTapeLoading.lean",
+      "sha256": "6dd8b4a800053a40f5701e72a33e72e6fb428b86e68f4b2b4721c0853592b2bd",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/TM2SingleTapeLoadingRuns.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/TM2SingleTapeLoadingRuns.lean",
+      "sha256": "66e0ec44e0bc8f578fec13c3ed90fbe51298fe0563040b2a26b6c58ebeb27b59",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/TM2SingleTapePrimitiveRuns.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/TM2SingleTapePrimitiveRuns.lean",
+      "sha256": "06c06d6df7feacf6c496f70081af91c75366a0790e301a5c8679238ffa3aeed8",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/TM2TapeBoundaryRuns.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/TM2TapeBoundaryRuns.lean",
+      "sha256": "e4b4762e68db2891390c579ec75d9a662a2f80890f1098e0381eca8003302b56",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/TM2TapeScanBounds.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/TM2TapeScanBounds.lean",
+      "sha256": "4873c165e159991a22b1f5867356bb506aade2820188f0db4bca1e10268136ee",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/TM2TapeStatementBounds.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/TM2TapeStatementBounds.lean",
+      "sha256": "b95fe005ac8dff529bccd9141958d3d47f09639edeb3e3c81cdb8091fe7409bd",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/TapeMirrorCompiler.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/TapeMirrorCompiler.lean",
+      "sha256": "93739a06c9029e68ee701e8c9beee0290bf5b55a81fd66d9d119cf7b13b57d68",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/UnaryMarkedCount.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/UnaryMarkedCount.lean",
+      "sha256": "5a57715e971e505343fa367447711c94b7aa5cc45d303f8055c5901247b8b140",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/UnaryNatConversionMachine.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/UnaryNatConversionMachine.lean",
+      "sha256": "308e169926d0b395ad375f2714ba9ef5942326cdec105bd612b5b6f5266005f7",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/UnaryOccurrenceCount.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/UnaryOccurrenceCount.lean",
+      "sha256": "351addac96a5729d8aa34016f01abbb1dbef1476ce2256d3a2f569a558f9de65",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-homomorphisms/PlanarHom/UnaryPolynomialMachines.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/UnaryPolynomialMachines.lean",
+      "sha256": "bd3ceb96d678ea99516a8d379b6a02a3363cca1d6e39bc9c84ce81df250ef88d",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/UnaryRangeMachines.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/UnaryRangeMachines.lean",
+      "sha256": "923f57dad97d8d389e5eee071ff35b9a59d14c4d4b7596b0cb0f6f21a4995b29",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/ValidEncodedLists.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/ValidEncodedLists.lean",
+      "sha256": "53e219523c2eb31401dd87d0ad6b2b9c0c1eb16201820612c5c3de044aa0e50c",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/ValidEncodedWords.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/ValidEncodedWords.lean",
+      "sha256": "31be83ce1b0f7d5bbb17113f14ac504cc25c76df12457442b97317496dac1497",
+      "source_root_git_revision": null
+    },
+    {
+      "source": "projects/planar-machines/PlanarHom/WordFrequencies.lean",
+      "destination": "Vendor/CountingCore/PlanarHom/WordFrequencies.lean",
+      "sha256": "a8dfe8ed865d3e399177b254595a36664b478bf885a340b4da4f3323e755d3eb",
+      "source_root_git_revision": null
+    }
+  ],
+  "source_root_git_revision_unavailable_reason": "Fallback git rev-parse reports: fatal: not a git repository (or any of the parent directories): .git"
+}

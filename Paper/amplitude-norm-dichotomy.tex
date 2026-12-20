@@ -1,0 +1,4020 @@
+\documentclass[11pt,letterpaper]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{authblk}
+\renewcommand\Authfont{\normalsize}
+\renewcommand\Affilfont{\normalsize}
+\setlength{\affilsep}{0.5em}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\interfootnotelinepenalty=10000
+\usepackage{needspace}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{aliascnt}
+\usepackage{xurl}
+\usepackage[colorlinks=true,allcolors=blue!45!black]{hyperref}
+\hypersetup{
+  pdftitle={A Dichotomy for Approximating Quantum Circuit Output Probabilities},
+  pdfauthor={Chenghua Liu and Boning Meng},
+  pdfkeywords={quantum circuits, output probabilities, multiplicative approximation, counting complexity},
+  pdfsubject={Quantum circuit output probabilities, amplitude magnitudes, multiplicative approximation, and counting complexity}
+}
+\usepackage[capitalize,nameinlink,noabbrev]{cleveref}
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\crefname{lemma}{Lemma}{Lemmas}
+\Crefname{lemma}{Lemma}{Lemmas}
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\crefname{proposition}{Proposition}{Propositions}
+\Crefname{proposition}{Proposition}{Propositions}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\crefname{corollary}{Corollary}{Corollaries}
+\Crefname{corollary}{Corollary}{Corollaries}
+\theoremstyle{definition}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\crefname{definition}{Definition}{Definitions}
+\Crefname{definition}{Definition}{Definitions}
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+\crefname{remark}{Remark}{Remarks}
+\Crefname{remark}{Remark}{Remarks}
+\numberwithin{equation}{section}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\CP}{\mathbb {CP}}
+\newcommand{\id}{I}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\braket}[2]{\langle #1\mid #2\rangle}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\PGL}{PGL}
+\DeclareMathOperator{\SO}{SO}
+\DeclareMathOperator{\SU}{SU}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\ad}{ad}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\poly}{poly}
+\DeclareMathOperator{\Span}{span}
+\newcommand{\FP}{\mathrm{FP}}
+\newcommand{\SharpP}{\#\mathrm P}
+\newcommand{\NP}{\mathrm{NP}}
+\newcommand{\BPP}{\mathrm{BPP}}
+\newcommand{\FBPP}{\mathrm{FBPP}}
+\newcommand{\PH}{\mathrm{PH}}
+\newcommand{\PP}{\mathrm{PP}}
+
+\title{A Dichotomy for Approximating\\Quantum Circuit Output Probabilities}
+\author[1]{Chenghua Liu}
+\author[2]{Boning Meng}
+\affil[1]{Institute of Software, Chinese Academy of Sciences, Beijing, China}
+\affil[2]{University of Regensburg, Regensburg, Germany}
+\affil[ ]{\texttt{liuch.russell@gmail.com}, \texttt{mengboning2013@gmail.com}}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-1.5em}
+
+\begin{abstract}
+We show that the same dichotomy governs exact computation of quantum
+circuit amplitudes and multiplicative approximation of output probabilities.
+Fix a finite set of unitary qubit gates with algebraic entries and allow
+arbitrary ordered placements. If all gates are monomial, all preserve
+product states, or all become Clifford under a common diagonal one-qubit
+change of basis, then every output marginal is computable exactly in
+polynomial time. Otherwise, approximating a single output probability
+within a factor of $2^{m^{1-\varepsilon}}$ is $\SharpP$-hard for every
+fixed $0<\varepsilon<1$, where $m\ge1$ is the number of gates.
+The reduction queries only positive probabilities.
+\end{abstract}
+
+\section{Introduction}\label{sec:introduction}
+\clubpenalty=3500
+\widowpenalty=3500
+
+To predict how often a quantum circuit will produce a given output,
+we need only the magnitude of the corresponding transition amplitude.
+If the circuit $C$ implements $U_C$ and starts in $\ket x$, the
+probability of observing $y$ in the computational basis is
+$p_{C,x}(y)=|\bra y U_C\ket x|^2$. In earlier work~\cite{LiuMeng},
+we studied the complexity of computing $\bra y U_C\ket x$ exactly
+for circuits over a fixed finite library $G$ of unitary qubit gates
+with algebraic entries. Each gate may act on any ordered tuple of
+distinct wires of the appropriate size. We gave polynomial-time
+algorithms for three classes of libraries and proved $\SharpP$-hardness
+for all others. The same algorithms give exact output probabilities.
+Would more gate libraries admit efficient classical simulation if
+we asked only for a multiplicative estimate of $p_{C,x}(y)$?
+
+The interpolation step in our earlier hardness proof combines
+amplitudes from several circuits to recover a count. Whether the
+terms reinforce or cancel depends on their relative phases, which
+the individual probabilities need not determine. Even for a single
+nonnegative amplitude, an approximate probability can leave
+exponentially many possible counts. Suppose a Boolean formula $F$
+on $n$ variables has $N$ satisfying assignments.
+We evaluate $F$ reversibly on a uniform superposition of assignments,
+recording the answer in one bit and restoring the work bits to zero.
+After a Hadamard on each input qubit, every satisfying assignment
+contributes $2^{-n}$ to the amplitude of $\ket{0^n}\ket1$. The
+probability $p=(N/2^n)^2$ determines $N$ exactly. A factor-$K$
+estimate of $p>0$, however, may be any number in $[p/K,Kp]$. For
+$K=2$, the answer $1/2$ is valid for every $N$ between $2^{n-1}$
+and $2^n$.
+
+We use each estimate to choose the next circuit. In the example,
+adding a second branch lets us make the amplitude proportional to
+$N-k$ for a chosen integer $k$. If $N$ lies in an interval of width
+$W>0$, we take $k$ a distance $W$ below its lower endpoint. Then
+$W\le N-k\le 2W$, so a sufficiently accurate constant-factor estimate
+of the new probability lets us halve the interval. Since we query
+only positive probabilities, we can allow any answer at zero. We
+show that for every library outside the three classes, polynomially
+many queries suffice to recover $N$ exactly, even for approximation
+factors nearly exponential in the number of gates.
+
+\Needspace{7\baselineskip}
+\begin{definition}\label{def:easy-classes}
+A unitary matrix is \emph{monomial} if each row and each column has exactly
+one nonzero entry. It is \emph{product-preserving} if it maps every pure
+product state to a pure product state. A library $G$ has a \emph{common
+diagonal Clifford frame} if there is a diagonal one-qubit unitary $D$ such
+that $(D^\dagger)^{\otimes k} U D^{\otimes k}$ is Clifford, up to global
+phase, for every $k$-qubit gate $U\in G$.
+\end{definition}
+
+\Needspace{13\baselineskip}
+\begin{theorem}[Output-probability dichotomy]\label{thm:main}
+Let $G$ be a fixed finite library of unitary qubit gates with algebraic
+entries and arbitrary ordered placements. If all gates in $G$ are
+monomial, all are product-preserving, or $G$ has a common diagonal
+Clifford frame, then $p_{C,x}(y)$ is computable exactly in polynomial
+time. The same holds for the probability of any specified assignment
+to any subset of the output wires.
+
+For every other $G$ and every fixed $\varepsilon\in(0,1)$, approximating
+$p_{C,x}(y)$ within a factor of $2^{m^{1-\varepsilon}}$ on circuits with
+$m\ge1$ gates is $\SharpP$-hard under deterministic polynomial-time Turing
+reductions. The reduction queries only instances with $p_{C,x}(y)>0$.
+In particular, approximation within any fixed factor $K>1$ is
+$\SharpP$-hard.
+\end{theorem}
+
+The exponent $1-\varepsilon$ arises from taking disjoint copies of
+a circuit. For $t$ copies of $C$, the probability of observing $y$
+on every copy is $p_{C,x}(y)^t$. Since the combined circuit has $tm$
+gates, taking a $t$th root reduces the factor $2^{(tm)^{1-\varepsilon}}$
+to $2^{m^{1-\varepsilon}/t^\varepsilon}$. A polynomial number of copies
+therefore suffices to reach any fixed factor greater than one
+(\cref{thm:counting-transfer}). On the other hand, every positive
+probability is at least $2^{-2c_Gm}$ for some constant $c_G>0$
+(\cref{prop:algebraic-separation}). At factor $2^{2\lceil c_G\rceil m}$
+we can always answer $1$. These bounds leave a gap, for instance at
+$2^{m/\log_2 m}$ for large $m$.
+
+The three tractable classes have a common description in terms of
+postselection. Fix all but one input of a circuit in computational-basis
+states and postselect all but one output in the same basis. The open
+input and output may be on different wires. In each class the resulting
+map $T$ is either singular or proportional to a unitary. We call $T$
+a \emph{filter} if its singular values satisfy $s_1>s_2>0$.
+
+\begin{theorem}[Unary filter characterization]\label{thm:intro-filter}
+Let $G$ be a fixed finite library of unitary qubit gates with algebraic
+entries and arbitrary ordered placements. Then $G$ lies outside the
+three classes of \cref{def:easy-classes} if and only if a finite circuit
+over $G$ with computational-basis preparations and postselections
+realizes a filter.
+\end{theorem}
+
+Consider, for example, $M=\exp(-i\pi X\otimes X/8)$. Its placements
+commute and $M^{16}=I$, so on $n$ wires they generate an abelian group
+of order at most $16^{\binom n2}$. Preparing the second input in $\ket0$
+and postselecting the first output on $\bra0$ gives
+\[
+ T=(\bra0\otimes I)M(I\otimes\ket0)
+   =\diag\bigl(\cos(\pi/8),\,-i\sin(\pi/8)\bigr).
+\]
+Since $\cos(\pi/8)>\sin(\pi/8)>0$, this single use of $M$ realizes
+a filter. Thus \cref{thm:intro-filter,thm:main} give $\SharpP$-hardness
+for $\{M\}$ (see also~\cite{BremnerJozsaShepherd2011,FujiiMorimae2017,GoldbergGuo2017}
+on commuting circuits).
+
+\subsection{Consequences}
+\label{sec:consequences}
+
+Squaring a factor-$K$ estimate of an amplitude magnitude gives a
+factor-$K^2$ estimate of the probability. In the other direction,
+approximating a square root gives a factor of $(1+\delta)\sqrt K$
+for any fixed $\delta>0$. The argument with disjoint copies absorbs
+this change of factors (\cref{sec:assembly}).
+
+\begin{corollary}[Amplitude-magnitude dichotomy]\label{cor:probabilities}
+In the three tractable classes, every specified complex transition amplitude
+$\bra y U_C\ket x$ is computable exactly in polynomial time. For every other
+library and every fixed $\varepsilon\in(0,1)$, approximating
+$|\bra y U_C\ket x|$ within a factor of $2^{m^{1-\varepsilon}}$ ($m\ge1$)
+is $\SharpP$-hard under deterministic polynomial-time Turing reductions,
+even if the oracle may answer arbitrarily when $\bra y U_C\ket x=0$.
+\end{corollary}
+
+\paragraph{Classical sampling.}
+Even if a sampler never computes an output probability explicitly,
+we can estimate it by counting random seeds. For a polynomial-time
+classical sampler using fair coins and no postselection, the probability
+$q_{C,x}(y)$ of returning $y$ on input $(C,x)$ is the fraction of
+seeds that yield $y$. Stockmeyer's algorithm~\cite{Stockmeyer1985}
+estimates this fraction within a factor of two in $\FBPP^{\NP}$.
+
+\begin{corollary}[Pointwise multiplicative sampling]\label{cor:weak-sampling}
+Monomial libraries and libraries with a common diagonal Clifford frame
+admit exact polynomial-time classical samplers. For a product-preserving
+library there is a polynomial-time classical sampler that, on input
+$(C,x,1^p)$ with $p\ge1$ an integer, achieves
+$(1-2^{-p})p_{C,x}(y)\le q_{C,x}(y)\le(1+2^{-p})p_{C,x}(y)$ for every $y$.
+
+Fix any other library and any $\varepsilon\in(0,1)$. If a worst-case
+polynomial-time classical sampler satisfies
+\begin{equation}\label{eq:pointwise-sampling}
+ 2^{-m^{1-\varepsilon}}p_{C,x}(y)\le q_{C,x}(y)\le 2^{m^{1-\varepsilon}}p_{C,x}(y)
+ \qquad\text{whenever }p_{C,x}(y)>0
+\end{equation}
+on all $m$-gate circuits ($m\ge1$), then $\PH=\Sigma_3^{\mathrm P}$.
+\end{corollary}
+
+The exact sampler in the Clifford case works because the diagonal
+change of basis affects only the phases of the endpoint states,
+leaving the output distribution unchanged~\cite{AaronsonGottesman2004}.
+For a library outside the three classes, the factor of two from
+Stockmeyer's algorithm can be absorbed by decreasing $\varepsilon$
+slightly for large $m$. The collapse then follows from \cref{thm:main}
+and Toda's theorem~\cite{Toda1991} (see \cref{sec:sampling}).
+
+Our reduction may query exponentially unlikely outcomes. A sampler
+could omit such an outcome entirely at little cost in total variation
+distance. Hardness results for that error model often rely on
+anticoncentration and average-case hardness
+assumptions~\cite{BoulandFitzsimonsKoh2018,BremnerMontanaroShepherd2016}.
+
+\paragraph{Conjugated Clifford circuits.}
+The Clifford gate $T_4$ complements all four bits of an odd-weight
+string and fixes every even-weight string~\cite{GrierSchaeffer2022}.
+Karamchedu, Fox, and Gottesman~\cite[Theorem~5.17 and Section~6]{KaramcheduFoxGottesman2025}
+studied circuits obtained by conjugating $T_4$ and the single-qubit
+Paulis $\mathcal P=\{X,Y,Z\}$ by a common one-qubit unitary $U$.
+Assuming an infinite polynomial hierarchy, they ruled out efficient
+classical sampling with small pointwise multiplicative error for one
+choice of $U$ and asked which choices allow efficient simulation.
+For algebraic $U$, \cref{cor:weak-sampling} lets us answer this
+question by looking only at where $U$ sends the $Z$ axis.
+
+\begin{corollary}[Classification of conjugated $T_4$ circuits]
+\label{cor:conjugated-T4}
+Let $U\in\mathrm U(2)$ have algebraic entries. Let $G_U$ be a finite
+library of algebraic gates of the form $(U^\dagger)^{\otimes k}C U^{\otimes k}$
+with $C$ Clifford, and suppose that $G_U$ contains
+$(U^\dagger)^{\otimes 4}T_4U^{\otimes 4}$. This includes the conjugated
+$T_4+\mathcal P$ library. With arbitrary ordered placements, $G_U$ belongs
+to one of the three classes of \cref{def:easy-classes} if and only if
+\begin{equation}\label{eq:T4-criterion}
+ UZU^\dagger\in\{\pm X,\pm Y,\pm Z\}.
+\end{equation}
+Otherwise, for every fixed $0<\varepsilon<1$, approximating either
+$p_{C,x}(y)$ or $|\bra y U_C\ket x|$ within a factor of
+$2^{m^{1-\varepsilon}}$ ($m\ge1$) is $\SharpP$-hard using only queries
+of positive probability. A classical sampler satisfying
+\eqref{eq:pointwise-sampling} would imply $\PH=\Sigma_3^{\mathrm P}$.
+\end{corollary}
+
+For example, $U=\exp(-i\pi Y/12)$ gives
+$UZU^\dagger=\frac12 X+\frac{\sqrt3}{2}Z$. The conjugated $T_4$ alone
+therefore gives hardness. All gates in the conjugated $T_4+\mathcal P$
+library are real up to phase, so its invertible postselected one-qubit
+maps cannot be dense in $\PGL(2,\C)$ as required by the test
+in~\cite{KaramcheduFoxGottesman2025}. The conjugated $X$ prepares a
+superposition from $\ket0$, and our proof gives control of $\SL(8,\R)$
+on three qubits.
+
+\paragraph{Small witnesses.}
+Every hard library contains a hard sublibrary of at most three gates.
+The library $\{H,T,\mathrm{CNOT}\}$ requires all three. In the
+number-field model of \cref{prop:meta-decidability} we can find such
+a witness or the data needed for simulation in polynomial time. A
+single gate suffices if two of its columns have different multisets
+of squared moduli (\cref{cor:three-gate-witness,cor:column-magnitudes}).
+
+For instance, a nonmonomial gate preserving Hamming weight has a
+deterministic column at $\ket{0^n}$ and another with at least two
+nonzero entries. Hardness persists at every fixed rational filling
+in $(0,1)$ (\cref{cor:fixed-filling}). A parity-preserving library
+is in a tractable class precisely when its gates are all monomial
+or all share a diagonal Clifford frame (\cref{cor:matchgates}).
+This criterion applies to matchgates on arbitrary pairs (see
+also~\cite{BrodGalvao2011}). Nearest-neighbor matchgates on a line
+admit efficient simulation~\cite{JozsaMiyake2008,Valiant2002}.
+
+\subsection{Proof overview}\label{sec:proof-overview}\label{sec:conceptual-insights}
+
+Consider again the circuit with output probability $(N/2^n)^2$.
+We add a second branch so that, for any integer $k\in[-2^n,2^n]$, the two
+branches contribute $N$ and $-k$ to the numerator of the amplitude, giving
+$(N-k)/2^{n+1}$ (\cref{sec:counting}). The two branches interfere
+before measurement, so the probability now tells us how far $N$ is
+from a number of our choosing.
+
+Suppose $L\le N\le U$ and put $W=U-L>0$. Choosing the midpoint for
+$k$ could give a zero probability, where the oracle may answer
+arbitrarily. Taking $k=L-W$ guarantees $W\le N-k\le2W$. A sufficiently
+accurate constant-factor estimate of $N-k$ then cuts the interval at
+least in half. After $O(n+1)$ such steps we know $N$.
+
+How can we carry out this construction over $G$? The library need
+not contain Hadamards or even allow reversible Boolean computation.
+We can, however, postselect auxiliary outputs by specifying their
+values in the string whose probability we query. It suffices to
+reproduce the shifted amplitude to small additive error after dividing
+by a known scalar. \Cref{fig:proof-architecture} shows where the
+filter criterion enters the argument.
+
+\suppressfloats[t]
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  >=Latex,
+  font=\footnotesize,
+  box/.style={draw=black!75, rounded corners=3pt, align=center, inner sep=4.5pt, fill=black!2},
+  core/.style={draw=blue!55!black, thick, rounded corners=3pt, align=center, inner sep=5pt, fill=blue!4},
+  easy/.style={draw=green!45!black, thick, rounded corners=3pt, align=center, inner sep=4.5pt, fill=green!4},
+  lbl/.style={font=\scriptsize, fill=white, inner sep=1.3pt},
+  arr/.style={->, thick, draw=black!75}
+]
+  \node[core, minimum width=13.0cm] (witness) at (0,0) {%
+    \textbf{One-qubit filter test (\Cref{thm:unary-filter-criterion})}\\[2pt]
+    Can postselection realize an invertible $T$ with $s_1(T)>s_2(T)>0$?
+  };
+  \node[box, text width=4.55cm, minimum height=2.12cm] (rigidity) at (-5.35,-2.35) {%
+    \textbf{Rigidity (\Cref{sec:filter-criterion})}\\[3pt]
+    Invertible unary gadgets\\
+    are scaled unitaries. Each\\
+    one-qubit marginal is pure\\
+    or maximally mixed.
+  };
+  \node[box, text width=4.55cm, minimum height=2.12cm] (coh) at (0,-2.35) {%
+    \textbf{A coherent ray (\Cref{sec:coherent-control})}\\[3pt]
+    Infinitely many orthogonal\\
+    pairs yield unary control,\\
+    then three-qubit control.
+  };
+  \node[box, text width=4.55cm, minimum height=2.12cm] (incoh) at (5.35,-2.35) {%
+    \textbf{Only basis rays (\Cref{nc:section})}\\[3pt]
+    Diagonal filters and hopping\\
+    give control on an invariant\\
+    sector of six qubits.
+  };
+  \node[easy, text width=4.55cm, minimum height=3.25cm] (easyclasses) at (-5.35,-5.75) {%
+    \textbf{Three tractable classes}\\[2pt]
+    Monomial, product-preserving,\\
+    or a common diagonal\\
+    Clifford frame\\[5pt]
+    \textbf{Exact amplitudes and}\\
+    \textbf{marginal probabilities}\\
+    in polynomial time
+  };
+  \node[core, text width=9.87cm, minimum height=1.50cm] (alt) at (2.675,-4.77) {%
+    \textbf{Fixed-width control (\Cref{thm:control-alternative})}\\[2pt]
+    On a sector of dimension $d\in\{8,20,32\}$, the closure\\
+    contains the projective image of $\SL(d,\mathbb K)$.
+  };
+  \node[core, text width=9.87cm, minimum height=1.96cm] (num) at (2.675,-7.02) {%
+    \textbf{Resource states and counting (\Cref{sec:simulation})}\\[2pt]
+    Prepare a state to error $\epsilon$ in $O(\log(1/\epsilon))$ gates.\\
+    Extract an operation with uniform error on the data.\\
+    Shift the count to keep every queried probability positive.
+  };
+  \node[core, text width=9.87cm, minimum height=1.35cm] (hard) at (2.675,-9.23) {%
+    \textbf{Approximation hardness (\Cref{thm:main,cor:probabilities})}\\[3pt]
+    Both $p_{C,x}(y)$ and $|\bra y U_C\ket x|$ are $\SharpP$-hard to\\
+    approximate within $2^{m^{1-\varepsilon}}$ for fixed $0<\varepsilon<1$.
+  };
+  \coordinate (split) at (0,-0.85);
+  \draw[thick, draw=black!75] (witness.south) -- (split);
+  \draw[arr] (split) -| node[pos=0.31, lbl]{No} (rigidity.north);
+  \draw[arr] (split) -- node[pos=0.52, lbl,right=1pt]{Yes} (coh.north);
+  \draw[arr] (split) -| node[pos=0.31, lbl]{Yes} (incoh.north);
+  \draw[arr] (rigidity.south) -- (easyclasses.north);
+  \draw[arr] (coh.south) -- (coh.south |- alt.north);
+  \draw[arr] (incoh.south) -- (incoh.south |- alt.north);
+  \draw[arr] (alt.south) -- (num.north);
+  \draw[arr] (num.south) -- (hard.north);
+\end{tikzpicture}
+\caption{The filter criterion and the two constructions of resource
+states. A coherent ray has both computational-basis coefficients nonzero.
+In either construction $\mathbb K$ is $\R$ or $\C$.}
+\label{fig:proof-architecture}
+\end{figure}
+
+\paragraph{Without a filter.}
+Each invertible one-qubit map obtained by postselection is
+proportional to a unitary. By recurrence this remains true if we allow
+adjoints (\cref{lem:adjoint-completion}). Contracting a prepared state
+with its adjoint along all but one wire gives a one-qubit marginal up
+to scale. Hence each such marginal is pure or maximally mixed.
+
+Suppose some gate is entangling and we can prepare a \emph{coherent}
+qubit, one with both basis coefficients nonzero. The marginal constraint
+confines all preparable one-qubit rays to the six vertices of a single
+octahedron on the Bloch sphere (\cref{thm:compact-coherent}). With at
+least five rays we can prepare a three-qubit state locally equivalent
+to GHZ. Projecting one qubit leaves a product or a maximally entangled
+pair, forcing the projection axis to coincide with the local GHZ axis
+or be perpendicular to it. A unitary moving this axis gives a second
+constraint and hence the octahedron. If the axis is fixed, we test
+contractions of an entangling gate on four rays
+(\cref{lem:nonharmonic-pencil,lem:monomial-contraction-rigidity}). In the
+resulting Pauli frame all prepared states are stabilizer states, and
+applying a gate to one half of each of several maximally entangled
+pairs shows that the gate is Clifford.
+
+If only basis rays are available, every bit conditioned on any subset
+of the others is deterministic or fair. If some gate is nonmonomial,
+this forces all nonzero entries of each postselected map to have equal
+modulus. Comparing a positive semidefinite map $B$ with $B^2$ then
+shows that $B$ is proportional to a projection. We apply this fact to
+compressions of the spectral projections of $UZ_jU^\dagger$. Overlapping
+two placements on one wire forces a common Pauli frame
+(\cref{thm:compact-rigidity}).
+
+\Needspace{10\baselineskip}
+\paragraph{With a filter.}
+A filter $T$ gives us a matrix $P=T^\dagger T$ with distinct positive
+eigenvalues. By unitary recurrence, we can approximate $P$ using
+only gates in $G$ and postselection. From $P$ and $G$ we obtain, up
+to scale and in the limit, every determinant-one matrix over $\R$
+or $\C$ on one of the spaces below. In both six-wire cases we encode
+$\ket{0_L}=\ket{01}$ and $\ket{1_L}=\ket{10}$.
+
+\[
+\renewcommand{\arraystretch}{1.18}
+\begin{array}{@{}llll@{}}
+\toprule
+\text{Coherent ray} & \text{Selected gadgets} & \text{Invariant space }\mathcal E & \dim\mathcal E \\
+\midrule
+\text{Present} & \text{No symmetry required} & \text{3 physical qubits} & 8 \\
+\text{Absent} & \text{Preserve weight} & \text{6 physical qubits, weight 3} & \binom{6}{3}=20 \\
+\text{Absent} & \text{Preserve parity} & \text{6 physical qubits, odd parity} & 2^5=32 \\
+\bottomrule
+\end{array}
+\]
+
+If we can prepare a coherent ray, we have at least three rays.
+At most two are eigenrays of $P$, so we can iterate $P$ on a third
+to produce infinitely many rays. To reverse a sequence of postselections we also need
+orthogonal complements. We show that the closure of the preparable
+rays contains infinitely many orthogonal pairs
+(\cref{thm:infinite-orthopairs}). The two outcomes of each measurement
+let us invert successive Gram matrices in the projective closure
+(\cref{lem:sequential-gram}). A single entangling gate extends the
+resulting one-qubit control to three qubits (\cref{inf:unified-promotion}).
+
+With only basis rays, $P$ is diagonal. We prove that the ratios of
+the entries of positive diagonal one-qubit maps are dense in
+$(0,\infty)$. Otherwise $T$ would succeed with equal probability on
+both basis inputs (\cref{lem:positive-diagonals}). These maps and a
+nonmonomial gate let us move an excitation between wires. This gives
+real special linear control on each nontrivial weight sector
+(\cref{nc:hopping,nc:conditional-hopping}).
+
+A finite two-qubit circuit with postselection may fail to preserve
+weight even when it approximates a map that does. Near the identity
+it must preserve parity, since an entry connecting strings at distance
+one would give a coherent ray. We use the weight-three sector if all
+such circuits preserve weight and the odd-parity sector otherwise.
+
+\paragraph{From states to gates.}
+An approximation on $\mathcal E$ gives no bound on the action of a
+normalized map outside $\mathcal E$. A small error taking data outside
+the code could grow at each subsequent gate. We therefore use these
+approximations only to prepare auxiliary states.
+
+Each counting gate decomposes into maps with at most three ports.
+We encode the entries of each map in a three-qubit state. In the
+six-wire encoding we pad unused pairs with $\ket{01}$, so every term
+has weight three.
+
+In an affine chart, we cover a ball containing the target by its
+images under finitely many contractions $z\mapsto a_j+z/4$.
+Sufficiently close finite circuits still contract distances and their
+images still cover the ball. Starting from the target, we compute
+successive preimages classically. Running the circuits forwards then
+gives error $\epsilon$ in $O(\log(1/\epsilon))$ gates
+(\cref{lem:contracting-state-compiler}).
+
+A fixed postselected circuit couples the auxiliary state to the data.
+As a submatrix of a unitary it has norm at most one. After division
+by a fixed scalar $\kappa_M\ne0$, the resulting operation has error
+at most $\epsilon/|\kappa_M|$ on the entire physical input space
+(\cref{thm:resource-counting}).
+
+\subsection{Related work}\label{sec:related-work}
+
+\paragraph{Counting complexity.}
+The interpolation argument in the exact amplitude
+dichotomy~\cite{LiuMeng} draws on the theory of counting problems
+with complex weights. See Cai and Chen~\cite{CaiChen2017} and the
+classifications of Boolean $\#\mathrm{CSP}$~\cite{CaiLuXia2014},
+$\mathrm{Holant}^c$~\cite{Backens2021}, and complex-valued Boolean
+$\mathrm{Holant}$~\cite{LiuMengWang2026}. Exact and approximate
+counting can behave quite differently. Counting independent sets
+in bipartite graphs, for example, is a candidate for intermediate
+complexity under approximation-preserving
+reductions~\cite{DyerGoldbergGreenhillJerrum2004}.
+Here we use deterministic Turing reductions to the relation in
+\cref{def:problem}.
+
+Kuperberg~\cite{Kuperberg2015} studied the approximation of the Jones
+polynomial at nonlattice roots of unity and of the Tutte polynomial.
+Approximating complex Ising partition functions is closely related
+to simulating commuting circuits~\cite{FujiiMorimae2017,GoldbergGuo2017}.
+Goldberg and Guo~\cite{GoldbergGuo2017} allow arbitrary answers at
+zeros of the partition function and prove fixed-factor hardness for
+strong simulation of certain IQP circuits. In our reduction every query specifies all output bits
+and has positive probability.
+
+\paragraph{Classical simulation.}
+Terhal and DiVincenzo~\cite{TerhalDiVincenzo2004} related simulation
+of constant-depth circuits to Arthur--Merlin games. Aaronson's
+theorem $\mathrm{PostBQP}=\PP$~\cite{Aaronson2005} underlies subsequent
+sampling hardness results for commuting
+circuits~\cite{BremnerJozsaShepherd2011,BoulandMancinskaZhang2016}
+and conjugated Clifford circuits~\cite{BoulandFitzsimonsKoh2018}.
+Jozsa and Van den Nest~\cite{JozsaVanDenNest2014} classified several
+notions of simulation for extensions of Clifford circuits.
+Karamchedu, Fox, and Gottesman~\cite{KaramcheduFoxGottesman2025}
+obtained sampling hardness from an entangling gate and a finite set
+of normalized postselection gadgets generating a dense subgroup of
+$\SL(2,\C)$. The filter criterion also applies when every invertible
+one-qubit map is projectively real or no coherent ray is available.
+
+\paragraph{Compilation.}
+An entangling two-qubit gate and arbitrary one-qubit unitaries give
+universal unitary control~\cite{BrylinskiBrylinski2002}. The
+Solovay--Kitaev algorithm~\cite{DawsonNielsen2006} uses inverses.
+Bouland and Giurgic\u{a}-Tiron~\cite{BoulandGiurgicaTiron2021} gave
+inverse-free algorithms of length $\poly(\log(1/\epsilon))$ for
+$\SU(d)$ and $\SL(d,\C)$. Our targets form a fixed finite set of
+states, which allows logarithmic length and an explicit bound on the
+normalization needed for counting.
+
+\clearpage
+\begingroup
+\small
+\setcounter{tocdepth}{2}
+\tableofcontents
+\endgroup
+\clearpage
+
+\section{Circuit model and postselection}\label{sec:model}
+
+We specify an instance by a circuit $C$ on $n$ wires and two strings
+$x,y\in\{0,1\}^n$. The circuit is a list of $m$ gates from a fixed
+finite library $G$ of unitaries with algebraic entries. Each occurrence
+of a $k$-qubit gate specifies an ordered $k$-tuple of distinct wires,
+with indices written in binary. Both bit strings are given in full.
+A zero-qubit gate contributes a global phase, which we retain when
+computing complex amplitudes. Write
+\[
+ A_G(C;x,y)=\bra y U_C\ket x,\qquad p_{C,x}(y)=|A_G(C;x,y)|^2.
+\]
+All polynomial bounds may depend on $G$ and on the fixed approximation
+parameters. We represent algebraic numbers by rational coordinates in a
+fixed number field, adjoining finitely many constants depending only
+on $G$ as needed.
+
+\begin{definition}[Multiplicative approximation]\label{def:problem}
+Let $K>1$ be a constant. We also allow $K=K(m,n)$ for $m\ge1$, provided
+$K$ is bounded below by a constant greater than one. For an instance
+$(C;x,y)$ let
+\[
+ v=|A_G(C;x,y)|\quad\text{for }\mathrm{NormAmp}_K(G),
+ \qquad v=p_{C,x}(y)\quad\text{for }\mathrm{Prob}_K(G).
+\]
+On inputs with $v>0$ the oracle must return a binary-encoded rational $z$
+of polynomial bit length satisfying
+\[
+ v/K\le z\le Kv.
+\]
+At $v=0$ the oracle may return any finite binary string.
+
+A $\SharpP$-hardness reduction must give, for each $f\in\SharpP$, a
+single deterministic oracle machine that computes $f$ with every
+admissible oracle. Its running time includes writing the queries and
+reading the answers. For each fixed polynomial bound on answer length
+at positive inputs, one polynomial running-time bound must hold for all oracles
+obeying that bound. An oracle returns the same answer on repeated calls
+with the same input.
+\end{definition}
+
+Postselected maps compose by matrix multiplication, so we work with
+amplitudes and pass to probabilities in \cref{sec:assembly}. The next
+bound shows that polynomial-length answers exist and determines the
+precision needed for sampling in \cref{sec:sampling}.
+
+\begin{proposition}[Algebraic separation]
+\label{prop:algebraic-separation}
+For every fixed finite algebraic unitary library $G$, there is a constant
+$c_G>0$ such that every $m$-gate circuit $C$ over $G$ ($m\ge0$) satisfies
+\begin{equation}\label{eq:algebraic-separation}
+ A_G(C;x,y)\ne0
+ \quad\Longrightarrow\quad
+ 2^{-c_G m}\le |A_G(C;x,y)|\le 1
+ \quad\text{and}\quad
+ 2^{-2c_G m}\le p_{C,x}(y)\le 1.
+\end{equation}
+Thus both problems admit polynomial-length dyadic answers. For $m\ge1$
+the constant answer $1$ already suffices for factors
+$2^{\lceil c_G\rceil m}$ and $2^{2\lceil c_G\rceil m}$ in the magnitude
+and probability problems, respectively.
+\end{proposition}
+\begin{proof}
+The upper bounds follow from unitarity. For $m=0$ the amplitude is
+either zero or one. Let $\mathbb L\subset\C$ be the number field
+generated by the gate entries, let $D=[\mathbb L:\mathbb Q]$, and
+choose an integer $q\ge1$ such that every $qU$, $U\in G$, has entries
+in $\mathcal O_{\mathbb L}$. Expanding over computational paths shows
+that $\alpha=q^m A_G(C;x,y)$ is an algebraic integer.
+
+Write $U_i$ for the $i$th gate and $S_i$ for its placement. For each
+embedding $\sigma:\mathbb L\hookrightarrow\C$, we have
+\[
+ \sigma(\alpha)=q^m\bra y (U_m^\sigma)^{(S_m)}\cdots(U_1^\sigma)^{(S_1)}\ket x.
+\]
+Placing a gate on a larger set of wires does not change its operator
+norm. Since there are only finitely many gates and embeddings,
+\[
+ B_G=\max\bigl(\{1\}\cup
+ \{\|U^\sigma\|: U\in G,\,\sigma:\mathbb L\hookrightarrow\C\}\bigr)
+\]
+is finite, and $|\sigma(\alpha)|\le(qB_G)^m$ independently of the
+number of wires. If $\alpha\ne0$, its field norm is a nonzero integer.
+Separating out the identity embedding gives
+\[
+ 1\le q^m|A_G(C;x,y)|\prod_{\sigma\ne\mathrm{id}}|\sigma(\alpha)|
+  \le q^{Dm}B_G^{(D-1)m}|A_G(C;x,y)|.
+\]
+Taking $c_G=1+\log_2(q^D B_G^{D-1})$ and squaring the amplitude bound
+gives \eqref{eq:algebraic-separation}. For $K\ge K_0>1$, round the
+desired value down to a dyadic grid of mesh at most
+$(1-1/K_0)2^{-2c_Gm}$. This uses $O_{G,K_0}(m+1)$ fractional bits and
+loses at most a fraction $1-1/K_0$ of any positive value. The factors
+for the answer $1$ follow directly from the lower bounds.
+\end{proof}
+
+The counting reduction in \cref{sec:counting} gives a separate lower
+bound on its query amplitudes, independent of \eqref{eq:algebraic-separation}.
+
+\paragraph{Notation.}
+We use \emph{unary} for one-qubit maps and states. An invertible matrix
+$T$ is \emph{scalar-unitary} if $T^\dagger T=cI$ for some $c>0$, and
+\emph{projectively real} if a nonzero scalar multiple of $T$ is real.
+We write $\|\cdot\|$ for the Euclidean norm and the induced operator norm,
+and $\|\cdot\|_{\mathrm F}$ for the Frobenius norm.
+The groups $\GL(d,\mathbb K)$ and $\SL(d,\mathbb K)$ consist of invertible
+and determinant-one matrices over $\mathbb K$, respectively. In $\PGL$
+we identify invertible matrices up to nonzero scalar multiples.
+We use $\SU(d)$ and $\SO(d)$ for the special unitary and special
+orthogonal groups. Our Pauli matrices are
+\[
+ X=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+ Y=\begin{pmatrix}0&-i\\i&0\end{pmatrix},\qquad
+ Z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\]
+The $n$-qubit Pauli group consists of their tensor products with $I$,
+multiplied by phases in $\{1,-1,i,-i\}$. A unitary is Clifford if it
+normalizes the Pauli group by conjugation. We use
+$H=2^{-1/2}\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$
+and $S=\diag(1,i)$.
+
+\subsection{Gadgets and their normalization}
+
+A \emph{physical gadget} is a finite circuit with some inputs prepared
+and some outputs postselected in the computational basis. The remaining
+ports are open. The matrix of the gadget is the corresponding submatrix
+of the circuit unitary. A \emph{state} has no open inputs and an
+\emph{effect} has no open outputs. For a unary map, the open input and
+output may be on different wires. We call a two-qubit state a \emph{cup}
+and a two-qubit effect a \emph{cap}. The projector $\ket b\bra b$ can
+be implemented by
+postselecting the incoming wire on $b$ and preparing a fresh wire in
+$\ket b$.
+
+We contract outputs with inputs and require the resulting directed
+network to be acyclic. A network with no open ports then computes a
+single circuit amplitude. Initialize all ancillas at the start, execute
+the gadgets in topological order, and leave each postselected wire
+untouched until the final measurement. New wires are always fresh.
+Since we allow arbitrary ordered placements, permuting ports amounts
+to relabeling wires and costs no gates.
+
+When we say that a gadget realizes $T$ up to a known scalar, its
+physical matrix is $cT$ for a known $c\ne0$. The \emph{same} scalar
+multiplies every invariant block. This distinction matters in
+\cref{sec:boolean-resources}, where we approximate maps on a subspace
+and must bound the error on the full data space.
+
+For a fixed finite family of algebraic matrices, we may put their
+entries, their algebraic normalization constants and the complex
+conjugates of all these numbers in one number field. A product of $L$
+such matrices in fixed dimension has logarithmic coordinate height
+$O(L)$. The same holds for products of $L$ fixed scalars. Algebraic
+separation in fixed degree bounds the absolute logarithms of the moduli
+of nonzero coordinates and their ratios by $O(L)$. Thus arithmetic in a
+fixed integral basis with polynomially many guard bits suffices to
+evaluate these moduli to relative precision $2^{-p}$ in time polynomial
+in $L+p$.
+
+\subsection{Closures and adjoints}
+
+A map is \emph{available in closure} if it is a projective limit of
+finite gadgets with the same ordered ports. For $a$ inputs and $b$
+outputs we take the closure in the projective space of
+$\operatorname{Hom}(\C^{2^a},\C^{2^b})$, so a nonzero singular limit is
+allowed. Continuity permits finite directed compositions in closure
+whenever the result is nonzero.
+
+For a \emph{matrix-group closure} we restrict to invertible matrices.
+We work in $\PGL(d,\C)$ or, after determinant normalization, in
+$\SL(d,\C)$. Each invertible matrix has finitely many determinant-one
+lifts. Taking all lifts gives a semigroup. When we choose a continuous
+root near the identity, we normalize each generator once and multiply
+the chosen lifts. In $\PGL(d,\C)$ we use $\SL(d,\mathbb K)$ to denote
+its projective image.
+
+Let $R$ be the closure of the preparable one-qubit rays in $\CP^1$.
+A ray is \emph{coherent} if both computational-basis coefficients are
+nonzero. Write $r^\perp$ for the ray orthogonal to $r$ and set
+\begin{equation}\label{boot:eq-RQ}
+ Q=\{r\in R:r^\perp\in R\}.
+\end{equation}
+The rays in $Q$ come in orthogonal pairs. Since $r\mapsto r^\perp$ is
+continuous, $Q$ is closed.
+
+\begin{lemma}[Adjoint completion]\label{lem:adjoint-completion}
+Let $\Gamma=G\cup G^\dagger$. Every finite $\Gamma$-gadget is a limit
+of forward $G$-gadgets with the same ordered ports. The two libraries
+therefore have the same projective state closures and the same complex
+determinant-normalized matrix closures. The assertion for real matrix
+closures holds when the approximating gadgets preserve the same real
+form up to scalar.
+\end{lemma}
+\begin{proof}
+Simultaneous recurrence of the eigenphases of a unitary $U$ gives
+integers $n_j\to\infty$ with $U^{n_j}\to I$, so
+$U^{n_j-1}\to U^\dagger$. Replace each adjoint in the gadget by such
+a power. Multiplication and restriction to a fixed submatrix are
+continuous. We can pass to projective classes at a nonzero state and
+choose a continuous determinant root near an invertible matrix. In a
+common real form we can choose real representatives near a real target.
+A complex approximation alone would give no such guarantee.
+
+Reversing a gadget over $\Gamma$ and interchanging preparations with
+postselections gives its adjoint. By continuity the forward projective
+closure is therefore closed under adjunction.
+\end{proof}
+
+In particular, if a $\Gamma$-gadget prepares a coherent state or
+realizes an invertible map or a filter, some forward $G$-gadget has
+the same property. Each of these conditions is open. We need no bound
+on the recurrence time, since the efficient construction in
+\cref{sec:contracting-state-compiler} uses a fixed finite set of
+forward gadgets.
+
+\Needspace{9\baselineskip}
+\subsection{Invariant subspaces for state preparation}
+
+The counting reduction needs control only on the subspace in which
+we prepare the resource states. We prove the two cases of the following
+theorem in \cref{sec:coherent-control,nc:section}.
+
+\begin{theorem}[Fixed-width control]
+\label{thm:control-alternative}
+Suppose $G$ lies outside the three classes of \cref{def:easy-classes}.
+There are a field $\mathbb K\in\{\R,\C\}$ and a diagonal one-qubit
+unitary $V$ with algebraic entries for which the following assertions
+hold. We may take $V=I$ when $\mathbb K=\C$.
+\begin{enumerate}
+\item If a coherent unary ray is available, the projective closure of
+forward three-qubit gadgets contains $\SL(8,\mathbb K)$ in the
+$V^{\otimes3}$ frame.
+\item If no coherent unary ray is available, a family of forward
+six-qubit gadgets preserves a common sector $\mathcal E$ exactly.
+This is either the weight-three sector of dimension $20$ or the
+odd-parity sector of dimension $32$. In the $V^{\otimes6}|_{\mathcal E}$
+frame, the projective closure of the restrictions contains
+$\SL(\dim\mathcal E,\mathbb K)$. There is also a fixed forward effect
+\[
+ \beta=c\bra{01}+d\bra{10},\qquad cd\ne0.
+\]
+\end{enumerate}
+If $\mathbb K=\R$, the restrictions of the finite gadgets in the
+indicated frame are real up to known algebraic scalars. Each
+normalization uses a single scalar for the full physical matrix.
+There is no assertion about the action on the other sectors.
+\end{theorem}
+
+In either case we choose finitely many gadgets at fixed precision.
+Composing them gives the desired accuracy for state preparation.
+The semigroup generated by this finite set need not be dense.
+
+\section{From resource states to counting}\label{sec:simulation}
+
+A postselected circuit may produce the desired amplitude times a very
+small scalar. To recover a count we need a relative estimate of the
+scalar's modulus, as well as an additive error bound on the amplitude
+after division by the scalar.
+
+\subsection{Counting with nonzero queries}\label{sec:counting}
+
+Let $\mathcal B=\{H,\mathrm{Toffoli},X,\mathrm{CNOT},Z\}$. We use these
+real gates to encode a shifted count in a single amplitude. In this
+subsection we suppress the two specified basis strings in the notation
+for amplitudes.
+
+\begin{theorem}[Counting by shifted amplitudes]
+\label{thm:counting-transfer}
+Suppose that, given a $\mathcal B$-circuit $C$ with specified endpoints
+and an integer $s\ge0$, we can construct in time polynomial in $|C|+s$
+a $G$-circuit $C'$ with specified endpoints and a scalar $\lambda\ne0$
+such that
+\[
+ \left|\frac{A_G(C')}{\lambda}-A_{\mathcal B}(C)\right|\le 2^{-s}.
+ \tag{*}
+\]
+The estimate may hold up to a phase, which we absorb into $\lambda$.
+Assume that $|\log|\lambda||$ is polynomially bounded in $|C|+s$ and
+that we can evaluate $|\lambda|$ to relative precision $2^{-p}$ in
+time polynomial in $|C|+s+p$. Then $\mathrm{NormAmp}_K(G)$ is
+$\SharpP$-hard for $K(m)=2^{m^{1-\varepsilon}}$ ($m\ge1$) for every
+fixed $\varepsilon\in(0,1)$, and also for every fixed $K>1$. The
+reduction queries only nonzero amplitudes.
+\end{theorem}
+\begin{proof}
+We reduce from $\#\mathrm{SAT}$. This suffices for an arbitrary function
+in $\SharpP$ because a polynomial-time verifier on a fixed polynomial
+number of witness bits can be unrolled into a Boolean circuit. A variable
+for each gate, together with clauses enforcing its truth table and the
+acceptance condition, gives a unique satisfying extension of each
+accepting witness.
+
+Let $F$ be a formula on $n$ variables and $N=\#\mathrm{SAT}(F)$. For
+each integer $k\in[-2^n,2^n]$ we construct a polynomial-size circuit
+over $\mathcal B$ with amplitude
+\begin{equation}
+ A(F,k)=\frac{N-k}{2^{n+1}}.
+ \label{count:shift}
+\end{equation}
+Use Hadamards to put a selector $u$ and an $n$-bit register $z$ in
+uniform superposition. Reversibly compute
+\[
+ d=(u=0\ \wedge\ F(z)=1)
+    \ \vee\ (u=1\ \wedge\ z<|k|).
+\]
+Copy $d$ to an output flag and uncompute the workspace. Apply $Z$ to $u$
+if $k>0$, then apply Hadamards to $u,z$. Specify the output flag to be
+one and all other bits to be zero. The two branches of $u$ contribute
+$N$ and $-k$ to the numerator of \eqref{count:shift}. The evaluation of
+$F$ and the comparison with $|k|$ use polynomially many Toffoli,
+$\mathrm{CNOT}$, and $X$ gates.
+
+Maintain integer bounds $L\le N\le U$, initially $L=0$ and $U=2^n$.
+As long as $L<U$, put
+\[
+ W=U-L\ge1,\qquad k=L-W.
+\]
+Choosing the midpoint for $k$ could give a vanishing amplitude. Our
+choice stays in $[-2^n,2^n]$ and gives
+\begin{equation}
+ W\le N-k\le2W.
+ \label{count:gap}
+\end{equation}
+Put $D_0=2^{n+1}$ and apply $(*)$ with $s=n+7$. The error after
+normalization is at most $1/(64D_0)$. If $C'$ has $M_0$ gates and
+amplitude $a$, the reverse triangle inequality gives
+\begin{equation}
+ z=D_0\frac{|a|}{|\lambda|}
+ \quad\text{satisfies}\quad
+ |z-(N-k)|\le\frac1{64}.
+ \label{count:norm-error}
+\end{equation}
+In particular, every such circuit satisfies
+\begin{equation}
+ |a|\ge|\lambda|\frac{63}{64D_0}.
+ \label{count:nonzero}
+\end{equation}
+
+If $M_0=0$, we know $a=\braket{y'}{x'}=1$ by \eqref{count:nonzero}
+and can dispense with the oracle. For $M_0\ge1$, take $t$ disjoint
+copies of $C'$ and concatenate their endpoints. This gives a circuit
+with $m_t=tM_0$ gates and amplitude $a^t\ne0$. The $t$th root of a
+factor-$K$ estimate of $|a|^t$ approximates $|a|$ within $K^{1/t}$.
+
+For $K(m_t)=2^{(tM_0)^{1-\varepsilon}}$, fix an integer $d$ with
+$d\varepsilon\ge1$ and take $t=(20M_0)^d$. This choice uses only
+integer arithmetic and is polynomial in $M_0$. Since
+$t^\varepsilon\ge20M_0$,
+\[
+ K(m_t)^{1/t}=2^{t^{-\varepsilon}M_0^{1-\varepsilon}}\le 2^{1/20}<17/16.
+\]
+For a fixed factor $K>1$ we may instead fix $t$ so that
+$K^{1/t}\le2^{1/20}$. The same argument covers
+$K(m,n)=2^{(m+n)^{1-\varepsilon}}$ by using $M_0+N_0$ in place of $M_0$,
+where $N_0$ is the number of wires of $C'$.
+
+Approximate the positive $t$th root of the answer and $|\lambda|$ by
+rationals, each with relative error at most $1/128$. Let $r$ be $D_0$
+times the ratio of the former to the latter. For $M_0=0$ use $1$ in
+place of the root. Since $2^{1/20}(129/127)<17/16$, we obtain
+\begin{equation}
+ r/\kappa\le z\le\kappa r,\qquad \kappa=17/16.
+ \label{count:estimate}
+\end{equation}
+For the root calculation, bracket the root between consecutive powers
+of two by comparing $t$th powers, then bisect using rational arithmetic.
+The oracle answer has polynomial length because the query amplitude
+is nonzero. Together with the bounds on $t$ and $|\log|\lambda||$,
+this bounds all intermediate bit lengths by a polynomial.
+
+Combining \eqref{count:norm-error} and \eqref{count:estimate} gives
+\begin{equation}
+ N\in
+ \left[k+\frac r\kappa-\frac1{64},\
+       k+\kappa r+\frac1{64}\right].
+ \label{count:interval}
+\end{equation}
+Since $r\le\kappa z\le\kappa(2W+1/64)$, the width is at most
+\begin{align*}
+ (\kappa^2-1)(2W+1/64)+1/32
+ &=\frac{33}{128}W+\frac{545}{16384}\\
+ &<\frac W2\qquad(W\ge1).
+\end{align*}
+Intersect \eqref{count:interval} with $[L,U]$ and round both endpoints
+inward to integers. The resulting interval still contains $N$. Its width
+falls by a factor of at least two at each iteration, so after $O(n+1)$
+iterations only $N$ remains.
+\end{proof}
+
+\begin{remark}
+The reduction divides by $|\lambda|$, which can be exponentially
+small. In \cref{lem:contracting-state-compiler} we obtain the required
+relative precision by bounding a nonzero coordinate of a product of
+algebraic matrices.
+\end{remark}
+
+\subsection{Preparing states by contraction}
+\label{sec:contracting-state-compiler}
+
+The target states form a fixed finite set. Only the precision varies
+with the input circuit. We choose a finite set of gadgets once and
+use longer products of the same gadgets to reduce the error.
+
+\begin{lemma}[State preparation by contraction]\label{lem:contracting-state-compiler}
+Let $\mathcal E$ be spanned by $d\ge2$ fixed computational basis
+vectors. Suppose we can initialize these vectors and have a family of
+algebraic forward gadgets that preserve $\mathcal E$ exactly. Let
+$\mathbb K\in\{\R,\C\}$. For $\mathbb K=\C$ use the computational
+basis. For $\mathbb K=\R$ rephase that basis by a fixed algebraic
+diagonal unitary $V_{\mathcal E}$ and assume that in this frame the
+restricted matrices are real up to known scalars. Suppose the
+projective closure of the semigroup of restrictions contains the
+projective image of $\SL(d,\mathbb K)$.
+
+Fix a finite set of unit vectors $\psi\in\mathbb K^d$ with algebraic
+coordinates in this frame. There is a finite alphabet of forward
+gadgets, independent of the desired accuracy, with the following
+property. Given one of these targets and an integer $b\ge2$, a
+deterministic algorithm constructs a word preparing
+\[
+ \lambda\widetilde\psi,
+ \qquad \|\widetilde\psi-\psi\|\leq\epsilon,
+\]
+where $\epsilon=2^{-b}$. The word has length $O(\log(1/\epsilon))$
+and the algorithm runs in time $\poly(b)$. The algebraic scalar
+$\lambda\ne0$ satisfies $|\log|\lambda||=O(\log(1/\epsilon))$ and
+can be evaluated to relative precision $2^{-p}$ in time polynomial
+in $p+b$. In the real case the physical output is
+$\lambda V_{\mathcal E}\widetilde\psi$, with the initial basis phase
+included in $\lambda$. No norm bound outside $\mathcal E$ is needed.
+\end{lemma}
+\begin{proof}
+It suffices to treat a single target and take the union of the resulting
+alphabets. Choose $a$ with $\psi_a\ne0$, order the coordinates with
+$a$ first, and initialize $e_a$. In the corresponding affine chart write
+\[
+ \psi=\psi_a(1,z_*),\qquad z_*\in\mathbb K^{d-1}.
+\]
+Choose a fixed algebraic $R>0$ with $\|z_*\|\leq R$. Put
+$B=\{z:\|z\|\leq R\}$ and $B'=\{z:\|z\|\leq3R\}$. Choose a finite
+$R/16$-net of centers $a_1,\ldots,a_t$ in $B$, all algebraic. Consider the
+affine maps
+\[
+ f_j(z)=a_j+\tfrac14z.
+\]
+They are induced by invertible matrices
+\[
+ F_j=\begin{pmatrix}1&0\\ a_j&\tfrac14I\end{pmatrix}.
+\]
+Scaling $F_j$ by $(\det F_j)^{-1/d}$ gives a matrix in
+$\SL(d,\mathbb K)$ with the same projective action. Each $f_j$ contracts
+distances by $1/4$ and maps $B'$ into the ball of radius $7R/4$. Moreover,
+\[
+ \|f_j^{-1}(z)\|\leq R/2
+ \quad\text{whenever }\|z-a_j\|\leq R/8.
+\]
+
+For each $j$ choose the restriction of a finite gadget and normalize
+it to a matrix $A_j$ close to this representative. Regard the gadget
+as one letter and denote its projective action by $g_j$. We can choose
+the approximations so that
+\begin{equation}\label{eq:contracting-atlas}
+\begin{aligned}
+ g_j(B')&\subset B',
+ &\qquad
+ \|g_j(z)-g_j(w)\|&\leq\tfrac13\|z-w\|
+ &&\quad(z,w\in B'),\\
+ &&\|g_j^{-1}(z)\|&\leq 3R/4
+ &&\quad(\|z-a_j\|\leq R/8).
+\end{aligned}
+\end{equation}
+Indeed, the denominators in the projective formulas for $f_j$ and
+$f_j^{-1}$ are bounded away from zero on the indicated compact sets.
+Thus $g_j$ is close to $f_j$ in $C^1(B')$ and $g_j^{-1}$ is uniformly
+close to $f_j^{-1}$ on the ball of radius $R/8$ about $a_j$. Convexity
+of $B'$ gives the Lipschitz bound. All three inequalities allow a fixed
+amount of slack.
+
+Start with $z_0=z_*$. Given $z_\ell\in B$, choose $j_{\ell+1}$ with
+$\|z_\ell-a_{j_{\ell+1}}\|\leq R/8$ and put
+$z_{\ell+1}=g_{j_{\ell+1}}^{-1}(z_\ell)$. The net guarantees such a
+choice, and \eqref{eq:contracting-atlas} puts $z_{\ell+1}$ back in $B$.
+After $k$ choices,
+\[
+ z_*=g_{j_1}\cdots g_{j_k}(z_k).
+\]
+Only the classical calculation uses inverses. Apply the word
+$W=A_{j_1}\cdots A_{j_k}$ to $e_a$, starting with the rightmost
+letter. The two forward orbits starting at $0$ and $z_k$ stay in the
+larger ball $B'$. Hence
+\[
+ \left\|g_{j_1}\cdots g_{j_k}(0)-z_*\right\|
+ \leq3^{-k}\|z_k\|\leq R3^{-k}.
+\]
+The use of two balls lets us make the inverse choices in $B$ without
+requiring that each $g_j$ map $B$ into itself.
+
+Write $W e_a=s(1,\widetilde z)$. At each step the multiplier of the
+first coordinate is bounded above and away from zero on $B'$, so
+$s\ne0$ and $|\log|s||=O(k)$. Put $V_{\mathcal E}e_a=v_a e_a$, taking
+$V_{\mathcal E}=I$ in the complex case. The physical restriction is
+$\mu V_{\mathcal E} W V_{\mathcal E}^\dagger$ for a product $\mu$ of
+$k$ fixed nonzero algebraic scalars. Thus for input $e_a$ we can take
+$\lambda=\overline v_a\mu s/\psi_a$ and
+$\widetilde\psi=\psi_a(1,\widetilde z)$. It follows that
+$|\log|\lambda||=O(k)$ and
+$\|\widetilde\psi-\psi\|\le|\psi_a|R3^{-k}$. Choosing
+$k=O(\log(1/\epsilon))$ gives the desired accuracy.
+
+All matrices, centers, and targets lie in one fixed number field. Each
+$z_\ell$ comes from applying at most $k$ matrices from a fixed set of
+inverses to the starting vector and dividing by a nonzero coordinate.
+Its logarithmic coordinate height is $O(k)$, so we can compare squared
+distances to the centers exactly in polynomial time. The scalar $s$ is
+an entry of a product of $k$ fixed-dimensional matrices and satisfies
+the same height bound. Fixed-field arithmetic and real-algebraic root
+isolation give relative precision $2^{-p}$ for $\lambda$ and its modulus
+in time polynomial in $k+p$. Since each letter preserves $\mathcal E$
+exactly, the restricted product describes the physical state after
+every letter.
+\end{proof}
+
+\subsection{From resource states to gates}\label{sec:boolean-resources}
+
+The gates in $\mathcal B$ decompose into maps with at most three ports
+each. Let $\mathcal T$ consist of $H,X,Z$ and the linear extensions of
+\[
+ \mathrm{COPY}:\ket a\mapsto\ket{a,a},\qquad
+ \mathrm{AND}:\ket{a,b}\mapsto\ket{ab},\qquad
+ \mathrm{XOR}:\ket{a,b}\mapsto\ket{a\oplus b}.
+\]
+Each map in $\mathcal T$ has operator norm at most $2$. To implement
+$M\in\mathcal T$, we prepare a state depending on $M$ and couple it
+to the data by a fixed \emph{extraction gadget}. This is a forward
+gadget with resource inputs, data inputs, and data outputs. We will
+use only caps, computational-basis pins, and wires. The encoding and
+the coordinate frame in the next theorem are mathematical descriptions
+of states and maps. Neither requires an extra physical gate.
+
+\begin{theorem}[Resource-state criterion for magnitude hardness]
+\label{thm:resource-counting}
+Fix a finite library $G$ of unitary gates with algebraic entries.
+Suppose we have the following data, independent of the desired accuracy.
+\begin{enumerate}
+\item An isometry $J:\C^2\to(\C^2)^{\otimes q}$, with algebraic entries,
+maps each logical basis vector to a physical computational basis vector up
+to a known phase.
+\item A family of forward gadgets on $k$ resource qubits preserves
+a subspace $\mathcal E$ of dimension $d\ge2$ exactly. This space is
+spanned by computational basis vectors that we can initialize. In a
+fixed algebraic diagonal unitary frame $F$ on $\mathcal E$, the
+projective closure of the restrictions contains $\SL(d,\mathbb K)$,
+where $\mathbb K=\R$ or $\C$. In the real case the restrictions in
+this frame are real up to known scalars.
+\item For each $M\in\mathcal T$ with $r$ inputs and $p$ outputs there
+are an algebraic unit vector $\psi_M\in\mathbb K^d$, an extraction
+gadget
+\[
+ \mathcal D_M:(\C^2)^{\otimes k}\otimes
+                (\C^2)^{\otimes qr}
+        \longrightarrow(\C^2)^{\otimes qp},
+\]
+and a known nonzero algebraic constant $\kappa_M$ satisfying
+\begin{equation}\label{eq:resource-certificate}
+ \mathcal D_M(F\psi_M\otimes v)
+   =\kappa_M J^{\otimes p}M(J^\dagger)^{\otimes r}v
+       \qquad\text{for every physical data vector }v.
+\end{equation}
+Here $F\psi_M$ is regarded as a vector in the full resource space.
+\end{enumerate}
+Given a $\mathcal B$-circuit of description length $L$ and an integer
+$s\ge0$, we can then construct in time $\poly(L+s)$ a forward
+$G$-circuit of size $\poly(L+s)$ and a nonzero algebraic scalar
+satisfying the error and normalization bounds of
+\cref{thm:counting-transfer}. In particular, $\mathrm{NormAmp}_K(G)$ is
+$\SharpP$-hard for $K(m)=2^{m^{1-\varepsilon}}$ ($m\ge1$) for every
+fixed $\varepsilon\in(0,1)$ and for every fixed $K>1$. All queries
+have nonzero amplitude.
+\end{theorem}
+\begin{proof}
+By \cref{lem:contracting-state-compiler}, we can prepare
+$\lambda_M F\widetilde\psi_M$ with
+$\|\widetilde\psi_M-\psi_M\|\le\epsilon$ using
+$O(\log(1/\epsilon))$ letters. When $\mathbb K=\C$, we absorb $F$ into
+the target, since conjugation by $F$ preserves $\SL(d,\C)$.
+
+The extraction gadget is a submatrix of a unitary, so
+$\|\mathcal D_M\|\le1$. For any unit data vector $v$, replacing
+$\psi_M$ by $\widetilde\psi_M$ in \eqref{eq:resource-certificate}
+changes the left-hand side by at most
+\[
+ \|\mathcal D_M\|\,
+ \|F(\widetilde\psi_M-\psi_M)\otimes v\|\le\epsilon.
+\]
+After division by $\lambda_M\kappa_M$, the resulting map therefore
+approximates $T_M=J^{\otimes p}M(J^\dagger)^{\otimes r}$ in operator
+norm to within $\epsilon/|\kappa_M|$. This estimate holds on the full
+physical input space, including vectors outside the code. Fix a power
+of two $C_0\ge\max\{1,\max_M|\kappa_M|^{-1}\}$.
+
+For $\mathrm{CNOT}$, copy the control and take the $\mathrm{XOR}$ of
+one copy with the target. For $\mathrm{Toffoli}$, copy both controls,
+compute the $\mathrm{AND}$ of one copy of each, and take its
+$\mathrm{XOR}$ with the target. The unused copies are the control
+outputs. These identities hold on computational basis vectors and
+hence by linearity on all inputs. We obtain an acyclic network of
+$m_{\mathrm{prim}}\le4L$ maps in $\mathcal T$. Replacing each $M$ by
+$T_M$ gives the desired circuit on encoded inputs because
+$J^\dagger J=I$ on every internal wire.
+
+For $m_{\mathrm{prim}}\ge1$ choose
+\[
+ \delta=2^{-(s+3m_{\mathrm{prim}})},\qquad\epsilon=\delta/C_0.
+\]
+Each ideal map has norm at most $2$, and each normalized approximation
+has norm at most $3$. Order the maps topologically and extend each by
+the identity on the idle wires. Replacing one map at a time gives,
+also for rectangular maps,
+\[
+ \|\widetilde C-C_{\rm ideal}\|
+       \le m_{\mathrm{prim}}3^{m_{\mathrm{prim}}-1}\delta\le2^{-s}.
+\]
+If $m_{\mathrm{prim}}=0$, no gates are needed. Otherwise
+$\log(1/\epsilon)=O(s+L)$, so both the size and the construction time
+are polynomial in $L+s$.
+
+Each occurrence of $M$ contributes a factor $\lambda_M\kappa_M$ to
+the scalar. The remaining factors are the known endpoint phases from
+$J$, since the encoded endpoints are computational basis vectors up to
+phase. All factors are nonzero and lie in a fixed number field.
+By \cref{lem:contracting-state-compiler} their logarithmic heights and
+the absolute logarithms of their moduli are bounded by a polynomial in
+$L+s$. The same holds for their product. We can therefore evaluate
+its modulus to relative precision $2^{-b}$ in time polynomial in
+$L+s+b$. This proves the hypotheses of \cref{thm:counting-transfer}.
+\end{proof}
+
+\subsection{Two constructions of the resource states}\label{sec:resource-realizations}
+
+\paragraph{Three physical qubits.}
+In the first case of \cref{thm:control-alternative}, choose a forward
+three-qubit gadget whose normalized matrix $A$ in the common frame
+satisfies
+\[
+ \bigl\|A-(I_8+\ket{000}\bra{110})\bigr\|<1/4.
+\]
+Choose a real representative when $\mathbb K=\R$. Prepare the third
+input in $\ket0$ and postselect the output on $\bra{000}$. The resulting
+cap $\beta$ has framed coefficient matrix proportional to
+$B_{z,x}=A_{000,zx0}$. These four entries belong to one row of $A$,
+so $\|B-I_2\|_{\mathrm F}<1/4$ and $B$ is invertible. More precisely,
+if the physical matrix is $aV^{\otimes3}A(V^\dagger)^{\otimes3}$, then
+with $v_0=\bra0V\ket0$ and $\eta=av_0^2$ we have
+\[
+ \beta(V\otimes V)=\eta\sum_{z,x}B_{z,x}\bra z\bra x,
+       \qquad B\in\GL(2,\mathbb K),\quad\eta\ne0.
+\]
+Take $q=1$, $J=V$, $\mathcal E=(\C^2)^{\otimes3}$, and $F=V^{\otimes3}$.
+For $M:r\to p$ put $t=3-p-r$ and
+\[
+ C=B^{\otimes r},\quad
+ \nu_M=\|MC^{-1}\|_{\mathrm F},\quad
+ S_M=\nu_M^{-1}MC^{-1},\quad
+ \psi_M=\operatorname{vec}(S_M)\otimes\ket0^{\otimes t}.
+\]
+In $\operatorname{vec}(S_M)$ the output index comes first, followed
+by the reference index. Each $\psi_M$ is a unit vector with algebraic
+coordinates, real when $\mathbb K=\R$. Postselect the padding on zero
+and apply $\beta$ to each reference port and the corresponding data
+input, in that order. The caps multiply $S_M$ on the right by $C$,
+canceling the $C^{-1}$ in its definition. This gives
+\eqref{eq:resource-certificate} with
+\[
+ \kappa_M=v_0^t\eta^r/\nu_M,
+       \qquad v_0=\bra0V\ket0.
+\]
+The same cap works for all $M$ and all accuracies.
+
+\paragraph{Three pairs of rails.}
+In the second case take $q=2$ and encode the basis by
+$J\ket0=\ket{01}$, $J\ket1=\ket{10}$. On six resource wires,
+$\mathcal E$ is the weight-three sector of dimension $20$ or the
+odd-parity sector of dimension $32$. In either case
+\cref{thm:control-alternative} also gives an effect
+$\beta=c\bra{01}+d\bra{10}$ with $cd\ne0$. For $M:r\to p$ set
+\[
+ T_M=J^{\otimes p}M(J^\dagger)^{\otimes r},\qquad f_M=\|M\|_{\mathrm F},
+\]
+\[
+ \psi_M=\ket{\Omega_M}=f_M^{-1}
+       \sum_{x\in\mathcal C_r,\,y\in\mathcal C_p}
+          (T_M)_{y,x}\ket y\ket{\overline x}
+          \otimes\ket{01}^{\otimes(3-p-r)}.
+\]
+Here $\mathcal C_a$ is the set of codewords on $a$ pairs of rails,
+and $\overline x$ is the bitwise complement of $x$. The vector
+$\psi_M$ is real, algebraic, and normalized. Each term has weight
+three, even when $\mathcal E$ is the larger odd-parity sector.
+For $\mathbb K=\R$, write $V=\diag(v_0,v_1)$ and set
+\[
+ F=(v_0^3v_1^3)^{-1}V^{\otimes6}|_{\mathcal E}.
+\]
+This scalar change leaves conjugation unchanged and makes $F$ the
+identity on all weight-three vectors. Thus $F\psi_M=\psi_M$.
+For $\mathbb K=\C$ take $F=I$.
+
+Postselect each padding pair on $01$ and apply $\beta$ to each
+reference rail and the corresponding input rail. For a reference
+string $\overline x$, the only input with nonzero coefficient is $x$.
+Every codeword $x$ has $r$ zeros and $r$ ones, so the coefficient
+is always $(cd)^r$. All inputs outside the code are annihilated.
+This proves \eqref{eq:resource-certificate} with
+\[
+ \kappa_M=(cd)^r/f_M.
+\]
+The cap may be complex. It is used only after state preparation and
+need not preserve $\mathcal E$.
+
+\subsection{Proof of the main dichotomy}\label{sec:assembly}
+
+\begin{proof}[Proof of \cref{thm:main,cor:probabilities}]
+Suppose first that $G$ is in one of the three classes. We recall the
+exact amplitude algorithms of~\cite{LiuMeng}. For a monomial circuit
+there is just one basis path from $\ket x$. Multiply the phases along
+it if it ends at $\ket y$ and return zero otherwise. For a
+product-preserving library, \cref{lem:product-preservers} lets us keep
+one two-component unit vector per wire, a permutation, and a global
+phase. The normalized one-qubit factors and their conjugates lie in a
+fixed finite extension of the gate field. Multiplying the coordinates
+selected by $y$ and the global phase gives the amplitude.
+
+In a common diagonal Clifford frame $D$, the circuit has the form
+\[
+ U_C=\omega D^{\otimes n}C_{\mathrm{Cl}}(D^\dagger)^{\otimes n},
+ \qquad |\omega|=1,
+\]
+where $C_{\mathrm{Cl}}$ is Clifford. We can assume that $G$ contains
+a nonmonomial gate. In that case \cref{prop:meta-decidability}
+constructs an algebraic $D$ from a $2\times2$ slice of a nondiagonal
+reflection $UZ_jU^\dagger$. Choose a Clifford decomposition for each
+gate in the new frame and include its scalar phase in $\omega$.
+A quadratic-form simulation that tracks the global
+phase~\cite{deBeaudrapHerbert2022} computes
+$\bra y C_{\mathrm{Cl}}\ket x$ exactly. Multiplying by $\omega$ and the
+two endpoint phases recovers the desired amplitude. In all three
+algorithms the field degree is fixed and the arithmetic uses
+polynomially many bits.
+
+A single amplitude also suffices for any marginal. For a set $S$ of
+measured wires and prescribed bits $y_S$, put
+$\Pi_{S,y_S}=\ket{y_S}\bra{y_S}_S\otimes I_{\overline S}$. Then
+\begin{equation}\label{eq:marginal-as-amplitude}
+ p_{C,x}(S,y_S)
+ =\bra x U_C^\dagger\Pi_{S,y_S}U_C\ket x
+ =\sum_{z:\,z_S=y_S}|\bra z U_C\ket x|^2.
+\end{equation}
+To realize the middle expression, run $C$ on $x$ and set aside the
+wires in $S$ for final postselection on $y_S$. Insert fresh wires
+initialized to $y_S$ in their places, run the adjoint circuit, and
+specify its output to be $x$. This circuit uses $2m$ gates from
+$\Gamma=G\cup G^\dagger$ on at most $2n$ wires. Each tractable class
+is closed under adjoints (by \cref{lem:product-preservers} in the
+product case), so we can evaluate this amplitude exactly.
+
+Now suppose that $G$ is outside the three classes. Fix
+$\varepsilon\in(0,1)$ and put $K(m)=2^{m^{1-\varepsilon}}$ for $m\ge1$.
+In either case of \cref{thm:control-alternative}, the construction in
+\cref{sec:resource-realizations} satisfies \cref{thm:resource-counting}.
+This proves the hardness assertion of \cref{cor:probabilities}. The
+reduction uses only gates from $G$ and asks only for nonzero magnitudes.
+
+To answer such a query with a probability oracle, let $w$ be its
+factor-$K(m)$ estimate of $|A_G(C;x,y)|^2$. Since $w>0$, binary
+comparisons give $j=\lfloor\log_2 w\rfloor$. Set
+$z=2^{\lceil j/2\rceil}$. From $2^j\le w<2^{j+1}$, the rational $z$
+is within a factor of $\sqrt2$ of $\sqrt w$. It therefore estimates
+$|A_G(C;x,y)|$ within a factor of
+\[
+ 2^{1/2}\sqrt{K(m)}=2^{\frac12+\frac12 m^{1-\varepsilon}}\le 2^{m^{1-\varepsilon}},
+\]
+since $m^{1-\varepsilon}\ge1$. This proves the claimed hardness for
+probabilities.
+
+For a fixed factor $K>1$, use the reduction with $\varepsilon=1/2$.
+If $m\ge\lceil(\log_2 K)^2\rceil$, a factor-$K$ answer meets the bound
+$2^{\sqrt m}$. For smaller $m$, only $O_{G,K}(1)$ wires occur in gates.
+Check that the idle bits match and relabel the active wires. A fixed
+table of rational factor-two estimates for the resulting finite set of
+instances suffices, since every query has $m\ge1$.
+\end{proof}
+
+\section{The one-qubit filter criterion}\label{sec:filter-criterion}
+
+To prove \cref{thm:intro-filter}, we must deduce the structure of
+the gates in $G$ from a restriction on one-qubit maps. The argument
+depends on whether we can prepare a coherent one-qubit state.
+
+\begin{theorem}[Filter criterion]
+\label{thm:unary-filter-criterion}
+Let $G$ be a fixed finite library of unitary qubit gates with algebraic
+entries and arbitrary ordered placements. With computational-basis
+preparations and postselections, a finite forward circuit over $G$
+realizes an invertible unary map with unequal singular values if and
+only if $G$ lies outside the three classes of \cref{def:easy-classes}.
+\end{theorem}
+
+\subsection{Tensor contractions and product preservation}
+
+\begin{lemma}[Product grids of rays]
+\label{boot:ray-grid}
+Let $f$ be a polynomial in several pairs of variables, homogeneous of
+degree at most $d$ in each pair. If $f$ vanishes on a product of sets
+of at least $d+1$ distinct rays in $\CP^1$, then $f$ is identically
+zero. If every set is infinite, the conclusion holds for any fixed
+multidegree.
+\end{lemma}
+
+\begin{proof}
+Fix all pairs except the first at grid points. A nonzero homogeneous
+polynomial of degree at most $d$ in two variables has at most $d$
+zeros in $\CP^1$, including a possible zero at infinity. Hence every
+coefficient in the first pair vanishes on the remaining grid. Induction
+on the number of pairs proves the claim.
+\end{proof}
+
+Associate to a $k$-qubit tensor $\psi$ the multiaffine polynomial
+\[
+ f_\psi(t_1,\ldots,t_k)=
+ \sum_{a\in\{0,1\}^k}\psi_a\prod_j t_j^{a_j}.
+\]
+In homogeneous coordinates $(s_j,t_j)$ this has degree one in each
+pair. Since degrees add under multiplication, distinct irreducible
+factors involve disjoint sets of ports. A variable missing from the
+dehomogenized polynomial corresponds to a fixed computational basis
+state at that port. A state is \emph{genuinely entangled} if it does
+not factor across any nontrivial bipartition.
+
+\begin{lemma}[Factor--minor criterion]\label{lem:factor-minor}
+Contract all but two ports of a nonzero tensor with independent symbolic
+unary effects. The determinant of the resulting $2\times2$ coefficient
+matrix is a nonzero polynomial if and only if the two ports belong to
+the same irreducible tensor factor. For a unitary tensor each irreducible
+factor has equally many inputs and outputs and is invertible up to scalar.
+\end{lemma}
+\begin{proof}
+Ports in distinct factors give an outer product, whose determinant
+vanishes. For the converse, work over the fraction field of the other
+variables. In the two retained variables the polynomial has the form
+\[
+ a+bu+cv+duv.
+\]
+If $ad-bc=0$, it factors as a polynomial in $u$ times a polynomial in
+$v$. By Gauss's lemma, an irreducible factor involving both $u$ and $v$
+would remain irreducible on passing to this fraction field. Thus no
+such factor exists.
+
+A factor with $p$ inputs and $q$ outputs has rank at most
+$2^{\min(p,q)}$. Up to permutations of the input and output ports,
+the full matrix is the tensor product of its factors, so their ranks
+multiply. Since the total numbers of inputs and outputs agree, any
+factor with $p\ne q$ would make the product strictly smaller than the
+full dimension. Thus each factor is square and has full rank.
+\end{proof}
+
+\begin{lemma}[An entangler has a nonconstant contraction pencil]
+\label{lem:entangler-pencil}
+Let $U$ be an entangling unitary. In either $U$ or $U^\dagger$ we can
+retain two inputs and one output and contract the remaining ports with
+independent symbolic product states and effects $\xi$ to obtain
+\[
+ T(s;\xi)=s_0T_0(\xi)+s_1T_1(\xi),
+\]
+where $s$ is the state inserted at one of the two inputs and $T$ maps
+the other input to the retained output. The polynomial $\det T$ is
+nonzero, and $T_0,T_1$ are linearly independent over the fraction field
+of the variables $\xi$. Equivalently, some $2\times2$ minor $W(\xi)$ of
+$[\operatorname{vec}(T_0),\operatorname{vec}(T_1)]$ is nonzero.
+Both $W$ and every coefficient of $\det T$ in $s$ have degree at most
+two in each pair of boundary variables.
+\end{lemma}
+\begin{proof}
+By \cref{lem:factor-minor}, every irreducible tensor factor of $U$ is
+balanced and invertible. Since $U$ entangles some product state, one
+factor has at least two inputs and two outputs. Retain one input and one
+output in this factor. By the same lemma the determinant of the
+resulting symbolic contraction is nonzero.
+
+Varying some other port must change the contraction up to scale.
+Otherwise all ratios of its nonzero entries would be constant, so the
+retained pair would split off as a fixed matrix times a scalar polynomial,
+contrary to irreducibility. If the varying port is an output, pass to
+$U^\dagger$ so that it becomes an input. Dependence on $s$ up to scale
+is precisely the nonvanishing of a minor $W$. The degree bounds follow
+from multilinearity.
+\end{proof}
+
+\begin{lemma}[Product-preserving unitaries]\label{lem:product-preservers}
+A unitary is product-preserving if and only if, up to global phase,
+it is a tensor product of one-qubit unitaries followed by a permutation
+of the wires.
+\end{lemma}
+\begin{proof}
+Suppose $U$ preserves product states and acts on at least two wires.
+For any product input, contracting all but two outputs with a product
+effect leaves a product tensor or zero. Thus the determinant of the
+two-port contraction vanishes identically. By \cref{lem:factor-minor},
+no irreducible factor of $U$ contains two outputs, and each has as many
+inputs as outputs. After a permutation of the wires, we therefore have
+$U=\bigotimes_j B_j$ for invertible one-qubit matrices $B_j$.
+
+The eigenvalues of $\bigotimes_j(B_j^\dagger B_j)=I$ are products of
+the eigenvalues of the individual factors. Varying one eigenvalue at a
+time shows that each $B_j^\dagger B_j$ is scalar, so we can normalize
+the $B_j$ to unitaries. For algebraic $U$, start from a nonzero entry
+and vary one paired input and output at a time to obtain algebraic
+representatives of the factors. Normalization requires only finitely
+many square roots, and we keep the remaining global phase separately.
+The converse and the cases of at most one wire are immediate.
+\end{proof}
+
+\begin{lemma}[Preparing an entangled pair]\label{lem:entangled-pair}
+Suppose we can prepare a coherent unary state and $G$ contains an
+entangling gate. Then a finite gadget over $\Gamma=G\cup G^\dagger$
+prepares an entangled two-qubit state.
+\end{lemma}
+\begin{proof}
+By \cref{lem:factor-minor,lem:product-preservers}, the entangling gate
+has an irreducible factor containing two outputs. Leave these open.
+The determinant after symbolic contraction of all other ports is a
+nonzero polynomial of degree two in each boundary pair. At each input
+we can use $\ket0,\ket1$ or the coherent state $\psi$, and at each
+other output we can use the three adjoint effects. By \cref{boot:ray-grid}
+some choice makes the determinant nonzero. The two-qubit state then has
+Schmidt rank two. We can test this finite set of choices by algebraic
+arithmetic.
+\end{proof}
+
+\subsection{Rigidity with a coherent unary ray}
+\label{sec:compact-coherent}
+
+In the presence of an entangling gate, the one-qubit marginals
+restrict all preparable rays to the vertices of a single octahedron
+on the Bloch sphere. We do not assume that the set of rays is finite.
+
+\begin{theorem}[Rigidity in the presence of coherence]\label{thm:compact-coherent}
+Let $G$ be as in \cref{thm:unary-filter-criterion}. Suppose every
+invertible forward unary gadget is scalar-unitary and a coherent
+unary state is preparable in closure. Then either all gates in $G$
+are product-preserving or $G$ has a common diagonal Clifford frame
+given by an algebraic unitary $D$. In the latter case all preparable
+unary rays lie in the same Pauli octahedron.
+\end{theorem}
+
+Work over $\Gamma=G\cup G^\dagger$. Write $\mathcal R$ for the set of
+one-qubit rays prepared by finite $\Gamma$-gadgets, before taking any
+closure. By \cref{lem:adjoint-completion}, every invertible unary
+$\Gamma$-gadget is scalar-unitary, and some finite gadget prepares a
+coherent state. Thus $\mathcal R$ contains at least three rays. For
+each invertible unary gadget $T$, the gadget $T^\dagger$ realizes its
+projective inverse. Hence $T$ permutes $\mathcal R$ even if this set
+is infinite.
+
+\begin{lemma}[Marginal rigidity]\label{fin:scalar-unitarity}
+Each one-qubit marginal of a pure state prepared over $\Gamma$ has rank
+one or is proportional to the identity. In particular, every preparable
+entangled pair is maximally entangled.
+\end{lemma}
+\begin{proof}
+Contract all but one output of the preparation with the corresponding
+inputs of its adjoint. The two remaining ports give the reduced matrix
+as a unary gadget. If this matrix has full rank, it is scalar-unitary
+and positive, hence scalar. After normalization the marginal is either
+pure or $I/2$.
+\end{proof}
+
+\begin{lemma}[Orthogonal-complement closure]
+\label{fin:orthogonal-complements}
+The set $\mathcal R$ is closed under orthogonal complementation.
+In particular, $|\mathcal R|\geq4$.
+\end{lemma}
+\begin{proof}
+Write a preparation of a nonzero unary state $\ket\psi$ as
+\[
+ \ket\psi=(I\otimes\bra b)W\ket a,
+\]
+where $W$ is a unitary circuit over $\Gamma$ and $a,b$ are basis
+strings. Put $m=|a|$. Reversing the preparation gives the isometry
+\[
+ V_0=W^\dagger(I\otimes\ket b)
+\]
+followed by postselection on $a$. Impose these $m$ conditions one at
+a time. If $V_j$ is the map after $j$ pins, then $P_j=V_j^\dagger V_j$
+is a positive unary gadget and
+\[
+ P_0=I,\qquad P_m=\ket\psi\bra\psi,\qquad
+ 0\leq P_m\leq P_j\leq P_{j-1}.
+\]
+Every $P_j$ is nonzero, and every full-rank $P_j$ is scalar by
+positivity and scalar-unitarity. Let $j$ be the first index at which
+the rank drops to one. Then $P_{j-1}=cI$ for some $c>0$. Using the
+other outcome at the $j$th pin gives a second Gram matrix $P'_j$.
+Completeness of the two outcomes gives
+\[
+ P_j+P'_j=cI.
+\]
+Here each summand is the Gram matrix of a separate circuit. Since
+$P_j$ has rank one, $P'_j$ cannot be zero. If it had full rank it
+would be scalar, making $P_j$ scalar as well. Thus $P_j$ and $P'_j$
+are $c$ times complementary rank-one projections.
+
+Now $0\ne P_m\preceq P_j$, so the range of $P_j$ is the ray of
+$\psi$. Applying $P'_j$ to any basis vector outside its kernel prepares
+the orthogonal ray. A coherent ray and its complement, together with
+the two basis rays, give at least four distinct rays.
+\end{proof}
+
+\subsubsection{Preparing a three-qubit entangled state}
+\label{fin:subsec-ternary}
+
+For the rest of this subsection assume some gate in $G$ is entangling.
+By \cref{lem:entangled-pair} we can prepare an entangled pair over
+$\Gamma$. Its coefficient matrix $A$ satisfies $AA^\dagger\propto I$
+by \cref{fin:scalar-unitarity}. Rescale $A$ by an algebraic constant
+so that it is unitary. We make no symmetry assumption on $A$.
+
+\begin{lemma}[Tripartite entanglement]
+\label{fin:ternary-resource}
+Under the hypotheses of \cref{thm:compact-coherent}, suppose $G$
+contains an entangling gate and $\mathcal R$ contains at least five rays.
+Then a finite $\Gamma$-gadget prepares a genuinely entangled three-qubit
+state.
+\end{lemma}
+\begin{proof}
+Take the pencil in \cref{lem:entangler-pencil}. Let $D(\xi)$ be a
+nonzero coefficient of $\det T(s;\xi)$ in $s$ and $W(\xi)$ a nonzero
+minor witnessing independence. Their product has degree at most four
+in each remaining boundary pair. At each input choose among five
+available rays, and at each output among their adjoint effects.
+By \cref{boot:ray-grid} some choice gives $DW\ne0$.
+
+Leaving both inputs open gives a tensor with three ports. Each
+one-port flattening has rank two. For the $s$ port this follows from
+$W\ne0$, and for the other two ports it follows from the existence of
+an invertible member of the pencil. Attach a copy of the entangled
+pair $A$ to each input and keep the other leg of each pair as a
+reference. These invertible changes of the two input indices preserve
+all three ranks, so the resulting state is genuinely tripartite
+entangled.
+\end{proof}
+
+We next choose local bases to describe this state. The basis changes
+need not be available as gates.
+
+\begin{lemma}[Local GHZ characterization]
+\label{fin:ghz}
+A normalized pure three-qubit state whose three one-qubit marginals
+are $I/2$ is locally unitarily equivalent to
+\[
+ \ket{\mathrm{GHZ}}=\frac{\ket{000}+\ket{111}}{\sqrt2}.
+\]
+\end{lemma}
+\begin{proof}
+The first marginal is $I/2$, so the Schmidt support on the other two
+qubits has dimension two. Choose two independent coefficient matrices
+spanning this support. The determinant of their pencil is a homogeneous
+binary quadratic, which has a projective zero over $\C$ or vanishes
+identically. The corresponding matrix is nonzero by independence,
+so it represents a product vector. Since the Schmidt coefficients are
+equal, we may choose this vector as one Schmidt vector. In suitable
+local bases the state is then
+\[
+ \ket\psi=\frac{\ket0\ket{00}+\ket1\ket\chi}{\sqrt2},
+ \qquad
+ \ket\chi=a\ket{01}+b\ket{10}+c\ket{11},
+ \qquad \|\chi\|=1.
+\]
+The probability that the second qubit is zero is
+$(1+|a|^2)/2=1/2$, so $a=0$. The corresponding probability on the
+third qubit gives $b=0$. Thus $|c|=1$, and a unary phase removes $c$.
+\end{proof}
+
+\subsubsection{The geometry of the preparable rays}
+
+Identify rays with points on the Bloch sphere, so that orthogonal
+rays correspond to antipodal points. We will need a test involving
+two orthonormal bases, or equivalently two Bloch axes.
+
+\begin{lemma}[A nonharmonic four-point test]\label{lem:nonharmonic-pencil}
+Let $\mathcal E$ consist of four distinct points of $\CP^1$ that are
+not projectively equivalent to $\{0,\infty,1,-1\}$. Suppose that at
+each point of $\mathcal E$ the $2\times2$ matrix $T(s,t)=sA+tB$ is
+singular, diagonal, or antidiagonal. Then one of these three conditions
+holds throughout the pencil.
+\end{lemma}
+\begin{proof}
+If $A,B$ are dependent the claim is immediate. Otherwise the pencil
+parametrizes a projective line. Unless contained in one of the three
+loci, this line meets the singular quadric in at most two points and
+each of the diagonal and antidiagonal lines in at most one point.
+To account for all four points we need two singular matrices, an
+invertible diagonal matrix $D$, and an invertible antidiagonal
+matrix $F$. Use $D,F$ as coordinates on the pencil. The mixed term
+in the determinant vanishes, giving
+\[
+ \det(sD+tF)=s^2\det D+t^2\det F.
+\]
+The two singular points have coordinates $t/s=\zeta,-\zeta$ with
+$\zeta\ne0$. Together with the points $0,\infty$ of $D,F$, these are
+projectively equivalent to $\{0,\infty,1,-1\}$, a contradiction.
+\end{proof}
+
+Two orthonormal bases with distinct Bloch axes form a nonharmonic set
+whenever they are not mutually unbiased. Indeed, a unitary change of
+coordinates and a relative phase put the four rays at
+$0,\infty,t,-1/t$ with $t>0$ and $t\ne1$. The possible cross-ratios are
+\[
+ -t^2,\ -t^{-2},\ 1+t^2,\ 1+t^{-2},\
+ \frac{t^2}{1+t^2},\ \frac1{1+t^2}.
+\]
+None is $-1$, so no ordering is harmonic.
+
+\begin{lemma}[Monomial contraction rigidity]
+\label{lem:monomial-contraction-rigidity}
+Fix a unitary $U$ and an orthonormal one-qubit frame $V$. Retain one
+input and one output, contract all other ports with independent product
+states and effects, and express the resulting matrix $T$ in frame $V$.
+For every choice of retained ports, suppose the assignments for which
+$T$ is singular, diagonal, or antidiagonal contain a nonharmonic
+four-ray product grid or form a Zariski-dense set. Then $U$ is
+product-preserving.
+\end{lemma}
+\begin{proof}
+In the grid case, apply \cref{lem:nonharmonic-pencil} to one boundary
+variable with the others fixed at grid points. Allowing that variable
+to range freely and repeating for the others extends the condition to
+every product assignment. In either case we obtain the polynomial
+identities
+\[
+ (\det T)T_{00}T_{01}=(\det T)T_{10}T_{11}
+ =(\det T)T_{00}T_{10}=(\det T)T_{01}T_{11}=0.
+\]
+If $\det T$ is a nonzero polynomial, we can cancel it. Since the
+polynomial ring has no zero divisors, $T$ must be identically diagonal
+or identically antidiagonal. Comparing
+coefficients for output $i$ and input $j$ gives a fixed
+$\epsilon_{ij}\in\{0,1\}$ such that
+\[
+ \widetilde U_{b,a}\ne0\ \Longrightarrow\
+ b_i\oplus a_j=\epsilon_{ij},\qquad
+ \widetilde U=(V^\dagger)^{\otimes k}UV^{\otimes k},
+\]
+whenever the determinant polynomial for this pair is nonzero.
+By \cref{lem:factor-minor} each irreducible factor of $\widetilde U$
+is balanced and invertible. If a factor contained inputs $j,\ell$
+and output $i$, the two relations at $i$ would force
+$a_j\oplus a_\ell$ to be constant on every nonzero column. Invertibility
+rules this out. Thus each factor has a single input and output, so
+$U$ is product-preserving.
+\end{proof}
+
+\begin{proposition}[The Bloch octahedron]\label{prop:one-axis-octahedron}\label{fin:octahedron}
+Suppose that over $\Gamma$ the set $\mathcal R$ contains a coherent ray
+and is closed under orthogonal complementation, and that every
+invertible unary gadget is scalar-unitary. If $G$ contains an
+entangling gate, then $\mathcal R$ lies in a Bloch octahedron.
+\end{proposition}
+\begin{proof}
+There are at least four rays. If there are exactly four, their two
+antipodal pairs lie in a plane through the origin. Choose a unit normal
+$n$ to that plane.
+
+If there are more than four rays, take the three-qubit state of
+\cref{fin:ternary-resource}. Its one-qubit marginals are $I/2$ by
+\cref{fin:scalar-unitarity}, so it has the local GHZ form of
+\cref{fin:ghz}. Let $n$ be the axis of the first local basis. Projecting
+the first qubit onto an available ray $r$ leaves a product pair or a
+maximally entangled pair. In the GHZ basis the Schmidt coefficients of
+this pair are proportional to the moduli of the coordinates of $r$.
+Thus $r=\pm n$ in the product case and $r\perp n$ in the maximally
+entangled case. In both the four-ray and the larger cases we have
+\[
+ \mathcal R\subseteq\Omega(n):=\{n,-n\}\cup\{r\in S^2:r\cdot n=0\}.
+\]
+Each invertible unary gadget induces a rotation $g$ permuting
+$\mathcal R$, so $\mathcal R\subseteq\Omega(n)\cap\Omega(gn)$.
+If $gn\ne\pm n$, this intersection has just two points for
+$n\not\perp gn$ and is an octahedron for $n\perp gn$. The first
+possibility contradicts $|\mathcal R|\ge4$ and the second proves
+the claim.
+
+Suppose then that every such rotation preserves the axis $n$.
+All invertible unary gadgets are monomial in the corresponding basis.
+Unless $\mathcal R$ lies in an octahedron, two of its antipodal pairs
+define distinct, nonperpendicular axes. The resulting four rays and
+their adjoint effects give nonharmonic grids. Applying
+\cref{lem:monomial-contraction-rigidity} to each gate would make all
+gates product-preserving, a contradiction.
+\end{proof}
+
+\subsubsection{From the octahedron to a Clifford frame}
+\label{fin:subsec-stabilizers}
+
+The computational rays give one axis of the octahedron in
+\cref{fin:octahedron}. Every coherent ray in $\mathcal R$ is therefore
+equatorial. Choose one with algebraic representative $(a,b)^T$.
+Since $|a|=|b|\ne0$,
+\begin{equation}
+ D=\diag(1,b/a)
+ \label{fin:eq-diagonal-frame}
+\end{equation}
+is an algebraic unitary. In the $D$ frame this ray is $\ket+$ and the
+six vertices are the Pauli eigenrays. In particular we have the effect
+$\bra+$ up to scale, and computational-basis pins change only by phases.
+We use $D$ as a common change of coordinates on all wires.
+
+Recall that an $m$-qubit stabilizer state is a normalized common $+1$
+eigenvector of an abelian group $S$ of $2^m$ Hermitian Paulis with
+$-I\notin S$. For independent generators $g_1,\ldots,g_m$ its projector is
+\begin{equation}
+ \rho_S=\prod_{j=1}^m\frac{I+g_j}{2}
+       =2^{-m}\sum_{g\in S}g.
+ \label{fin:eq-stabilizer-projector}
+\end{equation}
+Only the identity has nonzero trace in this sum, so the projector has
+rank one. Modulo phase, Paulis have labels in $\F_2^{2m}$. Two Paulis
+commute precisely when their labels have zero symplectic pairing.
+Since an isotropic subspace has dimension at most $m$, there can be
+at most $m$ independent commuting labels. Tensor products of stabilizer
+states are again stabilizer states.
+
+\begin{lemma}[Stabilizer superposition]
+\label{fin:stabilizer-superposition}
+Let $a,b$ be orthogonal normalized $m$-qubit vectors, where $m\geq1$.
+If both $a$ and $c=(a+b)/\sqrt2$ are stabilizer states, then
+\[
+ \frac{\ket0\ket a+\ket1\ket b}{\sqrt2}
+\]
+is a stabilizer state.
+\end{lemma}
+\begin{proof}
+Let $S_a,S_c$ be the signed stabilizer groups of $a,c$. Since
+$\braket a c=1/\sqrt2$, no element of one group is the negative of an
+element of the other. In the trace of the product of the projectors
+in \eqref{fin:eq-stabilizer-projector}, only pairs of equal Paulis
+therefore contribute. Hence
+\[
+ |\braket a c|^2=2^{-m}|S_a\cap S_c|.
+\]
+Thus $S=S_a\cap S_c$ has order $2^{m-1}$ and fixes a two-dimensional
+code space. Choose $Z_L\in S_a\setminus S$ and $X_L\in S_c\setminus S$.
+Both commute with $S$. Their labels are independent modulo the labels
+of $S$, since $S$ is the intersection and no common label occurs with
+opposite signs. If $Z_L$ and $X_L$ commuted, we would have $m+1$
+independent commuting labels. They must therefore anticommute.
+
+In the code space the $+1$ eigenspace of $Z_L$ is the line spanned by
+$a$. Hence
+\[
+ \frac{I+Z_L}{2}\ket c=\frac{\ket a}{\sqrt2}.
+\]
+Since $X_Lc=c$ and $X_L$ interchanges the two $Z_L$ eigenspaces,
+the complementary projection is $b/\sqrt2$ and
+\[
+ X_La=b,\qquad X_Lb=a,\qquad Z_La=a,\qquad Z_Lb=-b.
+\]
+The state in the lemma is therefore stabilized by
+\[
+ I\otimes S,\qquad Z\otimes Z_L,\qquad X\otimes X_L.
+\]
+These give $m+1$ independent commuting Hermitian generators, so
+they define a stabilizer state.
+\end{proof}
+
+\begin{proposition}[Stabilizer state rigidity]
+\label{fin:all-states-stabilizer}
+In the common diagonal frame \eqref{fin:eq-diagonal-frame}, every
+nonzero available pure state is a stabilizer state up to scalar.
+\end{proposition}
+\begin{proof}
+Induct on the number of qubits. The one-qubit case follows from the
+octahedron. For a normalized preparable state $\psi$ on $n\ge2$ qubits,
+the first marginal is pure or $I/2$ by \cref{fin:scalar-unitarity}.
+
+In the pure case write $\psi=s\otimes t$. We can prepare either factor
+up to scale by projecting the other onto a computational basis vector
+with nonzero coefficient. Both factors are stabilizer states by induction.
+
+If the marginal is $I/2$, write
+\[
+ \ket\psi=\frac{\ket0\ket a+\ket1\ket b}{\sqrt2},
+ \qquad \lVert a\rVert=\lVert b\rVert=1,
+ \qquad \braket a b=0.
+\]
+Postselection on $\bra0$ and $\bra+$ prepares $a$ and
+$c=(a+b)/\sqrt2$, respectively, up to scale. These are nonzero states
+on $n-1$ qubits, so both are stabilizer states by induction.
+Now apply \cref{fin:stabilizer-superposition}.
+\end{proof}
+
+To pass from states to gates we use the following characterization.
+
+\begin{lemma}[Unitary stabilizer Choi states]
+\label{fin:choi-clifford}
+For a $k$-qubit unitary $M$, the state
+\[
+ \ket{J_M}=2^{-k/2}\sum_x M\ket x\otimes\ket x
+\]
+is a stabilizer state if and only if $M$ is Clifford up to phase.
+\end{lemma}
+\begin{proof}
+If $M$ is Clifford, conjugating the Bell-state stabilizers
+$X_j\otimes X_j$ and $Z_j\otimes Z_j$ on the first block by $M$
+gives $2k$ independent Pauli stabilizers for $J_M$.
+
+Conversely, suppose $J_M$ is a stabilizer state. Its two $k$-qubit
+marginals are maximally mixed. A nonidentity stabilizer supported on
+only one block would therefore have expectation zero, a contradiction.
+Projection of the stabilizer group onto the Pauli labels of the second
+block is injective and hence bijective, since both sets have $4^k$
+elements.
+
+For each second-block Pauli generator $Q=X_j$ or $Q=Z_j$, there
+is thus a Pauli $P$ on the first block, with its sign included,
+such that $(P\otimes Q)J_M=J_M$.  Vectorization gives
+$PMQ^T=M$.  Since $Q^T=Q$ and $Q^2=I$, it follows that
+$MQM^\dagger=P^{-1}$, a Pauli.  Thus $M$ conjugates every standard
+Pauli generator to a Pauli and is Clifford.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:compact-coherent}]
+Assume $G$ contains an entangling gate. In the frame $D$ of
+\eqref{fin:eq-diagonal-frame}, the maximally entangled pair constructed
+above has coefficient matrix, up to scale,
+\[
+ A'=D^\dagger A\overline D.
+\]
+Since $A'$ is unitary, \cref{fin:all-states-stabilizer,fin:choi-clifford} imply that
+$A'$ is Clifford up to phase.
+
+For any $k$-qubit gate $U\in G$, apply $U$ to one leg of each of $k$
+copies of this pair. The coefficient matrix in the same frame is
+\[
+ U'(A')^{\otimes k},\qquad
+ U'=(D^\dagger)^{\otimes k}UD^{\otimes k}.
+\]
+Again the matrix is unitary and the state is a stabilizer state, so
+$U'(A')^{\otimes k}$ is Clifford up to phase. Canceling the Clifford
+factor $(A')^{\otimes k}$ shows that $U'$ is Clifford up to phase.
+The same algebraic $D$ works for all gates. The octahedron also contains
+$R=\overline{\mathcal R}$ since it is closed.
+\end{proof}
+
+\subsection{Rigidity when only basis rays are available}
+\label{comp:section}
+
+In the absence of coherence we can still prepare an entangled pair
+if $G$ contains a nonmonomial gate. We first prove this without
+assuming that invertible unary maps are scalar-unitary, since we will
+need the pair again in \cref{nc:section} when a filter is available.
+
+\begin{lemma}[Odd states, effects, and diagonal inverses]\label{lem:odd-resource}
+Suppose $R$ contains no coherent ray and $G$ contains a nonmonomial
+gate. Then finite forward gadgets realize
+\[
+ a\ket{01}+b\ket{10},\qquad c\bra{01}+d\bra{10},\qquad abcd\ne0.
+\]
+Moreover, every invertible diagonal unary gadget has an exact
+projective inverse over the same library. This holds both for $G$
+and for $\Gamma=G\cup G^\dagger$.
+\end{lemma}
+\begin{proof}
+Work first over $\Gamma$. For a nonmonomial gate $U$, some basis
+input gives a nondeterministic output bit $j$. Thus the projector
+\[
+ P=U^\dagger(\ket1\bra1_j\otimes I)U
+\]
+has a diagonal entry strictly between zero and one, so it cannot be
+diagonal. Choose $x\ne y$ with $h=P_{y,x}\ne0$ and a coordinate
+$\ell$ where $x,y$ differ. Place two copies of $P$ on tuples $S,T$
+sharing all positions except $\ell$. Write $q,f$ for the respective
+unshared wires and $\ket{I_0}$ for the input with $S=x$ and $f=x_\ell$.
+Consider the two output strings
+\[
+ a_{\rm out}:(S=y,\ f=x_\ell),\qquad
+ b_{\rm out}:(T=y,\ q=x_\ell).
+\]
+They agree on every shared wire and give the two odd strings on $q,f$.
+Let $\alpha,\beta$ be their amplitudes in $P_TP_S\ket{I_0}$. We may
+use either outcome at each projection, giving
+\[
+\begin{array}{c|c}
+ \text{operator}&\text{selected amplitude pair}\\ \hline
+ P_TP_S &(\alpha,\beta)\\
+ (I-P_T)P_S &(h-\alpha,-\beta)\\
+ P_T(I-P_S)&(-\alpha,h-\beta)\\
+ (I-P_T)(I-P_S)&(\alpha-h,\beta-h).
+\end{array}
+\]
+The complementary projector is $U^\dagger(\ket0\bra0_j\otimes I)U$.
+One row of the table has both entries nonzero. Use the first if
+$\alpha\beta\ne0$, the second if $\alpha=0\ne\beta$, the third if
+$\beta=0\ne\alpha$, and the last if both vanish. After pinning the
+shared outputs, the state on $q,f$ has both odd coefficients nonzero.
+An even coefficient would give a coherent state after one more pin.
+This gives the required cup over $\Gamma$, and its adjoint gives a cap.
+
+By \cref{lem:adjoint-completion}, finite forward gadgets approximate
+the cup and cap closely enough to keep both odd coefficients nonzero.
+Their even coefficients must still vanish exactly. For the cup this
+follows by the same pinning argument. For the cap, an even coefficient
+would yield a coherent effect, whose adjoint over $\Gamma$ would
+prepare a coherent state.
+
+Write the coefficient matrices of the forward cup and cap as
+\[
+ A=\begin{pmatrix}0&a\\b&0\end{pmatrix},\qquad
+ B=\begin{pmatrix}0&c\\d&0\end{pmatrix}.
+\]
+Contract one leg of the cup through $T=\diag(t_0,t_1)$ with one leg
+of the cap. With the displayed port orders this gives
+$ATB^{\mathsf T}=\diag(ac\,t_1,bd\,t_0)$. Reversing both port orders
+and omitting $T$ gives $\diag(bd,ac)$. Composing the two maps yields
+\[
+ abcd\,\diag(t_1,t_0)=abcd\,\det(T)T^{-1}.
+\]
+This is a directed circuit using only the library of $T$, and the
+scalar is known and nonzero.
+\end{proof}
+
+\begin{theorem}[Rigidity in the computational basis]
+\label{thm:compact-rigidity}
+Let $G$ be as in \cref{thm:unary-filter-criterion}. Suppose no forward
+gadget prepares a coherent unary state and every invertible forward
+unary gadget is scalar-unitary. Then all gates in $G$ are monomial
+or $G$ has a common diagonal Clifford frame.
+\end{theorem}
+
+We assume the hypotheses of \cref{thm:compact-rigidity} and work over
+$\Gamma=G\cup G^\dagger$ by \cref{lem:adjoint-completion}. Our first
+step is to show that the nonzero entries of a gadget all have the
+same modulus. We call such a matrix \emph{flat on its support}.
+
+\begin{lemma}[Flatness on the support]
+\label{comp:flat-gadgets}
+Every nonzero gadget is flat on its support.
+\end{lemma}
+\begin{proof}
+For monomial gates each surviving entry has modulus one, so assume
+some gate is nonmonomial. Consider a state $\psi$ after any
+computational-basis postselection of positive probability. Contracting
+$\psi$ with its adjoint on all but one wire realizes the reduced matrix
+as a positive unary gadget. If it has rank two it is scalar. If it has
+rank one its range is a basis ray, since otherwise a nonzero column
+would prepare a coherent state. Thus each bit, conditioned on any
+subset of the others, is deterministic or fair.
+
+Any distribution with this property is uniform on its support. To see
+this, induct on the number of bits. The property passes to marginals
+and to conditionals of positive probability. Discard the last bit if
+it is deterministic. If it is fair, induction makes the distributions
+conditioned on its two values uniform on supports $S_0,S_1$, and their
+average uniform on $S_0\cup S_1$. If the supports overlap, a point of
+the intersection would have greater mass than a point in just one
+support, so $S_0=S_1$. If they are disjoint, uniformity of the average
+gives $|S_0|=|S_1|$. In either case the joint distribution is uniform.
+
+To apply this to a matrix gadget, attach a copy of the cup
+$a\ket{01}+b\ket{10}$ from \cref{lem:odd-resource} to each input.
+Its marginal $\diag(|a|^2,|b|^2)$ has full rank and hence is scalar.
+Thus $|a|=|b|$. The coefficients of the resulting state are the entries
+of the matrix with the input bits complemented and all moduli scaled
+by the same factor. Flatness of the state proves the claim.
+\end{proof}
+
+\begin{lemma}[Positive gadgets]
+\label{comp:positive-projection}
+Every nonzero positive semidefinite physical gadget is a positive scalar
+multiple of an orthogonal projection.
+\end{lemma}
+\begin{proof}
+Let $B\succeq0$ be nonzero. By \cref{comp:flat-gadgets} its nonzero
+entries have a common modulus $c$. A zero diagonal entry forces its
+row and column to vanish. On the other indices write
+$B_{xy}=\langle u_x,u_y\rangle$ with $\|u_x\|^2=c$. Whenever
+$B_{xy}\ne0$, equality in Cauchy--Schwarz makes $u_x$ and $u_y$
+proportional. Grouping proportional vectors and adjusting their phases
+therefore puts $B$ into a direct sum of blocks $cJ_{m_a}$ and a zero
+block, where $J_m$ is the all-ones matrix. In $B^2$ the corresponding
+nonzero entries have modulus $c^2m_a$. Since $B^2$ is also a gadget,
+all block sizes must be equal to some $m$. Hence $B^2=cmB$.
+\end{proof}
+
+\begin{lemma}[Trace-orthogonal reflections]
+\label{comp:orthogonal-reflections}
+Let $R,S$ be Hermitian involutions on a $2m$-dimensional space, each
+with two $m$-dimensional eigenspaces. Suppose the four spectral
+projections $(I\pm R)/2,(I\pm S)/2$ are physical gadgets and
+$\operatorname{Tr}(RS)=0$. Then $RS=SR$ or $RS=-SR$.
+\end{lemma}
+\begin{proof}
+Put $P=(I+R)/2$ and $Q=(I+S)/2$. By \cref{comp:positive-projection},
+$A=PQP$ and $P-A=P(I-Q)P$ are scalar multiples of projections.
+If $A^2=A$, then $PQ(I-P)QP=A-A^2=0$, so $(I-P)QP=0$ and $P,Q$
+commute. Otherwise write $A=\lambda E$ with $0<\lambda<1$ and $E$
+a nonzero projection dominated by $P$. If $E\ne P$, the matrix $P-A$
+has two distinct positive eigenvalues $1-\lambda$ and $1$, a
+contradiction. Thus $A=\lambda P$. In the decomposition into the
+range and kernel of $P$, write
+\[
+ Q=\begin{pmatrix}\lambda I&B\\B^\dagger&C\end{pmatrix}.
+\]
+From $Q^2=Q$ we get $BB^\dagger=\lambda(1-\lambda)I$. The two blocks
+have equal dimension, so $B$ is invertible. The off-diagonal equation
+$\lambda B+BC=B$ now gives $C=(1-\lambda)I$. Consequently
+\[
+ RS+SR=2(2\lambda-1)I.
+\]
+Taking traces and using $\operatorname{Tr}(RS)=0$ gives $\lambda=1/2$,
+so $RS=-SR$.
+\end{proof}
+
+\begin{lemma}[Reflections as translations]
+\label{comp:reflection-structure}
+For every unitary gadget $U$, the reflection $R=UZ_jU^\dagger$ is
+diagonal or has the form
+\begin{equation}\label{comp:weighted-translation}
+ R\ket x=f_R(x)\ket{x+v},\qquad |f_R(x)|=1,
+\end{equation}
+where $v$ is a fixed nonzero bit string of even weight and addition
+is modulo two. Assign the zero translation to diagonal reflections.
+Any two such reflections with distinct translations commute or
+anticommute.
+\end{lemma}
+\begin{proof}
+The two spectral projections of $R$ are
+\[
+ P_+=U(\ket0\bra0_j\otimes I)U^\dagger=\tfrac12(I+R),
+ \qquad
+ P_-=U(\ket1\bra1_j\otimes I)U^\dagger=\tfrac12(I-R).
+\]
+On $N$ wires these are projections of rank $2^{N-1}$, both realized
+by gadgets. If either has a diagonal entry equal to one, flatness and
+$\sum_y |(P_\pm)_{xy}|^2=(P_\pm)_{xx}$ force that projection to be
+diagonal. A diagonal zero of one projection gives a diagonal one of
+the other. Thus if $R$ is nondiagonal, all diagonal entries of $P_+$
+are strictly between zero and one. They are equal by flatness and
+hence equal to $1/2$ by the trace. It follows that $R=2P_+-I$ has
+zero diagonal and every nonzero entry has modulus one. Unitarity
+then makes $R$ monomial.
+
+For every $i$ we have $\operatorname{Tr}(RZ_i)=0$ in this case.
+By \cref{comp:orthogonal-reflections}, $RZ_i=\varepsilon_iZ_iR$
+for a sign $\varepsilon_i$. Thus $R$ flips bit $i$ on every input
+if $\varepsilon_i=-1$ and leaves it unchanged otherwise. This is
+precisely \eqref{comp:weighted-translation}.
+
+If $|v|$ were odd, pair all but one of the flipped bits. Choose a
+basis input with pattern $01$ on each pair and apply $P_+$. Pin the
+unchanged bits and contract each pair with the odd effect of
+\cref{lem:odd-resource}. Both branches survive, leaving a coherent
+state on the unpaired bit. This contradiction proves that $|v|$ is
+even.
+
+Finally, the product of two reflections with distinct translations
+has a nonzero translation and hence zero trace. Apply
+\cref{comp:orthogonal-reflections} again.
+\end{proof}
+
+Let $\mathcal Z_N$ consist of all $UZ_jU^\dagger$ for unitary gadgets
+$U$ on $N$ wires. We use these reflections through their spectral
+projections, which are available even when the reflections themselves
+are not. The families contain the $Z_j$ and are closed under adding
+idle wires, arbitrary ordered placements, and conjugation by unitary
+gadgets.
+
+\begin{lemma}[A common Pauli frame from one-wire overlaps]
+\label{comp:overlap-pauli-frame}
+Suppose a family of reflections is closed under arbitrary ordered
+placements and addition of idle wires. Suppose each reflection acts by
+\eqref{comp:weighted-translation} with $|v|$ even, allowing $v=0$,
+and any two with distinct translations commute or anticommute.
+If some member is nondiagonal, there is a diagonal one-qubit unitary
+$D$ in whose common frame every member is Pauli. If the entries are
+algebraic, $D$ can be chosen algebraic.
+\end{lemma}
+\begin{proof}
+First consider a coordinate $j$ flipped by a reflection $R$ with
+translation $v$. Since $R$ anticommutes with $Z_j$, write
+\[
+ R=X_j\otimes A+Y_j\otimes B,
+\]
+with $A,B$ Hermitian. Place two copies of $R$ so that they share only
+coordinate $j$. Since $|v|\ge2$, the translations are distinct. The
+anticommutator of the copies is
+\[
+ 2I_j\otimes(A\otimes A+B\otimes B),
+\]
+which is nonzero. Indeed, in a real basis of Hermitian matrices the
+diagonal tensor coefficients of $A\otimes A+B\otimes B$ are sums of
+two squares, at least one of them positive. Thus the copies commute.
+Their commutator is
+\[
+ 2iZ_j\otimes(A\otimes B-B\otimes A),
+\]
+so $A$ and $B$ are linearly dependent over $\R$. Write
+$R=P_j\otimes C$, where $P_j=(aX+bY)/\sqrt{a^2+b^2}$ for real
+$a,b$ not both zero and $C$ is Hermitian. Since $R^2=P_j^2=I$,
+$C$ is also an involution.
+
+Now take a coordinate $j$ left unchanged by any member $R$, possibly
+diagonal. Write $R=I_j\otimes A+Z_j\otimes B$. Place a nondiagonal
+member $S$ so that it flips the shared wire $j$ and uses fresh wires
+elsewhere. We have just shown that $S=Q_j\otimes C$ for an equatorial
+axis $Q_j$. The translations differ at $j$. If $R,S$ commute,
+$[Z,Q_j]\otimes B\otimes C=0$ forces $B=0$. If they anticommute,
+$2Q_j\otimes A\otimes C=0$ forces $A=0$. Thus the local factor is
+$I$ or $Z$.
+
+We have proved that $R$ has Schmidt rank one across every single-site
+cut, so it factors as a tensor product. After normalizing the factors,
+Hermiticity and $R^2=I$ leave only a global sign. Overlap any two
+flipped coordinates on a single wire. Since each reflection flips at
+least one other wire, the translations differ. Their equatorial axes
+must commute or anticommute, so they are parallel or perpendicular.
+All such axes therefore belong to one orthogonal pair up to sign.
+Choose a reference axis
+\[
+ P=\begin{pmatrix}0&\overline\eta\\\eta&0\end{pmatrix},
+ \qquad |\eta|=1,
+\]
+and let $D=\diag(1,\eta)$. Then $D^\dagger P D=X$, the perpendicular
+axis becomes $\pm Y$, and $I,Z$ are unchanged. Hence every reflection
+is Pauli in this frame. Extracting the local factors uses only ratios
+and positive square roots of algebraic quantities, so $D$ is algebraic
+when the entries are.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:compact-rigidity}]
+If some gate $U$ is nonmonomial, then some $UZ_jU^\dagger$ is
+nondiagonal. Otherwise conjugation by $U$ would preserve the full
+diagonal algebra and permute its rank-one projections, making $U$
+monomial. By \cref{comp:reflection-structure,comp:overlap-pauli-frame}
+we can choose a single algebraic diagonal frame $D$ in which every
+member of every $\mathcal Z_N$ is Pauli.
+
+Let $\mathcal P_N$ be the subgroup generated by the framed reflections.
+It is a Pauli subgroup containing every $Z_j$. Each gate $V\in G$ in
+the new frame normalizes this subgroup, since
+\[
+ V(UZ_jU^\dagger)V^\dagger=(VU)Z_j(VU)^\dagger
+\]
+is another such reflection and the same argument applies to $V^\dagger$.
+
+We claim that $\mathcal P_N$ contains $X_iX_j$ up to phase for any
+$i\ne j$ once $N$ is large enough. Choose a reflection with nonzero
+translation and place it so that it flips $i$ and does not use $j$.
+A second placement interchanges $i$ and $j$ and keeps the other wires
+fixed. The product of the two framed Paulis has translation $e_i+e_j$.
+Multiplying by suitable $Z$ operators leaves $X_iX_j$ up to phase.
+
+For a gate $V\in G$ write $V'$ for its matrix in the $D$ frame. Take
+$i$ in the support of $V$ and $j$ outside it, adding idle wires as
+needed. Since $V'$ normalizes $\mathcal P_N$, the conjugate of
+$X_iX_j$ is Pauli. It factors as
+\[
+    (V'X_iV'^\dagger)\otimes X_j\otimes I_{\rm idle}.
+\]
+Hence $V'X_iV'^\dagger$ is Pauli on the data wires. We already know
+the same for $Z_i$, so $V'$ is Clifford up to phase. The frame $D$
+is independent of $V$.
+\end{proof}
+
+\subsection{Proof of the filter criterion}
+
+\begin{proof}[Proof of \cref{thm:unary-filter-criterion}]
+In a monomial circuit each basis input follows a single path. After
+postselection, each nonzero column of a unary gadget has a single
+entry of modulus one. Invertibility puts the two entries in different
+rows, making the gadget unitary.
+
+For a product-preserving library, \cref{lem:product-preservers}
+decomposes a circuit into paths of one-qubit unitaries, with permutations
+routing the paths. Open ports on different paths give an outer product
+up to scale, of rank at most one. If both ports lie on the same path,
+that path gives a unitary and the other paths contribute only scalars.
+
+Finally, suppose $G$ has a common diagonal Clifford frame $D$. The
+computational-basis pins acquire only phases. A unary gadget thus
+has the form $D T_C D^\dagger$ up to scale, where $T_C$ is a
+postselected Clifford map. To study $T_C$, apply it to one half of
+$(\ket{00}+\ket{11})/\sqrt2$. We need no circuit over $G$ that
+prepares this Bell state. The Choi vector is zero or
+proportional to a stabilizer state, since Clifford gates, basis
+preparations, and postselected Pauli measurements preserve stabilizer
+states up to scale.
+
+A one-qubit marginal of a pure two-qubit stabilizer state is pure or
+$I/2$. Indeed, tracing out the other qubit in
+\eqref{fin:eq-stabilizer-projector} leaves the identity and at most
+one signed one-qubit Pauli. If $T_C$ is invertible, its Choi vector has
+Schmidt rank two. Hence
+$T_CT_C^\dagger/\operatorname{Tr}(T_CT_C^\dagger)=I/2$,
+so both $T_C$ and the original gadget are scalar-unitary.
+
+Conversely, in the absence of a filter every invertible forward unary
+gadget is scalar-unitary. If a coherent ray is available,
+\cref{thm:compact-coherent} gives product preservation or a common
+diagonal Clifford frame. If only basis rays are available,
+\cref{thm:compact-rigidity} gives monomiality or such a frame.
+\end{proof}
+
+\section{Three-qubit control with a coherent ray}\label{sec:coherent-control}
+
+Let $R$ be the closure of the preparable one-qubit rays and
+$Q=\{r\in R:r^\perp\in R\}$. The first case of
+\cref{thm:control-alternative} follows from the next two results.
+
+\begin{theorem}[Three-qubit control]\label{thm:infinite-rays}
+Suppose $R$ is infinite and $G$ contains an entangling gate. Then the
+determinant-normalized forward three-qubit gadgets are dense in
+$\SL(8,\C)$, or there is a diagonal one-qubit unitary $V$ with algebraic
+entries such that, in the common $V$ frame, every gate in $G$ is real
+up to phase and the normalized forward three-qubit gadgets contain a
+semigroup of real matrices dense in $\SL(8,\R)$.
+\end{theorem}
+
+\begin{lemma}[Iterating a filter]
+\label{lem:filter-infinite-rays}
+If a finite unary gadget $T$ is invertible with unequal singular values
+and $R$ contains at least three rays, then $R$ is infinite. In
+particular, a filter and a coherent ray suffice.
+\end{lemma}
+\begin{proof}
+By \cref{lem:adjoint-completion}, $P=T^\dagger T$ is available in
+closure. It has two distinct positive eigenvalues. Choose $r\in R$
+different from both eigenrays. In an eigenbasis of $P$, the ratio
+of the coordinates of $P^nr$ is the initial nonzero ratio times the
+$n$th power of the eigenvalue ratio. The rays $P^nr$, $n\ge0$, are
+distinct and lie in $R$ by continuity.
+\end{proof}
+
+\subsection{Orthogonal complements of preparable rays}\label{boot:section}
+
+The inversion argument in \cref{sec:reversible-contractions} uses
+both outcomes of each ancilla measurement. Their Gram matrices sum
+to the Gram matrix before measurement. To vary the measurement basis
+we need rays whose orthogonal complements are also available.
+\Cref{lem:filter-infinite-rays} gives infinitely many rays without
+guaranteeing that any two of them are orthogonal.
+
+\begin{theorem}[Infinitely many orthogonal pairs]
+\label{thm:infinite-orthopairs}
+For any finite library of unitary qubit gates with computational-basis
+boundary states and arbitrary ordered placements, if $R$ is infinite
+then $Q$ is infinite.
+\end{theorem}
+
+Suppose $R$ is infinite but $Q$ is finite. We show that this forces
+every gate to preserve product states. Each prepared qubit would then
+follow a single path of one-qubit unitaries, and flipping its input
+bit would prepare the orthogonal ray. This would give $R=Q$.
+
+\Needspace{11\baselineskip}
+\subsubsection{Traceless transitions}
+Given two available $k$-qubit states $\ket\Psi,\ket\Phi$, connect
+each output of $\ket\Psi$ except $j$ to the corresponding input of
+$\bra\Phi$. The open input of the effect and open output of the state
+give a unary map
+\begin{equation}
+  T_j=\Tr_{\overline j}\ket\Psi\bra\Phi,
+  \qquad
+  (T_j)_{uv}=\sum_z\Psi_{u,z}\overline{\Phi_{v,z}}.
+  \label{boot:eq-transition}
+\end{equation}
+Here $\overline j$ denotes all positions other than $j$. The partial
+trace simply records the directed connections above. In particular,
+\begin{equation}
+  \Tr T_j=\braket\Phi\Psi.
+  \label{boot:eq-transition-trace}
+\end{equation}
+
+Let $\alpha,\beta$ be an orthonormal basis at input $i$, and let
+$s,t$ be states on the other inputs. Pairing the transition between
+the two output states with a one-qubit matrix $O$ gives
+\begin{equation}
+ \Tr\!\left[O\,\Tr_{\overline j}
+ U(\ket\alpha\bra\beta_i\otimes\ket s\bra t)U^\dagger\right]
+ =(\bra\beta_i\otimes\bra t)U^\dagger O_jU
+  (\ket\alpha_i\otimes\ket s).
+ \label{boot:eq-transition-duality}
+\end{equation}
+If $O$ is Hermitian and this expression vanishes for all $s,t$, both
+off-diagonal blocks of $U^\dagger O_jU$ vanish in the $\alpha,\beta$
+basis. Equivalently, $U^\dagger O_jU$ commutes with
+$(\ket\alpha\bra\alpha-\ket\beta\bra\beta)_i$.
+
+\begin{lemma}[Excluding a Pauli direction]
+\label{boot:no-pauli-line}
+Let $U$ be unitary, let $\alpha,\beta$ be an orthonormal pair on
+input $i$, and fix an output $j$. For arbitrary ancillary matrices $B$,
+put
+\[
+ F(B)=\operatorname{Tr}_{\bar j}
+       U\bigl(\ket\alpha\bra\beta_i\otimes B\bigr)U^\dagger.
+\]
+If the image of $F$ lies in the complex span of a nonzero traceless
+Hermitian matrix, then $F=0$.
+\end{lemma}
+\begin{proof}
+Choose output coordinates in which the given line is $\C Z$. Then
+$\Tr(XF(B))=\Tr(YF(B))=0$ for every $B$. By
+\eqref{boot:eq-transition-duality}, both $U^\dagger X_jU$ and
+$U^\dagger Y_jU$ commute with
+$N_i=(\ket\alpha\bra\alpha-\ket\beta\bra\beta)_i$. Their commutator
+$2iU^\dagger Z_jU$ also commutes with $N_i$, giving $\Tr(ZF(B))=0$.
+Since $F(B)\in\C Z$, this forces $F(B)=0$.
+\end{proof}
+
+\begin{lemma}[Nilpotent transitions]
+\label{boot:nilpotent-lines}
+Suppose $R$ is infinite and $3\le |Q|<\infty$. Fix a gate $U\in G$,
+an input $i$, an output $j$, and an available orthonormal pair
+$\alpha,\beta$. Then the map
+\begin{equation}\label{boot:eq-general-transition}
+ F(B)=\operatorname{Tr}_{\bar j}
+ U\bigl(\ket\alpha\bra\beta_i\otimes B\bigr)U^\dagger
+\end{equation}
+on complex ancillary matrices is zero or has image
+$\C\ket u\bra v$ for a fixed orthonormal pair $u,v$.
+\end{lemma}
+\begin{proof}
+We first show that only finitely many traceless unary maps are
+available in closure up to scale. If such a map $M$ is invertible,
+Cayley--Hamilton gives $M^{-1}\propto M$. Hence $M$, $M^\dagger$ and
+$P=M^\dagger M$ all have inverses in the closure. Any map $A$ available
+together with its inverse permutes $Q$. Indeed, for $r\in Q$ the rays
+\[
+ Ar\quad\hbox{and}\quad(A^\dagger)^{-1}r^\perp
+\]
+are available and orthogonal, and the same argument applies to
+$A^{-1}$. Some power of $P$ therefore fixes at least three distinct
+rays and is scalar. Positivity forces the two eigenvalues of $P$ to
+agree, so $M$ is scalar-unitary. Its action on three rays determines
+it projectively, leaving only finitely many possibilities. A traceless
+map of rank one has the form $\ket u\bra v$ with $u\perp v$. The map
+and its adjoint prepare the rays of $u$ and $v$, so both rays lie in
+$Q$. Again there are only finitely many choices.
+
+Now set $B=\ket s\bra t$ with $s,t$ independent product states whose
+factors lie in $R$. By \eqref{boot:eq-transition} and \eqref{boot:eq-transition-trace}
+the values of $F(B)$ are traceless and, when nonzero, available in
+closure. They therefore lie in a finite union of matrix lines
+$L_1,\ldots,L_N$. In fact they lie in one line. Otherwise, for each
+$L_a$ choose a linear functional $\ell_a$ vanishing on $L_a$ but
+nonzero on some value of $F$. The product
+$\prod_a\ell_a(F(\ket s\bra t))$ would be a nonzero polynomial in
+the independent coordinates of $s$ and $\overline t$ vanishing on
+the infinite product grid. This contradicts \cref{boot:ray-grid}.
+Since these rank-one product matrices span the ancillary matrix space,
+the same line contains $F(B)$ for all $B$.
+
+If the image contained an invertible matrix, some grid value would be
+invertible and hence scalar-unitary. A traceless scalar-unitary matrix
+is proportional to a Hermitian Pauli observable. By
+\cref{boot:no-pauli-line} the map would be zero, a contradiction.
+Thus if $F\ne0$, its image is spanned by a traceless rank-one matrix
+$\ket u\bra v$ with $u\perp v$.
+\end{proof}
+
+\subsubsection{Product columns in a fixed basis}
+\label{boot:one-basis-subsection}
+
+Fix an orthonormal basis on each input. We translate the restriction
+on the transition maps into a statement about the conjugates of the
+input Pauli observables. Write $\boldsymbol\sigma=(X,Y,Z)$.
+
+\begin{lemma}[Local form of a conjugated observable]
+\label{boot:conditional-action}
+Let $\alpha,\beta$ be an orthonormal one-qubit basis, put
+$N=\ket\alpha\bra\alpha-\ket\beta\bra\beta$, and let $Q_N=UN_iU^\dagger$.
+Suppose the map in \eqref{boot:eq-general-transition} is zero or its
+image is spanned by a traceless rank-one matrix. For the chosen output
+$j$ there are a unit Bloch vector $m$, a Hermitian matrix $C$, and an
+orthogonal projection $P$ on the remaining outputs such that
+\begin{equation}
+  Q_N=\id_j\otimes C+(m\cdot\boldsymbol\sigma_j)\otimes P,
+  \qquad
+  CP=PC=0,\qquad C^2=\id-P.
+  \label{boot:eq-conditional-form}
+\end{equation}
+In the zero case one may take $P=0$.
+\end{lemma}
+
+\begin{proof}
+If the transition map vanishes, \eqref{boot:eq-transition-duality}
+shows that $U^\dagger O_jU$ commutes with $N_i$ for every Hermitian
+$O$. Thus $Q_N$ commutes with the entire matrix algebra at output $j$
+and has the form $\id_j\otimes C$ for a Hermitian involution $C$.
+
+Otherwise choose orthonormal output coordinates $u,v$ in which the
+image is $\C E_{01}$. Let $\Pi_\pm$ be the spectral projections of
+$Q_N$. The trace pairings with $Z$ and $E_{01}$ vanish, so
+\begin{equation}
+  \Pi_- Z_j\Pi_+=0,
+  \qquad \Pi_- (E_{01})_j\Pi_+=0.
+  \label{boot:eq-spectral-cross-blocks}
+\end{equation}
+Indeed, the matrix elements of these operators between
+$U(\ket\beta\otimes\ket t)$ and $U(\ket\alpha\otimes\ket s)$ are
+exactly the pairings in \eqref{boot:eq-transition-duality}. Varying
+$s,t$ spans the two spectral subspaces. Taking the adjoint of the
+first equality gives the reverse block, hence $[Q_N,Z_j]=0$. Thus
+\[
+  Q_N=\ket0\bra0_j\otimes A+
+       \ket1\bra1_j\otimes B
+\]
+for Hermitian involutions $A,B$.  The second equation in
+\eqref{boot:eq-spectral-cross-blocks} becomes
+\[
+  (\id-A)(\id+B)=0.
+\]
+Put $p=(\id+A)/2$ and $q=(\id+B)/2$. Then $(\id-p)q=0$, so
+$pq=q$ and, by taking adjoints, $qp=q$. Thus $q\le p$ and the matrices
+\[
+  P=p-q=\frac{A-B}{2},\qquad
+  C=p+q-\id=\frac{A+B}{2}
+\]
+satisfy $P^2=P\ge0$, $CP=PC=0$, and $C^2=\id-P$. This is
+\eqref{boot:eq-conditional-form} in the chosen $Z$ basis. Returning
+to the original basis gives the axis $m$.
+\end{proof}
+
+\begin{lemma}[Agreement of two families of projections]
+\label{boot:ordered-agreement}
+Let $a_1,\ldots,a_s$ and $b_1,\ldots,b_s$ be two families of
+orthogonal projections on a finite-dimensional Hilbert space. Suppose
+that each family is commuting and that $b_i\le a_i$ for every $i$.
+Then
+\[
+ K=\bigcap_i\ker(a_i-b_i)
+\]
+is a reducing subspace for every $a_i$ and every $b_i$.
+\end{lemma}
+\begin{proof}
+Each $P_i=a_i-b_i$ is an orthogonal projection. For $v\in K$ we have
+$a_iv=b_iv$ for all $i$. Commutativity within each family gives
+\begin{align*}
+ \|P_i a_jv\|^2
+ &=\|a_i a_jv\|^2-\|b_i a_jv\|^2\\
+ &=\langle a_iv,a_jv\rangle-\langle b_iv,b_jv\rangle=0.
+\end{align*}
+In the second term we used $a_jv=b_jv$ before commuting $b_i,b_j$.
+Thus $a_jv=b_jv\in K$. Self-adjointness makes $K$ reducing.
+\end{proof}
+
+\begin{proposition}[Product columns]
+\label{boot:one-basis-columns}
+Let $U$ be a $k$-qubit unitary. Suppose that, for every input position
+$i$ and output position $j$, the linear map
+\[
+ B\longmapsto\operatorname{Tr}_{\bar j}
+ U\bigl(|0\rangle\langle1|_i\otimes B\bigr)U^\dagger
+\]
+is zero or has image spanned by a traceless rank-one matrix.
+Then every column $U\ket x$ in the computational basis is a product state.
+\end{proposition}
+\begin{proof}
+The commuting Hermitian involutions $Q_i=UZ_iU^\dagger$ have
+one-dimensional joint eigenspaces spanned by the columns of $U$.
+Fix an output $j$. By \cref{boot:conditional-action} we can write
+\[
+ Q_i=I_j\otimes C_i+M_i\otimes P_i,
+ \qquad M_i=m_i\cdot\boldsymbol\sigma_j,
+ \qquad P_i^2=P_i\ge0,\quad C_iP_i=P_iC_i=0,
+ \quad C_i^2=I-P_i.
+\]
+Group the indices with $P_i\ne0$ by their unoriented axes $\R m_i$.
+We show that different axes act on orthogonal subspaces of the
+remaining outputs. If $i,\ell$ belong to different groups, tracing
+$[Q_i,Q_\ell]=0$ over all outputs except $j$ gives
+\[
+ [M_i,M_\ell]\operatorname{Tr}(P_iP_\ell)=0.
+\]
+The commutator of the two Pauli operators is nonzero. Since
+$\Tr(P_iP_\ell)=\|P_iP_\ell\|_{\mathrm F}^2$, we get
+$P_iP_\ell=P_\ell P_i=0$. The full commutator reduces to
+\[
+ I\otimes[C_i,C_\ell]
+ +M_i\otimes[P_i,C_\ell]
+ +M_\ell\otimes[C_i,P_\ell]=0.
+\]
+The matrices $I,M_i,M_\ell$ are linearly independent. Thus
+$[P_i,C_\ell]=[C_i,P_\ell]=[C_i,C_\ell]=0$. If $P_\ell=0$, the same
+calculation gives $[P_i,C_\ell]=0$.
+
+For one group $A$ choose an orientation $M$ and write $M_i=\epsilon_iM$,
+$\epsilon_i\in\{1,-1\}$ for $i\in A$. In the eigenbasis of $M$ the two
+blocks of $Q_i$ are $C_i+\epsilon_iP_i$ and $C_i-\epsilon_iP_i$.
+The operators commute within each block. Thus the projections
+\[
+ a_i=\frac{I+\epsilon_iC_i+P_i}{2},\qquad
+ b_i=\frac{I+\epsilon_iC_i-P_i}{2},\qquad i\in A,
+\]
+form two separately commuting families with $b_i\le a_i$ and
+$a_i-b_i=P_i$. By \cref{boot:ordered-agreement} the projection
+\[
+ S_A=I-\operatorname{proj}\!\left(\bigcap_{i\in A}\ker P_i\right)
+\]
+commutes with every $C_i,P_i$ for $i\in A$. The commutator identities
+above imply that it also commutes with the $C_\ell,P_\ell$ outside
+$A$. Distinct groups give orthogonal projections $S_A$.
+
+Put $S_0=I-\sum_A S_A$. All $I_j\otimes S_A$ and $I_j\otimes S_0$
+commute with the $Q_i$. On $\mathbb C^2\otimes\operatorname{ran}S_0$
+every $P_i$ vanishes, so every $Q_i$ acts as $I_j\otimes C_i$.
+If $S_0\ne0$, simultaneous diagonalization of the restricted $C_i$
+would give a joint eigenspace of the $Q_i$ of dimension at least two.
+Hence $S_0=0$.
+
+Each joint eigenvector therefore lies in a unique subspace
+$\C^2\otimes\operatorname{ran}S_A$. On this subspace the only
+nontrivial action at $j$ is along the axis $M$, so $M_j\otimes S_A$
+commutes with all the $Q_i$. Since their joint eigenspaces are
+one-dimensional, each joint eigenvector in this subspace is also an
+eigenvector of $M_j$. It factors across the cut separating $j$ from
+the other outputs. This holds for every $j$, proving the claim.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:infinite-orthopairs}]
+Suppose $R$ is infinite but $Q$ is finite. Consider first the case
+$Q=\{\ket0,\ket1\}$. Every available traceless unary map
+\[
+ M=\begin{pmatrix}a&b\\c&-a\end{pmatrix}
+\]
+satisfies $ab=ac=0$. Indeed, if $ac\ne0$, the available vectors
+$M\ket0=(a,c)^{\mathsf T}$ and
+$M^\dagger\ket1=(\overline c,-\overline a)^{\mathsf T}$ give a
+coherent orthogonal pair. The same argument with $M\ket1$ and
+$M^\dagger\ket0$ excludes $ab\ne0$.
+
+Fix $U\in G$, input $i$, and output $j$. For independent product
+states $s,t$ with factors in $R$, the transition
+\[
+ F(s,t)=\operatorname{Tr}_{\bar j}
+ U\bigl(\ket0\bra1_i\otimes\ket s\bra t\bigr)U^\dagger
+\]
+is traceless and, when nonzero, available in closure. By
+\cref{boot:ray-grid} the identities $ab=ac=0$ for its entries hold
+as polynomial identities. Since the polynomial ring has no zero
+divisors, either $a$ vanishes identically or both $b$ and $c$ do.
+In the second case the image lies in $\C Z$ even for arbitrary
+ancillary matrices, by linearity, so \cref{boot:no-pauli-line} makes
+the map zero. In both cases the pairing with $Z$ vanishes. By
+\eqref{boot:eq-transition-duality}, $[U^\dagger Z_jU,Z_i]=0$ for
+all $i,j$. Thus the $U^\dagger Z_jU$ are diagonal with one-dimensional
+joint eigenspaces, making $U$ monomial. This would hold for every
+gate, contradicting the infinitude of $R$.
+
+It remains to treat $|Q|\ge3$. For a $k$-qubit gate $U\in G$, choose
+an orthonormal basis from $Q$ independently on each input. The
+hypotheses of \cref{boot:one-basis-columns} hold in these coordinates
+by \cref{boot:nilpotent-lines}. On the other inputs a change of basis
+merely conjugates the arbitrary matrix $B$. Hence $U$ maps every
+element of $Q^k$ to a product state.
+
+Each $2\times2$ minor of an output flattening has degree two in each
+input pair. Since it vanishes on this grid, \cref{boot:ray-grid}
+makes it identically zero. Thus every gate preserves product states.
+By \cref{lem:product-preservers}, a unary preparation then follows a
+single path of one-qubit unitaries. Flipping the basis input of that
+path prepares the orthogonal ray and leaves all other path factors
+unchanged. Passing to the closure gives $R=Q$, again a contradiction.
+\end{proof}
+
+\subsection{Reversible contractions}\label{sec:reversible-contractions}
+
+For the rest of this section suppose $R$ is infinite and $G$ contains
+an entangling gate, as in \cref{thm:infinite-rays}. Thus $Q$ is infinite
+by \cref{thm:infinite-orthopairs}. Adjoint completion allows us to
+work over $\Gamma=G\cup G^\dagger$. Let $S$ be the closed semigroup
+of available invertible unary maps in $\PGL(2,\C)$ and put
+\[
+ H=S\cap S^{-1}.
+\]
+This is the group of maps whose inverses are also available in closure.
+It is closed, stable under adjoints, and preserves $R$ and $Q$. Indeed,
+if $r,r^\perp$ are available, then $hr$ and
+$(h^\dagger)^{-1}r^\perp$ are available and orthogonal for $h\in H$.
+
+\begin{lemma}[Inverting a measurement branch]
+\label{lem:sequential-gram}
+Let an available isometry $V:\C^2\to(\C^2)^{\otimes m}$ be followed
+by successive one-qubit measurements in orthonormal bases with rays
+in $Q$. Fix a branch and suppose that at each step along it both
+outcomes give maps of column rank two. Then the Gram matrix of every
+prefix has its inverse available in closure. In particular, if the
+branch ends with a single open output and map $T$, then $T^{-1}$ is
+available in closure.
+\end{lemma}
+\begin{proof}
+For a prefix $p$ let $A_p$ be the map to the remaining outputs. Composing
+it with its adjoint gives $P_p=A_p^\dagger A_p$ up to scale. Choose
+unit representatives of the measurement rays. Orthonormality gives
+\[
+ P_{p0}+P_{p1}=P_p.
+\]
+We use this equality to relate two separately postselected circuits.
+
+Initially $P_{\varnothing}=I$. Assume inductively that $P^{-1}$ is
+available for a parent Gram matrix $P$. Write $P_0,P_1$ for the two
+positive definite Gram matrices after measurement. The compositions
+\[
+ E=P^{-1}P_0,\qquad F=P^{-1}P_1=I-E
+\]
+commute. Since $E$ is similar to $P^{-1/2}P_0P^{-1/2}$, its eigenvalues
+lie strictly between zero and one. If $E$ is scalar, both $E$ and $F$
+are projectively the identity. Otherwise, label the eigenvalues
+$1>\lambda_1>\lambda_2>0$ and set
+\[
+ \alpha=\log(\lambda_1/\lambda_2)>0,
+ \qquad
+ \beta=-\log\bigl((1-\lambda_1)/(1-\lambda_2)\bigr)>0.
+\]
+In the common eigenbasis the eigenvalue ratio of $E^rF^s$ is
+$\exp(r\alpha-s\beta)$. If $\alpha/\beta=p/q$ is rational, then
+$E^qF^p$ is scalar. Omitting one factor of $E$ or $F$ gives its
+projective inverse using only nonnegative powers. If $\alpha/\beta$
+is irrational, the set
+\[
+ \{r\alpha-s\beta:r,s\in\mathbb Z_{\ge0}\}
+\]
+is dense in $\R$. Indeed, the positive multiples of $\beta$ are dense
+modulo $\alpha$, and we can take $s$ large enough to use $r\ge0$ for
+any prescribed target. Limits at $-\alpha$ and $\beta$ give $E^{-1}$
+and $F^{-1}$ projectively, since the eigenbasis is fixed.
+
+Thus $P_0^{-1}=E^{-1}P^{-1}$ and $P_1^{-1}=F^{-1}P^{-1}$ are
+available, completing the induction. At the final square map,
+\[
+ T^{-1}=(T^\dagger T)^{-1}T^\dagger
+\]
+is available in closure. We need only existence of these inverses.
+\end{proof}
+
+\begin{lemma}[Generic reversible contractions]
+\label{lem:parametric-generic-inversion}
+Assume $Q$ is infinite. Retain one input and one output of an available
+unitary circuit $U$, and denote by $T$ the unary contraction obtained
+by varying the other product states and effects. Suppose $\det T$ is
+not identically zero, and let $P$ be a nonzero multihomogeneous
+polynomial in the boundary coordinates. We may leave one additional
+input $s$ free or fix all boundary variables. In either case we can
+choose the fixed states and measurement rays from $Q$ so that
+$P\det T$ remains a nonzero polynomial in the free variables and
+the following conclusions hold.
+\begin{itemize}
+\item If all boundaries are fixed, $T\in H$.
+\item If $s$ is free, there is a finite set $F\subset\CP^1$ such that
+      $T(s)\in H$ and $P(s)\ne0$ for all $s\in R\setminus F$.
+\end{itemize}
+The bra coordinates vary independently of the ket coordinates and
+range over the conjugate grid.
+\end{lemma}
+\begin{proof}
+Choose the fixed inputs from $Q$ one at a time, keeping $P\det T$
+nonzero as a polynomial in the remaining variables. At each step a
+nonzero coefficient, viewed as a homogeneous polynomial in the current
+pair, excludes only finitely many rays. Leave $s$ symbolic if present.
+
+Next choose the output effects one at a time. At a given prefix let
+$A(s)$ be the map to the unmeasured wires, omitting $s$ when all
+inputs are fixed. For the next effect $e$, write
+$A_e(s)=(e\otimes I)A(s)$. Some $2\times2$ minor $m(s,e)$ of
+$A_e(s)$ is a nonzero polynomial. Otherwise the rank would already be
+at most one for every choice, and no subsequent contraction could
+produce a nonzero determinant.
+
+Only finitely many effects $e$ make $m(s,e)$ vanish identically in $s$.
+Exclude them and their orthogonal partners. Also exclude the finitely
+many effects that would make $P\det T$ identically zero. Since $Q$ is
+infinite and closed under orthogonal complementation, we can choose a
+basis $e,e^\perp$ avoiding these obstructions. Record the two nonzero
+minors $m(s,e)$ and $m(s,e^\perp)$ and follow the outcome $e$.
+
+When $s$ is free, take $F$ to be the union of the projective zero
+sets of the recorded minors and the final $P\det T$. This is a finite
+set. For any $s\in R\setminus F$, normalizing the ancilla states gives
+an initial isometry, and both outcomes at each step have full column
+rank. By \cref{lem:sequential-gram},
+\[
+ T(s)^{-1}=(T(s)^\dagger T(s))^{-1}T(s)^\dagger
+\]
+is available in closure, so $T(s)\in H$. With no free input the
+recorded minors are nonzero constants, giving $T\in H$ and $P\ne0$
+by the same argument.
+\end{proof}
+
+\begin{corollary}[Density of reversible contractions]\label{inf:generic-inversion}
+Suppose $Q$ is infinite. Retain one input and one output of a unitary
+circuit and let $T$ be its symbolic unary contraction. If $\det T$
+is not identically zero, the assignments from $Q$ giving $T\in H$
+are Zariski dense in the complex product of boundary spaces.
+\end{corollary}
+\begin{proof}
+By the case of \cref{lem:parametric-generic-inversion} with all inputs
+fixed, no nonzero multihomogeneous polynomial $P$ vanishes on every
+such assignment.
+\end{proof}
+
+\begin{corollary}[A nonconstant reversible pencil]\label{inf:nonconstant-pencil}
+If $Q$ is infinite and some gate in $G$ is entangling, we can fix
+product states and effects available in closure and vary one input
+$s$ to obtain a pencil
+\[
+ A(s)=s_0A_0+s_1A_1,
+ \qquad A_0,A_1\text{ linearly independent},
+\]
+and a finite $F\subset\mathbb{CP}^1$ such that
+$s\in R\setminus F$ implies $A(s)\in H$.
+The induced projective map is injective on its domain.
+\end{corollary}
+\begin{proof}
+Take the pencil from \cref{lem:entangler-pencil} and use its nonzero
+minor $W$ as the polynomial $P$ in \cref{lem:parametric-generic-inversion}.
+Leaving $s$ free keeps $W$ nonzero and gives the finite exceptional
+set $F$. Since $A_0,A_1$ are independent, the linear map
+$s\mapsto A(s)$ has rank two and is injective on projective points.
+\end{proof}
+
+\subsection{The group of reversible one-qubit maps}
+
+\begin{lemma}[Exclusion of a monomial frame]\label{inf:no-monomial-frame}
+There is no orthonormal one-qubit basis in which every element of $H$
+is monomial.
+\end{lemma}
+\begin{proof}
+Suppose such a basis existed. Retain any input and output of a gate
+$U\in G$ and express the resulting symbolic contraction $T$ in that
+basis. Either $\det T$ vanishes identically or, by
+\cref{inf:generic-inversion}, a Zariski-dense set of assignments gives
+$T\in H$ and hence a diagonal or antidiagonal matrix. In either case
+\cref{lem:monomial-contraction-rigidity} implies that $U$ preserves
+product states. This contradicts the presence of an entangling gate.
+\end{proof}
+
+\begin{lemma}[The real and complex cases]\label{inf:unary-group-classification}
+The group $H$ contains the projective image of $\SL(2,\C)$ or a
+unitary conjugate of the projective image of $\SL(2,\R)$.
+\end{lemma}
+\begin{proof}
+The injective pencil in \cref{inf:nonconstant-pencil} and the
+infinitude of $Q$ imply that $H$ is infinite. We claim that $H$ has
+no finite orbit on $\CP^1$. On an orbit of size at least three, the
+permutation action would be faithful, since three fixed points determine
+the identity. This would make $H$ finite. A common fixed ray would also
+give a fixed orthogonal ray by adjoint closure, contrary to
+\cref{inf:no-monomial-frame}.
+
+If an orbit consisted of two rays, its pointwise stabilizer would be
+infinite. Choose an element of this stabilizer with eigenvalue ratio
+different from $1$ and $-1$. Its adjoint cannot interchange the two
+rays, since any matrix interchanging them has eigenvalue ratio $-1$.
+Thus the element and its adjoint have the same eigenrays and commute.
+The element is normal, so the rays are orthogonal, again contradicting
+\cref{inf:no-monomial-frame}.
+
+By compactness choose distinct $q_n\in Q$ converging to $q\in Q$.
+The orbit of $q$ is infinite, so choose $h\in H$ with $hq$ outside the
+exceptional set $F$ of \cref{inf:nonconstant-pencil}. For all large $n$
+the distinct classes $[A(hq_n)]\in H$ converge to $[A(hq)]\in H$.
+Thus $H$ is nondiscrete. The closed subgroup theorem makes it a Lie
+group of positive dimension.
+
+Its real Lie algebra $\mathfrak h\subset\mathfrak{sl}(2,\C)$ is stable
+under Hermitian adjoints. Separating the skew-Hermitian and Hermitian
+parts, with $\sigma=(X,Y,Z)$, gives
+\[
+ \mathfrak h=\{i a\cdot\sigma:a\in K\}
+ \oplus\{b\cdot\sigma:b\in P\},
+ \qquad K,P\subset\R^3.
+\]
+Pauli commutators give
+\[
+ K\times K\subset K,\qquad K\times P\subset P,
+ \qquad P\times P\subset K.
+\]
+Thus $\dim K$ is $0$, $1$, or $3$. For $K=\R^3$, rotational
+irreducibility gives $P=0$ or $P=\R^3$, corresponding to
+$\mathfrak{su}(2)$ or $\mathfrak{sl}(2,\C)$. For $K=\R n$, invariance
+under rotations about $n$ allows $P=0,\R n,n^\perp$, or $\R^3$.
+The last choice violates $P\times P\subset K$, and $P=n^\perp$ gives
+a unitary conjugate of $\mathfrak{sl}(2,\R)$. For $K=0$ we have
+$\dim P\le1$. The zero algebra is excluded by nondiscreteness.
+In each remaining abelian case every nonzero element has the same
+orthogonal pair of eigenrays. Since $H$ normalizes its Lie algebra, it
+preserves this pair, contrary to \cref{inf:no-monomial-frame}.
+
+It remains to exclude $\mathfrak h=\mathfrak{su}(2)$. Each $h\in H$
+would normalize the projective image of $\SU(2)$ and, by invariance
+of the determinant under conjugation, any representative would
+normalize $\SU(2)$ itself. Then $h^\dagger h$ commutes with $\SU(2)$
+and is scalar. Hence every element of $H$ is scalar-unitary.
+Transitivity of $\SU(2)$ gives $R=\CP^1$, since $H$ preserves $R$.
+The pencil $A(s)=A_0+sA_1$ of \cref{inf:nonconstant-pencil} is then
+scalar-unitary for all but finitely many $s\in\C$. The traceless part
+of $A(s)^\dagger A(s)$ is a polynomial in $s,\overline s$ vanishing
+on an open set. Its constant and linear terms give
+$A_0^\dagger A_0=\alpha I$ and $A_0^\dagger A_1=\gamma I$. As
+$A_0\ne0$, we have $\alpha>0$ and $A_1=(\gamma/\alpha)A_0$, contrary
+to independence. The two remaining Lie algebras give the groups in
+the statement by connectedness.
+\end{proof}
+
+In the real case the conjugating unitary obtained above need not be
+diagonal. The geometry of the preparable rays gives a diagonal choice
+that works for every gate.
+
+\begin{lemma}[A common real frame]\label{inf:common-real-frame}
+Suppose the identity component of $H$ is a unitary conjugate of the
+projective image of $\SL(2,\R)$. Then $R$ is its invariant real circle.
+There is an algebraic diagonal one-qubit unitary $V$ in whose common
+frame every gate in $G$ is real up to phase and $H$ contains the
+projective image of $\SL(2,\R)$.
+\end{lemma}
+\begin{proof}
+Let $W$ be the unitary giving the real form and put
+$C=W\R\mathrm P^1$. In $W$ coordinates each $h\in H$ normalizes
+$\SL(2,\R)$ projectively. For a matrix representative, the possible
+sign in the normalized conjugation is constant on the connected group
+and positive at the identity. Thus $h^{-1}\overline h$ centralizes
+$\SL(2,\R)$ and is scalar. Every $h$ is therefore projectively real in
+these coordinates.
+
+A ray outside $C$ has an open orbit under the identity component.
+If $R$ contained such a ray, the holomorphic pencil of
+\cref{inf:nonconstant-pencil} would take projectively real values
+in the $W$ frame on a nonempty open set, after removing the finite
+exceptional set. Divide the entries by one that is nonzero on a small
+disk. Every ratio is holomorphic and real valued, hence constant,
+contradicting independence of $A_0,A_1$. Thus $R\subset C$, and
+transitivity on $C$ gives equality.
+
+On the Bloch sphere, $C$ is a great circle through the two computational
+poles. Coherence is open, so some finite gadget prepares a coherent
+ray with algebraic coordinates $(a,b)^T$. Let
+$V=\diag(1,(b/a)/|b/a|)$. Then $V$ is algebraic and
+$V^\dagger C=\R\mathrm P^1$. The matrix $V^\dagger W$ preserves the
+real projective line and is therefore projectively real. Indeed, a
+real matrix realizes its action on three distinct real rays, which
+determines its projective class. Hence $V^\dagger H V$ contains the
+projective image of $\SL(2,\R)$.
+
+In this frame take a gate $U\in G$ and a generic real product input.
+Every output coordinate is nonzero, since each is a nonzero polynomial
+on the real product grid. Pinning all but one output gives a ray in
+$\R\mathrm P^1$. Thus the ratio of any two coefficients at adjacent
+vertices of the output hypercube is real. Connectivity makes the whole
+output real up to phase.
+
+It follows that $U^{-1}\overline U$ fixes each generic real product
+ray and hence, by continuity, every real product ray. The basis rays
+make this matrix diagonal. Taking one input factor to be
+$\ket0+\ket1$ equates neighboring diagonal entries. Thus
+$\overline U=cU$ for some scalar $c$, so $U$ is real up to phase.
+\end{proof}
+
+\subsection{From one qubit to three}
+
+\begin{lemma}[Adding an entangling gate]\label{inf:unified-promotion}
+Let $\mathbb K\in\{\R,\C\}$. Suppose the projective closure of unary
+gadgets contains $\SL(2,\mathbb K)$ and $G$ contains an entangling
+gate. In the real case assume that all gates are real up to scale in
+the same algebraic diagonal one-qubit frame. Then the projective closure
+of forward three-qubit gadgets contains $\SL(8,\mathbb K)$ in the
+corresponding frame.
+\end{lemma}
+\begin{proof}
+Choose an entangling gate $U$ on $k$ wires and work in the given frame.
+Consider the closed projective group generated by $U$ and the local
+special linear groups on these wires. It lies in the closure of the
+gadgets, since all generators have inverses there, by recurrence in
+the case of $U$. Let $\mathfrak h$ be its real Lie algebra.
+
+Some $UX_iU^\dagger$ or $UZ_iU^\dagger$ must have a tensor term
+supported on at least two sites. Otherwise each conjugate would be a
+sum of traceless one-site Hermitian matrices $A_j$, real symmetric in
+the real case. Squaring and comparing two-site terms gives
+$A_j\otimes A_\ell=0$ for $j\ne\ell$, so each conjugate acts on a
+single site. Anticommutation puts the images of $X_i,Z_i$ on the same
+site. Distinct input algebras commute and must occupy distinct sites.
+A local change of Pauli axes and a wire permutation would then reduce
+$U$ to a scalar, contradicting entanglement.
+
+Put $J=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$.
+On the local basis $I,X,Z,J$, the commuting operators
+$\mathcal A=\tfrac14\operatorname{ad}_X^2$ and
+$\mathcal B=\tfrac14\operatorname{ad}_Z^2$ have eigenvalue pairs
+$(0,0),(0,1),(1,0),(1,1)$. Hence
+\[
+ (I-\mathcal A)(I-\mathcal B),\quad
+ (I-\mathcal A)\mathcal B,\quad
+ \mathcal A(I-\mathcal B),\quad \mathcal A\mathcal B
+\]
+project onto the four coordinates and preserve $\mathfrak h$. Apply
+these projections at every site to the chosen conjugate to isolate a
+nonzero $cP$, where $P$ is a tensor string of support at least two.
+Over $\R$ we can divide by $c$. Over $\C$ take a local $L\in\{X,Z\}$
+that anticommutes with a nonidentity factor of $P$. Since both $L$
+and $iL$ are local generators, $[iL,[L,cP]]=4icP$ lies in
+$\mathfrak h$. Real linear combinations now give both $P$ and $iP$.
+
+Local commutators let us replace any nonidentity factor by $X,Z$ or
+$J$. In particular we obtain $X\otimes X\otimes Z\otimes\cdots\otimes Z$
+on the same support, together with its $i$ multiple over $\C$.
+Exponentiate, prepare and postselect the extra $Z$ sites in $\ket0$,
+and pin unused sites to matching basis states. This gives
+$\exp(tX\otimes X)$ in closure for all real $t$, and also
+$\exp(itX\otimes X)$ in the complex case.
+
+On three wires place this flow on each pair. Commutators with local
+generators give every two-site string over $X,Z,J$. The bracket
+\[
+ [X_1X_2,Z_2X_3]=-2X_1J_2X_3
+\]
+gives a three-site string, and local commutators give all $27$ such
+strings. Together with the $9$ one-site and $27$ two-site strings,
+these form a basis of $\mathfrak{sl}(8,\mathbb K)$ over $\mathbb K$.
+In the complex case we can replace either two-site generator in the
+bracket by its $i$ multiple. With the local $i$ multiples this supplies
+all imaginary directions as well. Thus the generated real Lie algebra
+is $\mathfrak{sl}(8,\mathbb K)$, and connectedness gives the claim.
+
+By \cref{lem:adjoint-completion} we can use forward powers in place of
+adjoints in each finite approximation. In the real case the common real
+form is preserved exactly and sufficiently close approximations to
+positive-determinant targets admit real determinant normalization. Each
+gadget requires one algebraic scalar.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:infinite-rays}]
+By \cref{inf:unary-group-classification}, the reversible unary group
+contains the complex special linear group projectively or has a real
+identity component in a suitable frame. In the latter case
+\cref{inf:common-real-frame} gives a common algebraic diagonal frame
+for the group and all gates in $G$. Apply \cref{inf:unified-promotion}
+in this frame and take determinant-one lifts.
+\end{proof}
+
+\section{Six-qubit control without a coherent ray}\label{nc:section}
+
+When only the computational rays are available, the one-qubit argument
+of \cref{sec:coherent-control} breaks down. We instead encode a qubit
+in the span of $\ket{01},\ket{10}$. Three such pairs of wires fit
+inside both the weight-three and the odd-parity subspaces.
+
+\begin{theorem}[Control on six wires]\label{thm:encoded-control}
+Suppose $R=\{\ket0,\ket1\}$ and some finite forward unary gadget is a
+filter. Then there are a field $\mathbb K\in\{\R,\C\}$, an algebraic
+diagonal one-qubit unitary $V$, and a family of forward six-qubit
+gadgets preserving a common sector $\mathcal E$ exactly. This sector
+is either the weight-three space of dimension $20$ or the odd-parity
+space of dimension $32$. In the $V^{\otimes6}|_{\mathcal E}$ frame the
+projective closure of the restrictions contains
+$\SL(\dim\mathcal E,\mathbb K)$. If $\mathbb K=\R$, the restrictions
+themselves are real up to known scalars. A fixed forward gadget also
+realizes an odd cap $c\bra{01}+d\bra{10}$ with $cd\ne0$.
+\end{theorem}
+
+We work under these hypotheses until the final proof of
+\cref{thm:control-alternative}.
+
+\subsection{Continuous diagonal filters}\label{sec:positive-filters}
+\label{comp:positive-subsection}
+
+Each invertible unary gadget is diagonal or antidiagonal, since
+otherwise one of its columns would give a coherent ray. A filter
+therefore gives a positive diagonal matrix with unequal entries in
+closure. We show that its diagonal ratio can be varied continuously.
+
+\begin{lemma}[Positive diagonal filters]
+\label{lem:positive-diagonals}
+Let $G$ be a finite library of unitary qubit gates with arbitrary ordered
+placements. If $G$ admits a filter but no forward gadget prepares a
+coherent one-qubit state, the forward projective closure contains every
+positive diagonal one-qubit matrix, in particular $\exp(tZ)$ for every
+$t\in\R$.
+\end{lemma}
+
+\begin{proof}
+Work over $\Gamma=G\cup G^\dagger$. For a filter $T$, the matrix
+$T^\dagger T$ is diagonal with distinct positive entries. The filter
+criterion excludes an all-monomial library, so
+\cref{lem:odd-resource} gives exact projective inverses for invertible
+diagonal gadgets. Thus the set $\mathcal A$ of ratios of the two
+entries of positive diagonal unary gadgets, taken up to scale, is a
+multiplicative group containing some $r>1$. The closed subgroup
+$\overline{\log\mathcal A}$ is either $\R$ or $\alpha\Z$ for some
+$\alpha>0$.
+
+Suppose it is discrete. Let $W$ be a unitary circuit over $\Gamma$ and
+let $x_0,x_1$ be basis inputs differing in one bit. Write $\mu_b$ for
+the output distribution on input $x_b$. Fix a partial assignment $E$
+of positive probability under both distributions and a bit $j$ that
+is still unassigned. Set
+\[
+ a_b=\mu_b(E,y_j=0),\qquad b_b=\mu_b(E,y_j=1).
+\]
+Between $W$ and $W^\dagger$ insert the projector onto $E$ and the
+filter $\diag(1,r^n)$ on bit $j$. Pin all inputs and corresponding
+outputs except the bit on which $x_0,x_1$ differ. The resulting unary
+map is positive and diagonal, since no coherent ray is available.
+Its diagonal entries, up to the same scalar, are $a_b+b_b r^n>0$.
+Hence
+\[
+ \frac{a_0+b_0r^n}{a_1+b_1r^n}\in\mathcal A\qquad(n\ge1).
+\]
+Put $L_b(z)=a_b+b_bz$ and $d=\deg L_0-\deg L_1\in\{-1,0,1\}$.
+The sequence
+\[
+ r^{-nd}\frac{L_0(r^n)}{L_1(r^n)}\in\mathcal A
+\]
+converges to a positive constant $c$. Discreteness makes the sequence
+eventually constant, so $L_0(z)=cz^dL_1(z)$ as Laurent polynomials.
+For $d=0$ the conditional laws of $y_j$ given $E$ agree. For
+$d=\pm1$ they are deterministic with opposite values.
+
+In particular, whenever a prescribed outcome has positive probability
+for both inputs, its conditional probability must be the same for both.
+
+Apply this observation to a gadget realizing a positive diagonal
+$D=\diag(d_0,d_1)$ with $d_0\ne d_1$. Postpone all output pins to
+obtain a unitary circuit $W$. The two input columns differ only at
+the open input, and the two selected rows differ only at the open
+output. The corresponding submatrix is $\lambda D$ for a common
+$\lambda\ne0$. Reveal the prescribed ancilla outcomes one at a time.
+Every prefix has positive probability on both inputs because both
+diagonal entries are nonzero. The product of the conditional
+probabilities is therefore the same for the two inputs. But these two
+success probabilities are $|\lambda d_0|^2$ and $|\lambda d_1|^2$,
+a contradiction.
+
+Hence $\overline{\log\mathcal A}=\R$. Every positive diagonal ratio
+occurs in the projective closure, and \cref{lem:adjoint-completion}
+transfers this conclusion to forward gadgets.
+\end{proof}
+
+\subsection{Hopping between two wires}
+
+For distinct wires $a,b$ write
+\[
+ e^+=\ket0\bra1,\qquad e^-=\ket1\bra0,
+ \qquad E_{ab}=e_a^+e_b^-.
+\]
+Thus $E_{ab}=\ket{01}\bra{10}$ on wires $a,b$ and moves a single
+excitation from $a$ to $b$.
+
+\begin{lemma}[Continuous two-rail hopping]\label{nc:hopping}
+The forward closure contains $\exp(tE_{ab})$ for every real
+$t$ and every ordered pair of distinct wires $a,b$.
+\end{lemma}
+\begin{proof}
+Since $G$ admits a filter, it contains a nonmonomial gate $U$ by
+\cref{thm:unary-filter-criterion}. For some input $i$ the matrix
+\[
+ Q=UZ_iU^\dagger
+\]
+is nondiagonal, since a unitary preserving the computational diagonal
+algebra under conjugation is monomial. The closed group generated by
+$U$ and the local positive diagonal flows lies in the forward closure
+by \cref{lem:adjoint-completion,lem:positive-diagonals}. Its real Lie
+algebra contains $Q$ and is invariant under each $\ad(Z_j)$.
+
+We have $Q_{x,y}=0$ whenever $x,y$ differ in just one bit. Otherwise
+the $y$ column of $\exp(tQ)$ would have nonzero entries at both $x$
+and $y$ for all sufficiently small nonzero real $t$. Preparing $\ket y$
+and pinning the agreeing bits would give a coherent unary ray in $R$.
+
+The commuting operators $\ad(Z_j)$ have eigenvalues $0,2,-2$. Their
+spectral projections are real polynomials in these operators. Applied
+to $Q$, they isolate a nonzero off-diagonal component
+\[
+ T=\left(\bigotimes_{j\in J}e_j^{s_j}\right)\otimes D,
+ \qquad s_j\in\{+,-\},
+\]
+with $D$ diagonal on the other wires. The distance-one condition gives
+$|J|\ge2$. The opposite joint weight gives $T^\dagger$. Choose a string
+on the remaining wires at which $D$ has a nonzero entry $c$. Since
+$D$ is diagonal, preparing and postselecting this same string restricts
+$\exp(tT)$ to
+\[
+ \exp(tcL),\qquad
+ L=\bigotimes_{j\in J}e_j^{s_j},\qquad L^2=0.
+\]
+Both signs of $t$ are available in closure, as are the adjoint flows.
+
+Write $L=e^s\otimes L_0$. Place two copies on a shared set of $|J|-1$
+wires for $L_0$, with distinct remaining wires $a,b$. Using the adjoint
+on the second copy gives the Lie bracket
+\[
+ [c e_a^sL_0,\overline c\,e_b^{-s}L_0^\dagger]
+ =|c|^2 e_a^s e_b^{-s}
+       (L_0L_0^\dagger-L_0^\dagger L_0).
+\]
+The two terms in parentheses are orthogonal rank-one projections onto
+different basis strings. Exponentiate and pin the shared wires to the
+first string. This gives $\exp(t|c|^2e_a^se_b^{-s})$ in closure.
+Interchanging $a,b$ and rescaling $t$ gives the desired flows in both
+directions.
+\end{proof}
+
+\begin{lemma}[Hopping on fixed-weight sectors]\label{nc:conditional-hopping}
+On $N$ wires the real hopping flows generate the Lie algebra
+\[
+ \bigoplus_{w=1}^{N-1}
+ \mathfrak{sl}\!\left(\binom Nw,\R\right),
+\]
+with the summands supported independently on the computational
+Hamming-weight sectors.
+\end{lemma}
+\begin{proof}
+For three distinct wires $a,b,c$ we have
+\[
+ [E_{ac},E_{cb}]=-E_{ab}Z_c.
+\]
+For $A$ disjoint from $\{a,b,c\}$, every $Z_j$ with $j\in A$ commutes
+with both hops. Multiplying the first hop by $\prod_{j\in A}Z_j$ thus
+multiplies the right-hand side by the same factor. Induction gives
+\[
+ E_{ab}\prod_{j\in A}Z_j
+ \quad\text{for every }A\subseteq[N]\setminus\{a,b\}.
+\]
+Linear combinations of these products of $Z$ operators give every
+computational-basis projection on the remaining wires. Thus the Lie
+algebra contains $\ket x\bra y$ whenever $x,y$ differ by one exchange
+of a zero and a one, with all other bits specified.
+
+Exchanges connect all strings of a given weight. For consecutive
+edges $(x,y)$ and $(y,z)$ of a simple path we have
+\[
+ [\ket x\bra y,\ket y\bra z]=\ket x\bra z,\qquad x\ne z.
+\]
+Iteration along a simple path gives every off-diagonal matrix unit.
+Commuting a unit with its reverse gives $\ket x\bra x-\ket y\bra y$.
+These matrices span the real special linear Lie algebra on one weight
+sector and vanish on the others.
+Conversely, every hop preserves weight and has trace zero on each
+sector, which proves equality.
+\end{proof}
+
+\subsection{Exact invariant sectors for finite circuits}
+
+The diagonal and hopping flows preserve weight. A sequence of
+gadgets converging to one of these flows need not preserve weight at
+any finite stage. For state preparation we need a subspace that every
+gadget in the sequence preserves. Near the identity, the absence of a
+coherent ray forces exact parity preservation.
+
+\begin{lemma}[Exact parity preservation near the identity]\label{nc:exact-near-identity-sectors}
+Every two-qubit gadget sufficiently close to the projective identity
+preserves parity exactly. Its only possible off-diagonal entries
+connect $00$ with $11$ or $01$ with $10$.
+\end{lemma}
+\begin{proof}
+Two strings indexing nonzero entries of the same column cannot differ
+in just one bit. Pinning their agreeing coordinates would prepare a
+coherent state. Near the identity all four diagonal entries are
+nonzero, so all entries at Hamming distance one vanish.
+\end{proof}
+
+Let $\mathcal A$ consist of all finite forward two-qubit gadgets in a
+small projective neighborhood of the identity. We can choose the
+representative $\widehat T=4T/\Tr T$ there. We will shrink the
+neighborhood as needed for determinant normalization and inversion.
+By \cref{nc:exact-near-identity-sectors} there are two possibilities.
+\begin{enumerate}
+\item Every member of $\mathcal A$ preserves Hamming weight.
+\item Some member has a nonzero entry connecting $00$ and $11$,
+      which we call a \emph{pairing} entry.
+\end{enumerate}
+In the first case, every word in $\mathcal A$ preserves weight at
+each step. In the second, every word still preserves parity at each
+step. Since we included all forward gadgets in the neighborhood, the
+closure contains the hopping flows of \cref{nc:hopping} and the local
+positive diagonal flows for sufficiently small parameters of either
+sign. Composition then gives every real parameter.
+
+We next show how to obtain inverses within the chosen sector. The
+neighborhood in the following lemma depends only on the dimension.
+
+\begin{lemma}[Inverses near the identity]
+\label{compile:twirl}\label{compile:near-identity-inverse}
+For each $d\ge3$ there is a neighborhood of $I$ in $\SL(d,\C)$
+such that every closed subsemigroup $S$ containing $\SL(d,\R)$
+contains the inverse of each of its elements in that neighborhood.
+\end{lemma}
+\begin{proof}
+Let $F\subset\SO(d)$ be the finite group of determinant-one signed
+permutation matrices. For every complex matrix $E$,
+\[
+ \sum_{g\in F}gEg^{-1}=\frac{|F|}{d}\Tr(E)I.
+\]
+For $i\ne j$, flipping the signs of coordinate $i$ and a third
+coordinate different from $j$ cancels the $(i,j)$ entry in the sum.
+Every permutation admits a determinant-one sign correction, so the
+diagonal entries average to $\Tr(E)/d$.
+
+Fix an order on $F$ and put
+$T(M)=\prod_{g\in F\setminus\{I\}}gMg^{-1}$. If $M=I+E$ and
+$\det M=1$, then $\Tr E=O(\|E\|^2)$. The linear term in $T(M)M-I$
+is the sum above, so $T(M)M=I+O(\|E\|^2)$ with a constant depending
+only on $d$. Starting with $B_0=I$ and $R_0=M$, set
+\[
+ B_{n+1}=T(R_n)B_n,\qquad R_{n+1}=B_{n+1}M=T(R_n)R_n.
+\]
+All factors lie in $S$, since $F\subset\SL(d,\R)$. For $M$ close
+enough to $I$ the residuals $R_n$ converge quadratically to $I$.
+Thus $B_n=R_nM^{-1}\to M^{-1}$, and closedness gives $M^{-1}\in S$.
+Only the convergence argument uses $M^{-1}$.
+\end{proof}
+
+\begin{lemma}[Real or complex closure]\label{nc:real-or-complex}
+For each $d\ge3$ there is a neighborhood $\mathcal U_d$ of $I$ in
+$\SL(d,\C)$ with the following property. If $S$ is the closure of the
+semigroup generated by a subset of $\mathcal U_d$ and
+$S\supseteq\SL(d,\R)$, then
+\[
+ S=\SL(d,\R)\quad\text{or}\quad S=\SL(d,\C).
+\]
+\end{lemma}
+\begin{proof}
+Choose $\mathcal U_d$ inside the neighborhood of
+\cref{compile:near-identity-inverse}. Shrink it so that
+$h^{-1}\overline h\ne\zeta I$ for every $h\in\mathcal U_d$ and every
+nontrivial $d$th root of unity $\zeta$. Each generator has its inverse
+in $S$, so every word does as well. By continuity of inversion $S$ is
+a group.
+
+Its Lie algebra contains $\mathfrak{sl}(d,\R)$. As a real module for
+this subalgebra we have
+\[
+ \mathfrak{sl}(d,\C)
+ =\mathfrak{sl}(d,\R)\oplus i\mathfrak{sl}(d,\R),
+\]
+where the second summand is irreducible under the adjoint action.
+Indeed, an invariant real subspace of this summand corresponds to an
+ideal of the simple Lie algebra $\mathfrak{sl}(d,\R)$. Hence the Lie
+algebra of $S$ is the real summand or the whole complex algebra.
+
+In the complex case connectedness gives $S=\SL(d,\C)$. In the real
+case every $h\in S$ normalizes the identity component $\SL(d,\R)$.
+Thus $h^{-1}\overline h$ centralizes $\SL(d,\R)$ and equals $cI$ for
+some $c$ with $c^d=1$. For each generator the choice of
+$\mathcal U_d$ forces $c=1$. All generators are therefore real and
+$S=\SL(d,\R)$.
+\end{proof}
+
+\subsection{Choosing the six-qubit sector}
+\label{nc:resource-sector}
+
+\begin{proof}[Proof of \cref{thm:encoded-control}]
+On six wires the weight-three and odd-parity sectors have dimensions
+\[
+ d_{\mathrm{wt}}=\binom63=20,\qquad d_{\mathrm{par}}=2^5=32.
+\]
+Near $I$, restriction to an invariant sector and normalization by the
+determinant root near one are continuous. There are finitely many
+placements on six wires, so we can choose the neighborhood defining
+$\mathcal A$ small enough for \cref{nc:real-or-complex} in both
+dimensions. Operator-norm balls make this choice uniform under diagonal
+unitary conjugation. The hopping and pairing flows used below are
+unipotent on the relevant sectors. For small parameters determinant
+normalization thus fixes the limiting matrices, and composition gives
+the flows for all real parameters.
+
+\paragraph{All gadgets in $\mathcal A$ preserve weight.}
+Restrict each placed gadget to the weight-three sector and normalize
+its determinant as above. By \cref{nc:conditional-hopping} the closed
+semigroup generated by these restrictions contains $\SL(20,\R)$.
+It is therefore $\SL(20,\R)$ or $\SL(20,\C)$ by
+\cref{nc:real-or-complex}. Each finite word preserves the sector exactly.
+
+\paragraph{Some gadget in $\mathcal A$ has a pairing entry.}
+All diagonal entries are nonzero, so the column containing a pairing
+entry gives an even state
+\[
+ a\ket{00}+b\ket{11},\qquad ab\ne0.
+\]
+Contract one leg with the odd cap of \cref{lem:odd-resource}. This
+gives an invertible antidiagonal unary gadget
+\[
+ F=\begin{pmatrix}0&p\\q&0\end{pmatrix},\qquad pq\ne0.
+\]
+It has an exact projective inverse because $F^2=pqI$.
+
+To equalize the moduli of the two entries, use the positive diagonal
+maps from \cref{lem:positive-diagonals}. Put
+\[
+ F_0=\diag(|q|,|p|)F,\qquad V=\diag(1,z),\qquad
+ z^2=\frac{q|p|}{p|q|}.
+\]
+Then $F_0$ belongs to the projective closure and $V^\dagger F_0V$
+is proportional to $X$. The frame $V$ is algebraic since $p,q$ are
+nonzero algebraic numbers. Also $F_0^{-1}$ is proportional to $F_0$. Applying the same $V$ on both wires leaves
+positive diagonal filters and the hopping flows unchanged.
+
+Conjugating a hop by $F_0$ on one wire now gives the pairing and
+unpairing flows in this frame,
+\[
+ \exp(te_a^+e_b^+),\qquad
+ \exp(te_a^-e_b^-),\qquad t\in\R.
+\]
+Although $F_0$ need only be available in closure, the resulting
+two-qubit maps are near the identity for small $t$ and have finite forward
+approximations in $\mathcal A$. These preserve parity exactly by
+\cref{nc:exact-near-identity-sectors}. Thus we obtain the pairing
+flows in the same closure as the hopping flows.
+
+For distinct $a,b,c$, put $P_{ab}=e_a^+e_b^+$.  Then
+\[
+ [E_{ac},P_{cb}]=-P_{ab}Z_c.
+\]
+As in \cref{nc:conditional-hopping}, induction supplies pairings
+multiplied by arbitrary products of $Z$ on the other wires. Linear
+combinations then condition a pairing on any specified string on those
+wires. Along with the conditioned hops, this gives all matrix units
+between strings differing by $01\leftrightarrow10$ or
+$00\leftrightarrow11$. These moves connect each parity sector.
+Remove pairs of ones until at most one remains, then move a remaining
+one by hopping. Commutators of matrix units now give the real special
+linear algebra independently on each parity sector.
+
+Restrict to the odd-parity sector on six wires. Every finite word
+preserves it, and the closed semigroup of determinant-normalized
+restrictions in the $V$ frame contains $\SL(32,\R)$. It is therefore
+$\SL(32,\R)$ or $\SL(32,\C)$ by \cref{nc:real-or-complex}.
+
+In both cases \cref{lem:odd-resource} supplies the odd cap, since a
+library admitting a filter contains a nonmonomial gate. We normalize
+each restriction with a single scalar applied to the whole gadget.
+In the complex case we may drop the diagonal frame, since conjugation
+preserves $\SL(d,\C)$.
+\end{proof}
+\begin{proof}[Proof of \cref{thm:control-alternative}]
+A library outside the three classes admits a filter by
+\cref{thm:unary-filter-criterion}. If a coherent ray is available,
+$R$ is infinite by \cref{lem:filter-infinite-rays}. Since some gate
+entangles product states, \cref{thm:infinite-rays} gives the first
+case. Otherwise $R=\{\ket0,\ket1\}$ and \cref{thm:encoded-control}
+gives the second.
+\end{proof}
+
+\appendix
+
+\section{Sampling and applications}\label{sec:sampling}
+
+\subsection{Classical sampling}
+
+\begin{proof}[Proof of \cref{cor:weak-sampling}]
+For a monomial library we simply follow the unique basis path. In a
+common diagonal Clifford frame the output distribution is that of a
+Clifford circuit on $\ket x$. It is uniform on an efficiently computable
+affine subspace of $\F_2^n$, so at most $n$ fair bits suffice for exact
+sampling~\cite{AaronsonGottesman2004}.
+
+For a product-preserving library the output bits are independent.
+Compute $p_i=\Pr[Y_i=1]$ exactly by \eqref{eq:marginal-as-amplitude}.
+If $p_i$ is zero or one, set $q_i=p_i$. Otherwise each of the two bit
+values occurs in some full output of positive probability, so
+\cref{prop:algebraic-separation} gives
+$\min\{p_i,1-p_i\}\ge2^{-2c_Gm}$. For the requested precision $p$ put
+$\eta=2^{-(p+2)}$ and $\delta=\eta/\max\{1,n\}$. The lower bound lets
+us compute a dyadic $q_i$ with
+$|q_i-p_i|\le\delta\min\{p_i,1-p_i\}$ in time $\poly(|C|+n+p)$.
+Draw independent Bernoulli bits with parameters $q_i$.
+Impossible outputs still have probability zero. For any other output,
+\[
+ 1-2^{-p}<1-2\eta\le e^{-2\eta}\le(1-\delta)^n
+ \le\frac{q_{C,x}(y)}{p_{C,x}(y)}
+ \le(1+\delta)^n\le e^\eta\le 1+2\eta<1+2^{-p}.
+\]
+
+Conversely, suppose $G$ lies outside the three classes and a worst-case
+polynomial-time sampler $S$ satisfies \eqref{eq:pointwise-sampling}
+for some fixed $\varepsilon\in(0,1)$. On inputs of length $N$, pad
+its random tape to a polynomial length $r(N)$. Then
+\begin{equation}
+ q_{C,x}(y)=2^{-r(N)}
+   \#\bigl\{u\in\{0,1\}^{r(N)}:S(C,x;u)=y\bigr\}.
+ \label{sampling:classical-count}
+\end{equation}
+Stockmeyer's algorithm~\cite{Stockmeyer1985} estimates the fraction
+in \eqref{sampling:classical-count}
+within a factor of two with bounded failure probability in randomized
+polynomial time with an $\NP$ oracle. For $p_{C,x}(y)>0$ the resulting
+factor is $2\cdot 2^{m^{1-\varepsilon}}$. Take
+$\varepsilon'=\varepsilon/2$ and choose $m_*\ge1$ so that
+$1+m^{1-\varepsilon}\le m^{1-\varepsilon'}$ for $m\ge m_*$. Run the
+reduction of \cref{thm:main} with $\varepsilon'$, using the finite
+table of \cref{sec:assembly} for $m<m_*$.
+
+The queries are adaptive, so we bound the probability of the first
+incorrect answer. Fix a polynomial answer-length bound covering both
+methods and the dyadic answers of \cref{prop:algebraic-separation}.
+This fixes polynomial bounds on the running time and the number
+$Q\ge1$ of queries. For each new query with $m\ge m_*$ take the median
+of an odd number of independent estimates, using $O(\log(2Q))$ trials
+and fresh random bits to reduce the failure probability to at most
+$1/(10Q)$. A median is one of the answers and satisfies the length
+bound. Store the result and reuse it whenever the query recurs.
+Abort on a malformed answer or if a resource bound would be exceeded.
+
+Any correct prefix of the transcript extends to an admissible oracle
+by assigning dyadic estimates to unanswered queries. Hence, conditional
+on such a prefix, the next query has positive probability and the
+chance of a first error is at most $1/(10Q)$. Summing over at most
+$Q$ calls gives failure probability at most $1/10$. On success we
+recover the exact count, so $\SharpP\subseteq\FBPP^{\NP}$.
+Toda's theorem~\cite{Toda1991}, amplification at each oracle call,
+and the relativized Sipser--Lautemann containment~\cite{Lautemann1983}
+give, respectively,
+\[
+ \PH\subseteq\mathrm P^{\SharpP}
+ \subseteq\BPP^{\NP}
+ \subseteq\Sigma_3^{\mathrm P}\cap\Pi_3^{\mathrm P},
+\]
+so $\PH=\Sigma_3^{\mathrm P}$.
+\end{proof}
+
+\begin{remark}[Random bits and input states]
+A bounded number of fair coins gives only dyadic probabilities. Even
+one-qubit algebraic gates can give irrational probabilities, which is
+why \cref{cor:weak-sampling} allows pointwise error $2^{-p}$ for
+product-preserving libraries.
+
+The input $x$ is part of the instance. For number-conserving gates the
+vacuum $0^n$ always gives output $0^n$. Yet a single nonmonomial gate
+of this kind gives hardness at any fixed rational filling
+$\rho\in(0,1)$ (\cref{cor:fixed-filling}).
+\end{remark}
+
+\subsection{Conjugated Clifford circuits}
+
+In the rest of this appendix, hardness refers to approximating either
+$p_{C,x}(y)$ or $|\bra y U_C\ket x|$ within a factor of
+$2^{m^{1-\varepsilon}}$ ($m\ge1$) for every fixed $\varepsilon\in(0,1)$.
+Both problems are $\SharpP$-hard in the indicated cases, and the
+reductions use only positive-probability queries. By
+\cref{cor:weak-sampling}, a sampler satisfying
+\eqref{eq:pointwise-sampling} in any of these cases would imply
+$\PH=\Sigma_3^{\mathrm P}$.
+
+\begin{proof}[Proof of \cref{cor:conjugated-T4}]
+Suppose $UZU^\dagger\in\{\pm X,\pm Y,\pm Z\}$. Choose a one-qubit
+Clifford $C_1\in\{I,X,H,HX,SH,SHX\}$ with
+$C_1ZC_1^\dagger=UZU^\dagger$. Then $C_1^\dagger U$ commutes with $Z$,
+so $D=U^\dagger C_1$ is an algebraic diagonal unitary. For every
+$k$-qubit Clifford $C$,
+\[
+ (D^\dagger)^{\otimes k}\bigl((U^\dagger)^{\otimes k}C U^{\otimes k}\bigr)D^{\otimes k}
+ =(C_1^\dagger)^{\otimes k}C C_1^{\otimes k},
+\]
+which is Clifford. Hence $G_U$ has the common diagonal Clifford frame $D$
+and is tractable by \cref{thm:main,cor:probabilities,cor:weak-sampling}.
+
+Conversely, if $G_U$ belongs to one of the three classes then so does
+the single gate $W=(U^\dagger)^{\otimes 4}T_4U^{\otimes 4}$. Local
+unitaries preserve product states, and
+\[
+ T_4(\ket+\otimes\ket{000})
+ =\frac{\ket{0000}+\ket{0111}}{\sqrt2}
+ =\ket0\otimes\frac{\ket{000}+\ket{111}}{\sqrt2}
+\]
+is entangled. Hence $W$ cannot be product-preserving.
+
+Checking the action of $T_4$ on even and odd strings gives
+$T_4X_1T_4=X_2X_3X_4$ and $T_4Z_1T_4=Z_2Z_3Z_4$.
+Since $Y=iXZ$ and $T_4^\dagger=T_4$, we get
+$T_4Y_1T_4=-Y_2Y_3Y_4$. Write $UZU^\dagger=aX+bY+cZ$ with
+$(a,b,c)\in\R^3$ and $a^2+b^2+c^2=1$. Then
+\[
+ WZ_1W^\dagger
+ =I_1\otimes(U^\dagger)^{\otimes 3}M_0U^{\otimes 3},
+ \qquad
+ M_0=aX^{\otimes 3}-bY^{\otimes 3}+cZ^{\otimes 3}.
+\]
+Put $N=(U^\dagger)^{\otimes 3}M_0U^{\otimes 3}$. Across the cut
+$\{2\}\mid\{3,4\}$ the operator Schmidt rank of $N$ equals the number
+of nonzero coefficients among $a,b,c$. Indeed, local conjugation
+preserves this rank and the three Pauli terms of $M_0$ are linearly
+independent on each side of the cut.
+
+If $W$ has a diagonal Clifford frame $D$, then
+$(D^\dagger)^{\otimes 4}(WZ_1W^\dagger)D^{\otimes 4}$ is a Pauli string,
+so $N$ has operator Schmidt rank one. If $W$ is monomial, then $N$
+is diagonal. Each factor $U^\dagger XU,U^\dagger YU,U^\dagger ZU$ is
+traceless, so $\Tr_2(N)=\Tr_3(N)=\Tr_4(N)=0$. In the expansion in
+$\{I,Z\}^{\otimes 3}$ this rules out every term containing $I$.
+Thus $N\in\C Z^{\otimes 3}$, again of operator Schmidt rank one.
+In either case exactly one of $a,b,c$ is nonzero, which proves
+\eqref{eq:T4-criterion}. For every other $U$ the claims follow from
+\cref{thm:main,cor:probabilities,cor:weak-sampling}.
+\end{proof}
+
+\subsection{Small witnesses and conservation laws}
+
+\begin{corollary}[A sharp three-gate bound]
+\label{cor:three-gate-witness}
+If $G$ lies outside the three classes of \cref{def:easy-classes}, then
+some sublibrary of at most three gates does too. Two gates suffice
+if some gate in $G$ is both nonmonomial and entangling. In general
+three gates can be necessary.
+\end{corollary}
+\begin{proof}
+We use the observation of~\cite[Lemma~H.1]{LiuMeng}. If a nonmonomial
+gate $U$ admits a diagonal Clifford frame $D(z)=\diag(1,z)$, its
+frames of this form are precisely $D(z\omega)$ with $\omega^4=1$.
+Indeed, put $C=(D(z)^\dagger)^{\otimes k}UD(z)^{\otimes k}$. Some
+$CZ_jC^\dagger$ must have an $X$ or $Y$ factor, since otherwise $U$
+would be monomial. A further diagonal phase with $\omega^4\ne1$
+rotates this factor away from the Pauli axes. Conversely $D(\omega)$
+is itself Clifford when $\omega^4=1$.
+
+Choose a nonmonomial $U\in G$ and an entangling $V\in G$, taking
+$U=V$ when possible. If $U$ has no diagonal Clifford frame, $\{U,V\}$
+already excludes all three classes. Otherwise fix a frame of $U$ and
+choose $W\in G$ that is not Clifford in that frame. By the observation
+above it fails in every frame of $U$, so $\{U,V,W\}$ suffices.
+
+For sharpness take $\{H,T,\mathrm{CNOT}\}$ with $T=\diag(1,e^{i\pi/4})$.
+The pairs $\{H,T\}$, $\{T,\mathrm{CNOT}\}$, and $\{H,\mathrm{CNOT}\}$
+are product-preserving, monomial, and Clifford, respectively. Yet $H$
+is nonmonomial, $\mathrm{CNOT}$ entangles a product state, and $T$
+commutes with every diagonal frame and is non-Clifford.
+\end{proof}
+
+\begin{corollary}[A column-magnitude test]
+\label{cor:column-magnitudes}
+Let $U$ be an algebraic unitary qubit gate. If two columns of $U$ have
+different multisets of squared entry magnitudes, including zeros with
+multiplicity, then $\{U\}$ is hard for both approximation problems. In
+particular, this holds if $U$ is nonmonomial and maps some
+computational-basis state to a computational-basis state up to phase.
+\end{corollary}
+\begin{proof}
+A monomial gate has one unit-modulus entry per column. A one-qubit
+unitary has the same multiset $\{p,1-p\}$ of squared moduli in both
+columns. This equality of multisets passes to tensor products and wire
+permutations, so it holds for product-preserving gates. For a Clifford
+$C$, the identity $C\ket x=(CX^xC^\dagger)C\ket{0^k}$ shows that all
+columns are Pauli translates. Diagonal conjugation preserves entry
+moduli. Different multisets therefore exclude all three classes.
+In particular, a deterministic column cannot have the same multiset
+as a column with two or more nonzero entries.
+\end{proof}
+
+\begin{corollary}[Hardness at any fixed rational filling]
+\label{cor:fixed-filling}
+Let $U$ be an algebraic nonmonomial unitary gate that preserves Hamming
+weight. For every fixed rational $\rho=a/b\in(0,1)$ and fixed
+$\varepsilon\in(0,1)$, approximating either $p_{C,x}(y)$ or
+$|\bra y U_C\ket x|$ within a factor of $2^{m^{1-\varepsilon}}$ ($m\ge1$)
+is $\SharpP$-hard even on $N=b\ell$ wires with input
+$1^{a\ell}0^{(b-a)\ell}$ and a specified output of weight $a\ell$.
+All queries have positive probability.
+\end{corollary}
+\begin{proof}
+The vacuum sector is one-dimensional, so $U$ has a deterministic
+column. By \cref{cor:column-magnitudes}, $\{U\}$ is hard with unrestricted
+inputs. In each nonzero query on $n$ wires the input and output have
+the same weight $w$. Put
+\[
+ \ell=\max\left\{\left\lceil\frac wa\right\rceil,
+                   \left\lceil\frac{n-w}{b-a}\right\rceil\right\},
+\]
+and add $a\ell-w$ idle wires set to one at both ends and
+$(b-a)\ell-(n-w)$ idle wires set to zero at both ends. These numbers
+are nonnegative by construction. Relabel the wires to put all input
+ones first. This preserves both the amplitude and the number of gates.
+\end{proof}
+
+\begin{corollary}[Matchgates and parity-preserving libraries]
+\label{cor:matchgates}
+Let $G$ be a finite library of unitary gates with algebraic entries
+that preserve computational-basis parity. This includes two-qubit
+matchgates $G(A,B)$ acting by $A\in\mathrm U(2)$ on
+$\Span\{\ket{00},\ket{11}\}$ and by $B\in\mathrm U(2)$ on
+$\Span\{\ket{01},\ket{10}\}$, with $\det A=\det B$.
+Under arbitrary ordered placements, $G$ belongs to one of the three
+classes of \cref{def:easy-classes} if and only if all gates are monomial
+or $G$ has a common diagonal Clifford frame. In all other cases both
+approximation problems are hard by the six-qubit construction of
+\cref{thm:encoded-control}.
+\end{corollary}
+\begin{proof}
+A parity-preserving unitary that preserves product states must be
+monomial. Indeed, for $k\ge1$ write
+$U=P_\pi(u_1\otimes\cdots\otimes u_k)$ by \cref{lem:product-preservers}.
+The tensor product preserves parity because $P_\pi$ does. Suppose a
+column of some $u_j$ had two nonzero entries. Choosing one nonzero
+entry in a column of each other factor would give two nonzero entries
+of a single column of the tensor product at strings differing only at
+$j$. These strings have opposite parity, a contradiction.
+
+Thus the product-preserving case is already monomial, and the
+classification follows from \cref{thm:main,cor:probabilities}. Moreover,
+for any basis input $x$ and any fixed ancilla string $b$, the outputs
+$0b$ and $1b$ have opposite parity. At most one can have nonzero
+amplitude. Hence $R=\{\ket0,\ket1\}$ and every hard case falls under
+\cref{thm:encoded-control}.
+\end{proof}
+
+\subsection{Recognizing the tractable libraries}
+
+\begin{proposition}[Polynomial-time recognition]
+\label{prop:meta-decidability}
+Suppose the matrices of a finite unitary qubit library $G$ are given
+explicitly in rational coordinates in a common number field
+$\mathbb L\subset\C$, with a multiplication table and complex
+conjugation. Assume exact polynomial-time field arithmetic and equality
+tests, including in a quadratic extension when needed. In deterministic
+time polynomial in the total input bit length one can decide whether
+$G$ belongs to any of the three classes of \cref{def:easy-classes}.
+The algorithm returns a monomial description, a product decomposition,
+a diagonal Clifford frame $D=\diag(1,z)$, or a hard sublibrary of at
+most three gates.
+\end{proposition}
+\begin{proof}
+Write $k_U$ for the arity of $U$ and $N_U=2^{k_U}$. We can set aside
+zero-qubit phase gates, which satisfy all three conditions. Testing
+monomiality takes $O(\sum_{U\in G}N_U^2)$ field operations by inspection
+of the entries.
+
+For the product test we recover the wire permutation from conjugates
+of single-site Paulis. For each input $j$ form
+$Q^{(j)}=UZ_jU^\dagger$ and $R^{(j)}=UX_jU^\dagger$. If
+$U=P_\pi(u_1\otimes\cdots\otimes u_{k_U})$, both conjugates act only
+on wire $r=\pi(j)$. For each candidate $r$ test the identities
+\[
+ Q^{(j)}=A_r\otimes I_{\overline r},\qquad
+ R^{(j)}=C_r\otimes I_{\overline r},
+\]
+where $A_r=2^{-(k_U-1)}\Tr_{\overline r}(Q^{(j)})$ and
+$C_r=2^{-(k_U-1)}\Tr_{\overline r}(R^{(j)})$. A nonzero traceless
+$Q^{(j)}$ can be supported on at most one site. Require the resulting
+assignment to be a permutation $\pi$.
+
+To recover the factors, put $\widetilde U=P_\pi^{-1}U$, choose
+$\widetilde U_{y^*,x^*}\ne0$, and set
+$(B_j)_{b,a}=\widetilde U_{(b,y^*_{\overline j}),(a,x^*_{\overline j})}$,
+where the varying bits occupy position $j$. Verify that
+\[
+ (\widetilde U_{y^*,x^*})^{k_U-1}\widetilde U
+    =B_1\otimes\cdots\otimes B_{k_U}.
+\]
+This identity gives the decomposition up to an overall scalar. Each
+factor is proportional to a unitary by \cref{lem:product-preservers}.
+The test takes $\poly(N_U)$ operations and avoids enumerating the
+$k_U!$ possible permutations.
+
+If the library fails both tests, choose a nonmonomial gate $U$ and
+an entangling gate $V$. Some $Q=UZ_jU^\dagger$ has an off-diagonal
+entry $Q_{y,x}\ne0$. Choose $r$ with $y_r\ne x_r$ and take the slice
+$M_{b,a}=Q_{(b,y_{\overline r}),(a,x_{\overline r})}$. In any diagonal
+Clifford frame $D_0=\diag(1,z_0)$ for $U$, this reflection is a signed
+Pauli with an $X$ or $Y$ at $r$. Conjugating back gives
+\[
+ M_{0,0}=M_{1,1}=0,\qquad M_{0,1}\ne0,\qquad
+ \xi=\frac{M_{1,0}}{M_{0,1}}\in\{\pm z_0^2\}.
+\]
+If the zero pattern fails or $\xi\overline\xi\ne1$, the pair
+$\{U,V\}$ is hard. Otherwise choose either root of $z^2=\xi$ and put
+$D=\diag(1,z)$. For any possible $D_0$ we have
+$D_0^\dagger D\in\{I,Z,S,S^\dagger\}$. Since these are Clifford
+matrices, it suffices to test $D$.
+
+For each $W\in G$, conjugate $Z_i,X_i$ by
+$(D^\dagger)^{\otimes k_W}WD^{\otimes k_W}$ and test the results
+against the $2\cdot4^{k_W}=2N_W^2$ signed Hermitian Pauli strings.
+If a gate $W$ fails, $\{U,V,W\}$ has no common frame and is hard.
+If every gate passes, $D$ is a common frame.
+
+We can keep the square root symbolic in $\mathbb L[z]/(z^2-\xi)$,
+where conjugation sends $z$ to $\overline\xi z$. The two complex roots
+give frames differing by $Z$, so a conjugated generator may have
+opposite signs at the two roots. Test whether it is a multiple of
+a single unsigned Pauli string with coefficient squaring to $1$.
+Conjugating by a tensor power of $Z$ changes only signs, so this is
+equivalent to the signed tests at either root. It also avoids deciding
+whether $\xi$ is a square in $\mathbb L$.
+
+The inversion needed to compute $\xi$ is rational linear algebra in
+the supplied basis. With this ratio available, all entries used in
+the tests are sums of polynomially many products of
+$O(1+\max_U k_U)$ input or adjoined elements. Using a common denominator
+for the input coordinates and structure constants, each multiplication
+increases the bit lengths of numerators and denominators by at most
+a polynomial in the input length. This gives polynomial bit complexity.
+\end{proof}
+
+\paragraph{Libraries containing $\mathrm{CNOT}$ and parameter families.}
+Two consequences of the exact classification carry over directly
+from~\cite[Corollary~H.2 and Theorem~J.3]{LiuMeng}. A library containing
+$\mathrm{CNOT}$ belongs to a tractable class precisely when all gates
+are monomial or all are Clifford in the computational basis.
+
+Let $G(z)$ be a finite list of matrix-valued rational functions with
+algebraic coefficients, unitary on the unit circle away from their
+poles. If $G(z)$ lies outside the three classes at one admissible phase,
+it does so at every admissible phase except for an effectively
+computable finite set of algebraic phases. At every fixed algebraic
+phase in the domain outside this set, \cref{thm:main,cor:probabilities}
+give hardness for both approximation problems.
+
+\section*{Lean formalization}
+\addcontentsline{toc}{section}{Lean formalization}
+The three results below are formalized in Lean~4 in the namespace
+\texttt{AmplitudeNorm.Paper}.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Result & Lean declaration \\
+\midrule
+\Cref{thm:main} (including exact marginals) & \texttt{outputProbabilityDichotomy} \\
+\Cref{thm:intro-filter} (filter criterion) & \texttt{unaryFilterCriterion} \\
+\Cref{cor:probabilities} (amplitude magnitudes) & \texttt{amplitudeMagnitudeDichotomy} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+The formal reductions use the answer-length convention of
+\cref{def:problem} and query only positive probabilities. The sampling
+results and other applications in \cref{sec:sampling} are outside the
+scope of the formalization.
+
+\section*{AI methodology statement}
+\addcontentsline{toc}{section}{AI methodology statement}
+OpenAI's GPT-6 Astra helped us develop the proofs and write the
+manuscript. The authors take full responsibility for the correctness
+and originality of the paper.
+
+\begin{thebibliography}{99}
+\addcontentsline{toc}{section}{References}
+\small
+\raggedright
+\setlength{\itemsep}{0.5ex plus 0.2ex minus 0.1ex}
+
+\bibitem{Aaronson2005}
+Scott Aaronson.
+\newblock Quantum computing, postselection, and probabilistic polynomial-time.
+\newblock \emph{Proceedings of the Royal Society A}, 461(2063):3473--3482, 2005.
+\newblock \href{https://doi.org/10.1098/rspa.2005.1546}{doi:10.1098/rspa.2005.1546}.
+
+\bibitem{AaronsonGottesman2004}
+Scott Aaronson and Daniel Gottesman.
+\newblock Improved simulation of stabilizer circuits.
+\newblock \emph{Physical Review A}, 70:052328, 2004.
+\newblock \href{https://doi.org/10.1103/PhysRevA.70.052328}{doi:10.1103/PhysRevA.70.052328}.
+
+\bibitem{Backens2021}
+Miriam Backens.
+\newblock A full dichotomy for $\mathrm{Holant}^c$, inspired by quantum computation.
+\newblock \emph{SIAM Journal on Computing}, 50(6):1739--1799, 2021.
+\newblock \href{https://doi.org/10.1137/20M1311557}{doi:10.1137/20M1311557}.
+\newblock Erratum, \emph{SIAM Journal on Computing}, 54(3):814--818, 2025.
+\newblock \href{https://doi.org/10.1137/24M167723X}{doi:10.1137/24M167723X}.
+
+\bibitem{BoulandFitzsimonsKoh2018}
+Adam Bouland, Joseph~F. Fitzsimons, and Dax~Enshan Koh.
+\newblock Complexity classification of conjugated Clifford circuits.
+\newblock In \emph{Proceedings of the 33rd Computational Complexity Conference (CCC 2018)}, volume 102 of \emph{LIPIcs}, pages 21:1--21:25, 2018.
+\newblock \href{https://doi.org/10.4230/LIPIcs.CCC.2018.21}{doi:10.4230/LIPIcs.CCC.2018.21}.
+
+\bibitem{BoulandGiurgicaTiron2021}
+Adam Bouland and Tudor Giurgic\u{a}-Tiron.
+\newblock Efficient universal quantum compilation: An inverse-free Solovay--Kitaev algorithm.
+\newblock 2021.
+\newblock \href{https://arxiv.org/abs/2112.02040}{arXiv:2112.02040}.
+
+\bibitem{BoulandMancinskaZhang2016}
+Adam Bouland, Laura Man\v{c}inska, and Xue Zhang.
+\newblock Complexity classification of two-qubit commuting Hamiltonians.
+\newblock In \emph{Proceedings of the 31st Conference on Computational Complexity (CCC 2016)}, volume~50 of \emph{LIPIcs}, pages 28:1--28:33, 2016.
+\newblock \href{https://doi.org/10.4230/LIPIcs.CCC.2016.28}{doi:10.4230/LIPIcs.CCC.2016.28}.
+
+\bibitem{BremnerJozsaShepherd2011}
+Michael~J. Bremner, Richard Jozsa, and Dan~J. Shepherd.
+\newblock Classical simulation of commuting quantum computations implies collapse of the polynomial hierarchy.
+\newblock \emph{Proceedings of the Royal Society A}, 467(2126):459--472, 2011.
+\newblock \href{https://doi.org/10.1098/rspa.2010.0301}{doi:10.1098/rspa.2010.0301}.
+
+\bibitem{BremnerMontanaroShepherd2016}
+Michael~J. Bremner, Ashley Montanaro, and Dan~J. Shepherd.
+\newblock Average-case complexity versus approximate simulation of commuting quantum computations.
+\newblock \emph{Physical Review Letters}, 117:080501, 2016.
+\newblock \href{https://doi.org/10.1103/PhysRevLett.117.080501}{doi:10.1103/PhysRevLett.117.080501}.
+
+\bibitem{BrodGalvao2011}
+Daniel~J. Brod and Ernesto~F. Galv\~{a}o.
+\newblock Extending matchgates into universal quantum computation.
+\newblock \emph{Physical Review A}, 84:022310, 2011.
+\newblock \href{https://doi.org/10.1103/PhysRevA.84.022310}{doi:10.1103/PhysRevA.84.022310}.
+
+\bibitem{BrylinskiBrylinski2002}
+Jean-Luc Brylinski and Ranee Brylinski.
+\newblock Universal quantum gates.
+\newblock In Ranee~K. Brylinski and Goong Chen, editors, \emph{Mathematics of Quantum Computation}, pages 101--116. Chapman \& Hall/CRC, 2002.
+\newblock \href{https://arxiv.org/abs/quant-ph/0108062}{arXiv:quant-ph/0108062}.
+
+\bibitem{CaiChen2017}
+Jin-Yi Cai and Xi~Chen.
+\newblock \emph{Complexity Dichotomies for Counting Problems, Volume 1: Boolean Domain}.
+\newblock Cambridge University Press, 2017.
+\newblock \href{https://doi.org/10.1017/9781107477063}{doi:10.1017/9781107477063}.
+
+\bibitem{CaiLuXia2014}
+Jin-Yi Cai, Pinyan Lu, and Mingji Xia.
+\newblock The complexity of complex weighted Boolean $\#\mathrm{CSP}$.
+\newblock \emph{Journal of Computer and System Sciences}, 80(1):217--236, 2014.
+\newblock \href{https://doi.org/10.1016/j.jcss.2013.07.003}{doi:10.1016/j.jcss.2013.07.003}.
+
+\bibitem{DawsonNielsen2006}
+Christopher~M. Dawson and Michael~A. Nielsen.
+\newblock The Solovay--Kitaev algorithm.
+\newblock \emph{Quantum Information \& Computation}, 6(1):81--95, 2006.
+\newblock \href{https://arxiv.org/abs/quant-ph/0505030}{arXiv:quant-ph/0505030}.
+
+\bibitem{deBeaudrapHerbert2022}
+Niel de~Beaudrap and Steven Herbert.
+\newblock Fast stabiliser simulation with quadratic form expansions.
+\newblock \emph{Quantum}, 6:803, 2022.
+\newblock \href{https://doi.org/10.22331/q-2022-09-15-803}{doi:10.22331/q-2022-09-15-803}.
+
+\bibitem{DyerGoldbergGreenhillJerrum2004}
+Martin Dyer, Leslie~Ann Goldberg, Catherine Greenhill, and Mark Jerrum.
+\newblock The relative complexity of approximate counting problems.
+\newblock \emph{Algorithmica}, 38(3):471--500, 2004.
+\newblock \href{https://doi.org/10.1007/s00453-003-1073-y}{doi:10.1007/s00453-003-1073-y}.
+
+\bibitem{FujiiMorimae2017}
+Keisuke Fujii and Tomoyuki Morimae.
+\newblock Commuting quantum circuits and complexity of Ising partition functions.
+\newblock \emph{New Journal of Physics}, 19(3):033003, 2017.
+\newblock \href{https://doi.org/10.1088/1367-2630/aa5fdb}{doi:10.1088/1367-2630/aa5fdb}.
+
+\bibitem{GoldbergGuo2017}
+Leslie~Ann Goldberg and Heng Guo.
+\newblock The complexity of approximating complex-valued Ising and Tutte partition functions.
+\newblock \emph{Computational Complexity}, 26(4):765--833, 2017.
+\newblock \href{https://doi.org/10.1007/s00037-017-0162-2}{doi:10.1007/s00037-017-0162-2}.
+
+\bibitem{GrierSchaeffer2022}
+Daniel Grier and Luke Schaeffer.
+\newblock The classification of Clifford gates over qubits.
+\newblock \emph{Quantum}, 6:734, 2022.
+\newblock \href{https://doi.org/10.22331/q-2022-06-13-734}{doi:10.22331/q-2022-06-13-734}.
+
+\bibitem{JozsaMiyake2008}
+Richard Jozsa and Akimasa Miyake.
+\newblock Matchgates and classical simulation of quantum circuits.
+\newblock \emph{Proceedings of the Royal Society A}, 464(2100):3089--3106, 2008.
+\newblock \href{https://doi.org/10.1098/rspa.2008.0189}{doi:10.1098/rspa.2008.0189}.
+
+\bibitem{JozsaVanDenNest2014}
+Richard Jozsa and Maarten Van~den Nest.
+\newblock Classical simulation complexity of extended Clifford circuits.
+\newblock \emph{Quantum Information \& Computation}, 14(7--8):633--648, 2014.
+\newblock \href{https://arxiv.org/abs/1305.6190}{arXiv:1305.6190}.
+
+\bibitem{KaramcheduFoxGottesman2025}
+Chaitanya Karamchedu, Matthew Fox, and Daniel Gottesman.
+\newblock A criterion for post-selected quantum advantage.
+\newblock \href{https://arxiv.org/abs/2411.02369v2}{arXiv:2411.02369v2}, 2024, revised 2025.
+
+\bibitem{Kuperberg2015}
+Greg Kuperberg.
+\newblock How hard is it to approximate the Jones polynomial?
+\newblock \emph{Theory of Computing}, 11(6):183--219, 2015.
+\newblock \href{https://doi.org/10.4086/toc.2015.v011a006}{doi:10.4086/toc.2015.v011a006}.
+
+\bibitem{Lautemann1983}
+Clemens Lautemann.
+\newblock BPP and the polynomial hierarchy.
+\newblock \emph{Information Processing Letters}, 17(4):215--217, 1983.
+\newblock \href{https://doi.org/10.1016/0020-0190(83)90044-3}{doi:10.1016/0020-0190(83)90044-3}.
+
+\bibitem{LiuMeng}
+Chenghua Liu and Boning Meng.
+\newblock A dichotomy for exact quantum circuit amplitudes.
+\newblock 2026.
+\newblock \href{https://arxiv.org/abs/2611.22899}{arXiv:2611.22899}.
+
+\bibitem{LiuMengWang2026}
+Chenghua Liu, Boning Meng, and Juqiu Wang.
+\newblock A full complexity dichotomy for complex-valued Boolean Holant problems.
+\newblock \href{https://arxiv.org/abs/2610.00081}{arXiv:2610.00081}, 2026.
+
+\bibitem{Stockmeyer1985}
+Larry Stockmeyer.
+\newblock On approximation algorithms for $\#\mathrm P$.
+\newblock \emph{SIAM Journal on Computing}, 14(4):849--861, 1985.
+\newblock \href{https://doi.org/10.1137/0214060}{doi:10.1137/0214060}.
+
+\bibitem{TerhalDiVincenzo2004}
+Barbara~M. Terhal and David~P. DiVincenzo.
+\newblock Adaptive quantum computation, constant depth quantum circuits and Arthur--Merlin games.
+\newblock \emph{Quantum Information \& Computation}, 4(2):134--145, 2004.
+\newblock \href{https://arxiv.org/abs/quant-ph/0205133}{arXiv:quant-ph/0205133}.
+
+\bibitem{Toda1991}
+Seinosuke Toda.
+\newblock PP is as hard as the polynomial-time hierarchy.
+\newblock \emph{SIAM Journal on Computing}, 20(5):865--877, 1991.
+\newblock \href{https://doi.org/10.1137/0220053}{doi:10.1137/0220053}.
+
+\bibitem{Valiant2002}
+Leslie~G. Valiant.
+\newblock Quantum circuits that can be simulated classically in polynomial time.
+\newblock \emph{SIAM Journal on Computing}, 31(4):1229--1254, 2002.
+\newblock \href{https://doi.org/10.1137/S0097539700377025}{doi:10.1137/S0097539700377025}.
+
+\end{thebibliography}
+
+\end{document}
